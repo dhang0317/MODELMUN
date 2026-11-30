@@ -173,12 +173,20 @@
     unmodRunning: false,
     unmodTimerInterval: null,
 
-    // Single Speaker
+    // Single Speaker (草案介紹)
     singleSpeaker: null,
     singleDefaultTime: 60,
     singleTimeRemaining: 60,
     singleRunning: false,
     singleTimerInterval: null,
+
+    // Amendment Introduction (介紹修正案)
+    amendmentSpeaker: null,
+    amendmentTopic: '',
+    amendmentDefaultTime: 60,
+    amendmentTimeRemaining: 60,
+    amendmentRunning: false,
+    amendmentTimerInterval: null,
 
     // Pro / Con Debate (正反方發言)
     speakingSubtab: 'gsl', // 'gsl' | 'mod' | 'intro' | 'procon'
@@ -257,6 +265,11 @@
       singleDefaultTime: state.singleDefaultTime || 60,
       singleTimeRemaining: state.singleTimeRemaining,
       singleRunning: state.singleRunning,
+      amendmentSpeaker: state.amendmentSpeaker,
+      amendmentTopic: state.amendmentTopic || '',
+      amendmentDefaultTime: state.amendmentDefaultTime || 60,
+      amendmentTimeRemaining: state.amendmentTimeRemaining,
+      amendmentRunning: state.amendmentRunning,
       speakingSubtab: state.speakingSubtab || 'gsl',
       proConTopic: state.proConTopic || '',
       proConSpeakerSecs: state.proConSpeakerSecs || 60,
@@ -416,6 +429,14 @@
     if (state.singleTimerInterval) clearInterval(state.singleTimerInterval);
     state.singleTimerInterval = null;
     state.singleRunning = false;
+
+    state.amendmentSpeaker = null;
+    state.amendmentTopic = '';
+    state.amendmentDefaultTime = 60;
+    state.amendmentTimeRemaining = 60;
+    if (state.amendmentTimerInterval) clearInterval(state.amendmentTimerInterval);
+    state.amendmentTimerInterval = null;
+    state.amendmentRunning = false;
 
     state.recessSecsRemaining = 900;
     if (state.recessTimerInterval) clearInterval(state.recessTimerInterval);
@@ -601,6 +622,11 @@
     if (typeof parsed.singleDefaultTime !== 'undefined') state.singleDefaultTime = parsed.singleDefaultTime;
     if (typeof parsed.singleTimeRemaining !== 'undefined') state.singleTimeRemaining = parsed.singleTimeRemaining;
     if (typeof parsed.singleRunning !== 'undefined') state.singleRunning = parsed.singleRunning;
+    if (typeof parsed.amendmentSpeaker !== 'undefined') state.amendmentSpeaker = parsed.amendmentSpeaker;
+    if (typeof parsed.amendmentTopic !== 'undefined') state.amendmentTopic = parsed.amendmentTopic;
+    if (typeof parsed.amendmentDefaultTime !== 'undefined') state.amendmentDefaultTime = parsed.amendmentDefaultTime;
+    if (typeof parsed.amendmentTimeRemaining !== 'undefined') state.amendmentTimeRemaining = parsed.amendmentTimeRemaining;
+    if (typeof parsed.amendmentRunning !== 'undefined') state.amendmentRunning = parsed.amendmentRunning;
     if (parsed.speakingSubtab) state.speakingSubtab = parsed.speakingSubtab;
     if (typeof parsed.proConTopic !== 'undefined') state.proConTopic = parsed.proConTopic;
     if (typeof parsed.proConSpeakerSecs !== 'undefined') state.proConSpeakerSecs = parsed.proConSpeakerSecs;

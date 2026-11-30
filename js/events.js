@@ -645,12 +645,17 @@
       }
     );
 
-    // 4. Single Speaker (Intro) Timer Direct Input
+    // 4. Single Speaker (Intro / Amendment) Timer Direct Input
     setupDirectTimerInput('single-timer-input',
-      () => state.singleTimeRemaining,
+      () => state.speakingSubtab === 'amendment' ? state.amendmentTimeRemaining : state.singleTimeRemaining,
       (secs) => {
-        state.singleDefaultTime = secs;
-        state.singleTimeRemaining = secs;
+        if (state.speakingSubtab === 'amendment') {
+          state.amendmentDefaultTime = secs;
+          state.amendmentTimeRemaining = secs;
+        } else {
+          state.singleDefaultTime = secs;
+          state.singleTimeRemaining = secs;
+        }
         saveToLocalStorage(true, true);
         renderAll();
       }
@@ -709,7 +714,11 @@
     }
     document.getElementById('btn-single-select-country').addEventListener('click', () => {
       openAddSpeakerModal((c) => {
-        state.singleSpeaker = c;
+        if (state.speakingSubtab === 'amendment') {
+          state.amendmentSpeaker = c;
+        } else {
+          state.singleSpeaker = c;
+        }
         saveToLocalStorage(true, true);
         renderAll();
       });
@@ -719,8 +728,13 @@
       customPrompt(t.singleSpeaker, t.enterSingleTimePrompt, '3', (val) => {
         if (val) {
           const newSecs = (parseFloat(val) || 3) * 60;
-          state.singleDefaultTime = newSecs;
-          state.singleTimeRemaining = newSecs;
+          if (state.speakingSubtab === 'amendment') {
+            state.amendmentDefaultTime = newSecs;
+            state.amendmentTimeRemaining = newSecs;
+          } else {
+            state.singleDefaultTime = newSecs;
+            state.singleTimeRemaining = newSecs;
+          }
           saveToLocalStorage(true, true);
           renderAll();
         }

@@ -1,8 +1,13 @@
+  function isAmendmentSubtab() {
+    return state.speakingSubtab === 'amendment';
+  }
+
   function renderSingleSpeakerView() {
     const t = I18N[state.language] || I18N.en;
+    const isAmend = isAmendmentSubtab();
     const titleEl = document.getElementById('single-motion-title');
     if (titleEl) {
-      if (state.speakingSubtab === 'amendment') {
+      if (isAmend) {
         titleEl.textContent = '介紹修正案';
       } else if (state.speakingSubtab === 'intro') {
         titleEl.textContent = '草案介紹';
@@ -12,23 +17,29 @@
         titleEl.textContent = t.draftIntro;
       }
     }
-    if (state.singleSpeaker) {
+
+    const speaker = isAmend ? state.amendmentSpeaker : state.singleSpeaker;
+    const topic = isAmend ? state.amendmentTopic : state.singleTopic;
+    const remaining = isAmend ? state.amendmentTimeRemaining : state.singleTimeRemaining;
+    const running = isAmend ? state.amendmentRunning : state.singleRunning;
+
+    if (speaker) {
       const singleFlag = document.getElementById('single-flag');
       singleFlag.classList.remove('hidden');
-      singleFlag.src = getFlagUrl(state.singleSpeaker);
-      document.getElementById('single-country-name').textContent = getCountryDisplayName(state.singleSpeaker);
-      document.getElementById('single-purpose').textContent = state.singleTopic || t.designatedSpeaker;
+      singleFlag.src = getFlagUrl(speaker);
+      document.getElementById('single-country-name').textContent = getCountryDisplayName(speaker);
+      document.getElementById('single-purpose').textContent = topic || t.designatedSpeaker;
     } else {
       document.getElementById('single-flag').classList.add('hidden');
       document.getElementById('single-country-name').textContent = t.selectDelegate;
-      document.getElementById('single-purpose').textContent = state.singleTopic || t.sponsorPresentation;
+      document.getElementById('single-purpose').textContent = topic || t.sponsorPresentation;
     }
 
-    formatTimerDisplay('single-timer-display', state.singleTimeRemaining);
+    formatTimerDisplay('single-timer-display', remaining);
 
     const startBtn = document.getElementById('btn-single-start');
     const pauseBtn = document.getElementById('btn-single-pause');
-    if (state.singleRunning) {
+    if (running) {
       startBtn.classList.add('hidden');
       pauseBtn.classList.remove('hidden');
     } else {
@@ -39,37 +50,74 @@
 
   function startSingleTimer() {
     if (!ensureRollCallDone()) return;
-    state.singleRunning = true;
-    saveToLocalStorage(true);
-    clearInterval(state.singleTimerInterval);
-    state.singleTimerInterval = setInterval(() => {
-      if (state.singleTimeRemaining > 0) {
-        state.singleTimeRemaining--;
-        saveToLocalStorage(true, true);
-        if (state.singleTimeRemaining === 10) playAlertChime();
-        formatTimerDisplay('single-timer-display', state.singleTimeRemaining);
-      } else {
-        pauseSingleTimer();
-        playAlertChime();
-        // Prompt or transition directly to Pro/Con debate
-        state.speakingSubtab = 'procon';
-        saveToLocalStorage(true, true);
-        renderAll();
-      }
-    }, 1000);
+    const isAmend = isAmendmentSubtab();
+    if (isAmend) {
+      state.amendmentRunning = true;
+      saveToLocalStorage(true);
+      clearInterval(state.amendmentTimerInterval);
+      state.amendmentTimerInterval = setInterval(() => {
+        if (state.amendmentTimeRemaining > 0) {
+          state.amendmentTimeRemaining--;
+          saveToLocalStorage(true, true);
+          if (state.amendmentTimeRemaining === 10) playAlertChime();
+          if (isAmendmentSubtab()) {
+            formatTimerDisplay('single-timer-display', state.amendmentTimeRemaining);
+          }
+        } else {
+          pauseSingleTimer('amendment');
+          playAlertChime();
+          state.speakingSubtab = 'procon';
+          saveToLocalStorage(true, true);
+          renderAll();
+        }
+      }, 1000);
+    } else {
+      state.singleRunning = true;
+      saveToLocalStorage(true);
+      clearInterval(state.singleTimerInterval);
+      state.singleTimerInterval = setInterval(() => {
+        if (state.singleTimeRemaining > 0) {
+          state.singleTimeRemaining--;
+          saveToLocalStorage(true, true);
+          if (state.singleTimeRemaining === 10) playAlertChime();
+          if (!isAmendmentSubtab()) {
+            formatTimerDisplay('single-timer-display', state.singleTimeRemaining);
+          }
+        } else {
+          pauseSingleTimer('intro');
+          playAlertChime();
+          // Prompt or transition directly to Pro/Con debate
+          state.speakingSubtab = 'procon';
+          saveToLocalStorage(true, true);
+          renderAll();
+        }
+      }, 1000);
+    }
     renderAll();
   }
 
-  function pauseSingleTimer() {
-    state.singleRunning = false;
-    clearInterval(state.singleTimerInterval);
+  function pauseSingleTimer(targetMode) {
+    const isAmend = targetMode ? (targetMode === 'amendment') : isAmendmentSubtab();
+    if (isAmend) {
+      state.amendmentRunning = false;
+      clearInterval(state.amendmentTimerInterval);
+    } else {
+      state.singleRunning = false;
+      clearInterval(state.singleTimerInterval);
+    }
     saveToLocalStorage(true);
     renderAll();
   }
 
   function resetSingleTimer() {
-    pauseSingleTimer();
-    state.singleTimeRemaining = state.singleDefaultTime || 180;
+    const isAmend = isAmendmentSubtab();
+    if (isAmend) {
+      pauseSingleTimer('amendment');
+      state.amendmentTimeRemaining = state.amendmentDefaultTime || 60;
+    } else {
+      pauseSingleTimer('intro');
+      state.singleTimeRemaining = state.singleDefaultTime || 60;
+    }
     saveToLocalStorage(true);
     renderAll();
   }

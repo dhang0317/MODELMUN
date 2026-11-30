@@ -371,9 +371,9 @@
       state.unmodTotalSecs = totalSecs;
       state.unmodSecsRemaining = totalSecs;
       switchTab('unmod');
-    } else if (motion.type === 'singlespeaker' || motion.type === 'amendment') {
-      pauseSingleTimer();
-      const durationSecs = motion.type === 'amendment' ? (parseInt(motion.speakerSecs, 10) || 60) : (motion.totalSecs || ((parseInt(motion.totalMins, 10) || 1) * 60));
+    } else if (motion.type === 'singlespeaker') {
+      pauseSingleTimer('intro');
+      const durationSecs = motion.totalSecs || ((parseInt(motion.totalMins, 10) || 1) * 60);
       state.singleDefaultTime = durationSecs;
       state.singleTimeRemaining = durationSecs;
       state.singleMotionType = motion.type;
@@ -391,6 +391,22 @@
         state.voteResolutionTitle = motion.topic;
       }
       state.speakingSubtab = 'intro';
+      switchTab('gsl');
+    } else if (motion.type === 'amendment' || motion.type === 'intro_amendment') {
+      pauseSingleTimer('amendment');
+      const durationSecs = parseInt(motion.speakerSecs, 10) || 60;
+      state.amendmentDefaultTime = durationSecs;
+      state.amendmentTimeRemaining = durationSecs;
+      if (motion.proposer) {
+        const found = state.selectedCountries.find(c => getCountryDisplayName(c) === motion.proposer);
+        if (found) {
+          state.amendmentSpeaker = found;
+        }
+      }
+      if (motion.topic) {
+        state.amendmentTopic = motion.topic;
+      }
+      state.speakingSubtab = 'amendment';
       switchTab('gsl');
     } else if (motion.type === 'suspend') {
       const totalMins = parseInt(motion.totalMins, 10) || 15;
