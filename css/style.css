@@ -3977,3 +3977,61 @@ body:not(.light-mode) {
     html:not(#_):not(#__) body.light-mode #modal-activity-log > div :is(h1, h2, h3, p, span, div, button#activity-log-close) {
       color: #F7F4EE !important;
     }
+
+    /* Unify timer control button sizes (重置 / 開始 / 暫停 / 下一位) */
+    html:not(#_):not(#__) body :is(
+      #btn-gsl-reset,
+      #btn-gsl-start,
+      #btn-gsl-pause,
+      #btn-gsl-next,
+      #btn-mod-reset,
+      #btn-mod-start,
+      #btn-mod-pause,
+      #btn-mod-next,
+      #btn-procon-reset,
+      #btn-procon-start,
+      #btn-procon-pause,
+      #btn-procon-next,
+      #btn-single-reset,
+      #btn-single-start,
+      #btn-single-pause,
+      #btn-single-set-time,
+      #btn-intro-to-procon,
+      #btn-unmod-reset,
+      #btn-unmod-start,
+      #btn-unmod-pause
+    ) {
+      min-width: calc(6.5rem * var(--content-scale)) !important;
+      font-size: calc(1rem * var(--content-scale)) !important;
+      line-height: 1.5 !important;
+      padding: calc(0.75rem * var(--content-scale)) calc(1.5rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+    }
+    html:not(#_):not(#__) body :is(
+      #btn-gsl-reset,
+      #btn-gsl-start,
+      #btn-gsl-pause,
+      #btn-gsl-next,
+      #btn-mod-reset,
+      #btn-mod-start,
+      #btn-mod-pause,
+      #btn-mod-next,
+      #btn-procon-reset,
+      #btn-procon-start,
+      #btn-procon-pause,
+      #btn-procon-next,
+      #btn-single-reset,
+      #btn-single-start,
+      #btn-single-pause,
+      #btn-single-set-time,
+      #btn-intro-to-procon,
+      #btn-unmod-reset,
+      #btn-unmod-start,
+      #btn-unmod-pause
+    ):not(.hidden) {
+      display: inline-flex !important;
+    }
+
