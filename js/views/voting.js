@@ -483,15 +483,16 @@
           titleInput.value = motionTypeName;
         }
 
+        const topicDisplay = (activeMotion.topic && activeMotion.topic.trim())
+          ? activeMotion.topic.trim()
+          : (activeMotion.type === 'mod' ? (t.generalDiscussion || '一般議題磋商') : motionTypeName);
+
         if (motionDescEl) {
           motionDescEl.classList.remove('hidden');
           const mCountry = state.selectedCountries.find(c => getCountryDisplayName(c) === activeMotion.proposer);
           const flagHtml = mCountry ? `<img src="${getFlagUrl(mCountry)}" class="w-5 h-3.5 inline-block rounded object-cover mr-1.5 align-middle border border-slate-300">` : '';
           if (motionProposerFlag) motionProposerFlag.innerHTML = flagHtml;
           if (motionDetailsText) {
-            const topicDisplay = (activeMotion.topic && activeMotion.topic.trim())
-              ? activeMotion.topic.trim()
-              : (activeMotion.type === 'mod' ? (t.generalDiscussion || '一般議題磋商') : motionTypeName);
             motionDetailsText.textContent = `${activeMotion.proposer} • ${topicDisplay}`;
           }
         }
