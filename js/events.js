@@ -554,16 +554,26 @@
       const input = document.getElementById(inputId);
       if (!input) return;
 
+      let initialVal = '';
+      let cancelled = false;
+
       input.addEventListener('focus', () => {
+        cancelled = false;
         const secs = getSecs();
         const m = Math.floor(secs / 60);
         const s = secs % 60;
-        input.value = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        initialVal = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        input.value = initialVal;
         input.select();
       });
 
       const apply = () => {
+        if (cancelled) {
+          cancelled = false;
+          return;
+        }
         const val = input.value.trim();
+        if (val === initialVal) return;
         let totalSecs = 0;
         if (val.includes(':')) {
           const parts = val.split(':');
@@ -592,6 +602,7 @@
         if (e.key === 'Enter') {
           input.blur();
         } else if (e.key === 'Escape') {
+          cancelled = true;
           const secs = getSecs();
           const m = Math.floor(secs / 60);
           const s = secs % 60;
@@ -710,6 +721,7 @@
           const newSecs = (parseFloat(val) || 3) * 60;
           state.singleDefaultTime = newSecs;
           state.singleTimeRemaining = newSecs;
+          saveToLocalStorage(true, true);
           renderAll();
         }
       });

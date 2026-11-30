@@ -1002,6 +1002,7 @@
           `;
           item.querySelector('button').addEventListener('click', () => {
             state.singleSpeaker = c;
+            state.singleDefaultTime = 60;
             state.singleTimeRemaining = 60;
             state.speakingSubtab = 'intro';
             switchTab('gsl');

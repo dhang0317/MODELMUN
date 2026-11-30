@@ -175,6 +175,7 @@
 
     // Single Speaker
     singleSpeaker: null,
+    singleDefaultTime: 60,
     singleTimeRemaining: 60,
     singleRunning: false,
     singleTimerInterval: null,
@@ -253,6 +254,7 @@
       unmodSecsRemaining: state.unmodSecsRemaining,
       unmodRunning: state.unmodRunning,
       singleSpeaker: state.singleSpeaker,
+      singleDefaultTime: state.singleDefaultTime || 60,
       singleTimeRemaining: state.singleTimeRemaining,
       singleRunning: state.singleRunning,
       speakingSubtab: state.speakingSubtab || 'gsl',
@@ -384,7 +386,7 @@
     state.selectedCountries = [];
     
     state.gslDefaultTime = 60;
-    state.gslRemainingTime = 90;
+    state.gslRemainingTime = 60;
     if (state.gslTimerInterval) clearInterval(state.gslTimerInterval);
     state.gslTimerInterval = null;
     state.gslRunning = false;
@@ -409,7 +411,8 @@
     state.unmodRunning = false;
 
     state.singleSpeaker = null;
-    state.singleTimeRemaining = 180;
+    state.singleDefaultTime = 60;
+    state.singleTimeRemaining = 60;
     if (state.singleTimerInterval) clearInterval(state.singleTimerInterval);
     state.singleTimerInterval = null;
     state.singleRunning = false;
@@ -595,6 +598,7 @@
     if (typeof parsed.unmodRunning !== 'undefined') state.unmodRunning = parsed.unmodRunning;
 
     if (typeof parsed.singleSpeaker !== 'undefined') state.singleSpeaker = parsed.singleSpeaker;
+    if (typeof parsed.singleDefaultTime !== 'undefined') state.singleDefaultTime = parsed.singleDefaultTime;
     if (typeof parsed.singleTimeRemaining !== 'undefined') state.singleTimeRemaining = parsed.singleTimeRemaining;
     if (typeof parsed.singleRunning !== 'undefined') state.singleRunning = parsed.singleRunning;
     if (parsed.speakingSubtab) state.speakingSubtab = parsed.speakingSubtab;
