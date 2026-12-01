@@ -4071,7 +4071,7 @@ body:not(.light-mode) {
     }
 
     /* Unify voting header action button sizes (否決 / 通過 / 執行動議 / 結算 / 重置票數) */
-    html:not(#_):not(#__) body :is(
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
       #btn-voting-motion-fail,
       #btn-voting-motion-second,
       #btn-motion-vote-execute,
@@ -4079,15 +4079,27 @@ body:not(.light-mode) {
       #btn-reset-votes
     ) {
       min-width: calc(5.5rem * var(--content-scale)) !important;
-      font-size: calc(0.75rem * var(--content-scale)) !important;
-      line-height: 1.25 !important;
-      padding: calc(0.45rem * var(--content-scale)) calc(0.9rem * var(--content-scale)) !important;
+      height: calc(2.25rem * var(--content-scale)) !important;
+      font-size: calc(0.875rem * var(--content-scale)) !important;
+      line-height: 1 !important;
+      padding: 0 calc(0.9rem * var(--content-scale)) !important;
       border-radius: calc(0.75rem * var(--content-scale)) !important;
       align-items: center !important;
       justify-content: center !important;
       white-space: nowrap !important;
+      box-sizing: border-box !important;
     }
-    html:not(#_):not(#__) body :is(
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-voting-motion-fail,
+      #btn-voting-motion-second,
+      #btn-motion-vote-execute,
+      #btn-adopt-vote,
+      #btn-reset-votes
+    ) span {
+      font-size: calc(0.875rem * var(--content-scale)) !important;
+      line-height: 1 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
       #btn-voting-motion-fail,
       #btn-voting-motion-second,
       #btn-motion-vote-execute,
