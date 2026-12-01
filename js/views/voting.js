@@ -281,7 +281,8 @@
       }
     });
 
-    grid.style.pointerEvents = isLocked ? 'none' : '';
+    grid.style.pointerEvents = '';
+    grid.classList.toggle('rollcall-locked', isLocked);
     grid.style.opacity = isLocked ? '0.85' : '1';
 
     state.selectedCountries.forEach((c) => {

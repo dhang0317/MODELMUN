@@ -4035,3 +4035,10 @@ body:not(.light-mode) {
       display: inline-flex !important;
     }
 
+    /* Keep rollcall list scrollable when locked; only block button clicks */
+    #grid-rollcall-delegates.rollcall-locked button {
+      pointer-events: none !important;
+      cursor: not-allowed !important;
+    }
+
+
