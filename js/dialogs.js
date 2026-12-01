@@ -15,11 +15,11 @@
         <h3 class="font-bold text-lg text-[#F7F4EE]">${title || ''}</h3>
         <button type="button" class="modal-close-icon p-1.5 text-[#D7CCC8] hover:text-white transition cursor-pointer">✕</button>
       </div>
-      ${message ? `<div class="text-sm text-[#EFEBE9] leading-relaxed font-medium">${message}</div>` : ''}
+      ${message ? `<div class="text-sm text-[#EFEBE9] leading-relaxed font-medium whitespace-pre-line">${message}</div>` : ''}
       ${showInput ? `<input type="text" class="modal-input w-full px-3 py-2 bg-[#2D1B18] border border-[#6D4C41] text-[#F7F4EE] placeholder-[#A1887F] rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[#F7F4EE] font-medium" value="${inputDefault}" placeholder="${inputPlaceholder}">` : ''}
       <div class="flex items-center justify-end space-x-2 pt-2">
-        ${cancelText !== false ? `<button type="button" class="modal-btn-cancel px-4 py-2 border border-[#6D4C41] bg-[#4E342E] hover:bg-[#5D4037] text-[#F7F4EE] rounded-xl text-xs font-semibold cursor-pointer">${noBtnText}</button>` : ''}
-        <button type="button" class="modal-btn-confirm px-5 py-2 bg-[#F7F4EE] hover:bg-white text-[#3E2723] rounded-xl text-xs font-bold shadow border border-[#F7F4EE] cursor-pointer">${okBtnText}</button>
+        ${cancelText !== false ? `<button type="button" class="modal-btn-cancel min-w-[6rem] inline-flex items-center justify-center px-4 py-2 border border-[#6D4C41] bg-[#4E342E] hover:bg-[#5D4037] text-[#F7F4EE] rounded-xl text-xs font-semibold cursor-pointer">${noBtnText}</button>` : ''}
+        <button type="button" class="modal-btn-confirm min-w-[6rem] inline-flex items-center justify-center px-4 py-2 bg-[#F7F4EE] hover:bg-white text-[#3E2723] rounded-xl text-xs font-bold shadow border border-[#F7F4EE] cursor-pointer">${okBtnText}</button>
       </div>
     `;
 
