@@ -4070,4 +4070,31 @@ body:not(.light-mode) {
       white-space: nowrap !important;
     }
 
+    /* Unify voting header action button sizes (否決 / 通過 / 執行動議 / 結算 / 重置票數) */
+    html:not(#_):not(#__) body :is(
+      #btn-voting-motion-fail,
+      #btn-voting-motion-second,
+      #btn-motion-vote-execute,
+      #btn-adopt-vote,
+      #btn-reset-votes
+    ) {
+      min-width: calc(5.5rem * var(--content-scale)) !important;
+      font-size: calc(0.75rem * var(--content-scale)) !important;
+      line-height: 1.25 !important;
+      padding: calc(0.45rem * var(--content-scale)) calc(0.9rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+    }
+    html:not(#_):not(#__) body :is(
+      #btn-voting-motion-fail,
+      #btn-voting-motion-second,
+      #btn-motion-vote-execute,
+      #btn-adopt-vote,
+      #btn-reset-votes
+    ):not(.hidden) {
+      display: inline-flex !important;
+    }
+
 
