@@ -4041,4 +4041,17 @@ body:not(.light-mode) {
       cursor: not-allowed !important;
     }
 
+    /* Unify rollcall bulk action button sizes (全設為未點名 / 全設為出席 / 全設為缺席) */
+    html:not(#_):not(#__) body :is(
+      #btn-set-all-uncalled,
+      #btn-set-all-present,
+      #btn-set-all-absent
+    ) {
+      min-width: calc(7.5rem * var(--content-scale)) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+    }
+
 
