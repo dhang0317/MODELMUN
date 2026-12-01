@@ -257,8 +257,8 @@
       btnLock.setAttribute('aria-checked', isLocked ? 'true' : 'false');
       if (lockLabel) {
         lockLabel.textContent = isLocked
-          ? (state.language === 'zh' ? '已鎖定' : 'Locked')
-          : (state.language === 'zh' ? '鎖定' : 'Lock');
+          ? (state.language === 'zh' ? '已鎖定' : (state.language === 'fr' ? 'Verrouillé' : 'Locked'))
+          : (state.language === 'zh' ? '鎖定' : (state.language === 'fr' ? 'Verrouiller' : 'Lock'));
       }
       if (lockTrack) {
         lockTrack.className = `relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 p-0.5 ${
@@ -596,26 +596,30 @@
     if (elCheckEligible) elCheckEligible.textContent = eligibleCountCheck;
     if (elCheckPv) elCheckPv.textContent = pvCountCheck;
     if (elPvList) {
+      const pvLabel = t.pvCountriesLabel || (state.language === 'zh' ? 'PV 國家：' : 'P&V Countries:');
+      const noneLabel = t.noneText || (state.language === 'zh' ? '無' : 'None');
       if (pvCountries.length === 0) {
-        elPvList.innerHTML = '<span class="font-semibold">PV 國家：</span><span>無</span>';
+        elPvList.innerHTML = `<span class="font-semibold">${pvLabel}</span><span>${noneLabel}</span>`;
       } else {
-        elPvList.innerHTML = '<span class="font-semibold mr-1">PV 國家：</span>' + pvCountries.map(c =>
+        elPvList.innerHTML = `<span class="font-semibold mr-1">${pvLabel}</span>` + pvCountries.map(c =>
           `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-800 font-medium"><img src="${getFlagUrl(c)}" class="w-4 h-3 object-cover rounded-sm border border-slate-200 shrink-0"><span>${getCountryDisplayName(c)}</span></span>`
         ).join('');
       }
     }
     if (elCheckStatus) {
       if (eligibleCountCheck === 0) {
-        elCheckStatus.textContent = '尚未點名';
+        elCheckStatus.textContent = state.language === 'zh' ? '尚未點名' : (state.language === 'fr' ? 'Appel non effectué' : 'No Roll Call');
         elCheckStatus.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700';
       } else if (totalCastCheck === eligibleCountCheck) {
-        elCheckStatus.textContent = '✓ 票數與人數相符';
+        elCheckStatus.textContent = state.language === 'zh' ? '✓ 票數與人數相符' : (state.language === 'fr' ? '✓ Votes complets' : '✓ All Votes Cast');
         elCheckStatus.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/40';
       } else if (totalCastCheck < eligibleCountCheck) {
-        elCheckStatus.textContent = `尚差 ${eligibleCountCheck - totalCastCheck} 票未投`;
+        const diff = eligibleCountCheck - totalCastCheck;
+        elCheckStatus.textContent = state.language === 'zh' ? `尚差 ${diff} 票未投` : (state.language === 'fr' ? `${diff} vote(s) restant(s)` : `${diff} vote(s) remaining`);
         elCheckStatus.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-800 border border-amber-500/40';
       } else {
-        elCheckStatus.textContent = `⚠ 票數超出人數 (+${totalCastCheck - eligibleCountCheck})`;
+        const extra = totalCastCheck - eligibleCountCheck;
+        elCheckStatus.textContent = state.language === 'zh' ? `⚠ 票數超出人數 (+${extra})` : (state.language === 'fr' ? `⚠ Votes en excès (+${extra})` : `⚠ Excess votes (+${extra})`);
         elCheckStatus.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-800 border border-rose-500/40';
       }
     }

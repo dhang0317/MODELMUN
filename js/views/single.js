@@ -8,9 +8,9 @@
     const titleEl = document.getElementById('single-motion-title');
     if (titleEl) {
       if (isAmend) {
-        titleEl.textContent = '介紹修正案';
+        titleEl.textContent = t.speakingSubtabAmendment || 'Amendment Intro';
       } else if (state.speakingSubtab === 'intro') {
-        titleEl.textContent = '草案介紹';
+        titleEl.textContent = t.speakingSubtabIntro || 'Draft Intro';
       } else if (state.singleMotionType) {
         titleEl.textContent = formatMotionType(state.singleMotionType);
       } else {
