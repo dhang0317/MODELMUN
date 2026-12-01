@@ -1618,40 +1618,30 @@
       if (curMot) {
         const targetIdx = (typeof curMot.originalIndex === 'number') ? curMot.originalIndex : 0;
         const mTitle = curMot.topic ? `${formatMotionType(curMot.type)}：${curMot.topic}` : formatMotionType(curMot.type);
-        showModal({
-          title: state.language === 'zh' ? '確認結算動議' : 'Settle Motion',
-          message: state.language === 'zh' 
-            ? `確定要結算此動議嗎？\n【${mTitle}】\n(贊成: ${counts.favor}，反對: ${counts.against}，棄權: ${counts.abstain})\n結算結果：${resultLabel}`
-            : `Settle this motion?\n【${mTitle}】\n(In Favor: ${counts.favor}, Against: ${counts.against}, Abstain: ${counts.abstain})\nResult: ${resultLabel}`,
-          confirmText: state.language === 'zh' ? '確認結算' : 'Settle',
-          cancelText: t.cancel || '取消',
-          onConfirm: () => {
-            clearAllSessionVotes();
-            saveToLocalStorage(true, true);
-            renderSessionVotesGrid();
-            updateScoreboardAndVerdict();
-            if (isPassed) {
-              if (typeof executeMotion === 'function') {
-                executeMotion(curMot, targetIdx);
-              }
-            } else {
-              state.votingMotion = null;
-              state.activeVoteTarget = 'resolution';
-              state.voteTopic = '';
-              if (typeof removeMotion === 'function') {
-                removeMotion(targetIdx);
-              } else if (Array.isArray(state.motions)) {
-                state.motions.splice(targetIdx, 1);
-              }
-              saveToLocalStorage(true, true);
-              renderAll();
-              customAlert(
-                state.language === 'zh' ? '未通過' : 'Failed',
-                state.language === 'zh' ? `動議【${mTitle}】未通過。` : `Motion 【${mTitle}】 failed.`
-              );
-            }
+        clearAllSessionVotes();
+        saveToLocalStorage(true, true);
+        renderSessionVotesGrid();
+        updateScoreboardAndVerdict();
+        if (isPassed) {
+          if (typeof executeMotion === 'function') {
+            executeMotion(curMot, targetIdx);
           }
-        });
+        } else {
+          state.votingMotion = null;
+          state.activeVoteTarget = 'resolution';
+          state.voteTopic = '';
+          if (typeof removeMotion === 'function') {
+            removeMotion(targetIdx);
+          } else if (Array.isArray(state.motions)) {
+            state.motions.splice(targetIdx, 1);
+          }
+          saveToLocalStorage(true, true);
+          renderAll();
+          customAlert(
+            state.language === 'zh' ? '未通過' : 'Failed',
+            state.language === 'zh' ? `動議【${mTitle}】未通過。` : `Motion 【${mTitle}】 failed.`
+          );
+        }
         return;
       } else {
         // 若當前處於 motion 模式但已無待決動議，自動重設為一般表決並進入會期/決議案結算
