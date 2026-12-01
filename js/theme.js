@@ -143,47 +143,26 @@
         ]
       },
       {
-        name: isZh ? '2. 深巧與柔霧玫瑰粉' : '2. Dark Chocolate & Dusty Rose',
+        name: isZh ? '2. 柔霧玫瑰粉' : '2. Dusty Rose',
         shades: [
-          { shade: isZh ? '柔霧玫瑰粉' : 'Dusty Rose', hex: '#D8A47F' },
-          { shade: isZh ? '淺杏粉' : 'Pale Apricot', hex: '#F5EBE6' }
+          { shade: isZh ? '柔霧玫瑰粉' : 'Dusty Rose', hex: '#D8A47F' }
         ]
       },
       {
-        name: isZh ? '3. 深巧與灰湖藍' : '3. Dark Chocolate & Slate Lake Blue',
+        name: isZh ? '3. 灰湖藍' : '3. Slate Lake Blue',
         shades: [
-          { shade: isZh ? '灰湖藍' : 'Slate Lake Blue', hex: '#7D9D9C' },
-          { shade: isZh ? '晨霧淺灰' : 'Mist Light Grey', hex: '#E4E8E8' }
+          { shade: isZh ? '灰湖藍' : 'Slate Lake Blue', hex: '#7D9D9C' }
         ]
       },
       {
-        name: isZh ? '4. 奶油白與柔杏桃' : '4. Cream White & Soft Peach',
+        name: isZh ? '4. 覆盆子酒紅' : '4. Raspberry Wine',
         shades: [
-          { shade: isZh ? '奶油白' : 'Cream White', hex: '#F7F4EE' },
-          { shade: isZh ? '柔杏桃' : 'Soft Peach', hex: '#E7B596' },
-          { shade: isZh ? '鼠尾草灰' : 'Sage Grey', hex: '#9CAAA2' }
+          { shade: isZh ? '淺酒紅 (覆盆子)' : 'Raspberry Wine', hex: '#913D48' }
         ]
       },
       {
-        name: isZh ? '5. 覆盆子酒紅 × 焦糖杏' : '5. Raspberry Wine × Caramel Apricot',
+        name: isZh ? '5. 香檳淡金' : '5. Champagne Gold',
         shades: [
-          { shade: isZh ? '淺酒紅 (覆盆子)' : 'Raspberry Wine', hex: '#913D48' },
-          { shade: isZh ? '焦糖杏' : 'Caramel Apricot', hex: '#C48B68' }
-        ]
-      },
-      {
-        name: isZh ? '7. 乾燥玫瑰酒紅 × 霧霾灰藍' : '7. Dried Rose Wine × Hazy Slate Blue',
-        shades: [
-          { shade: isZh ? '乾燥玫瑰酒紅' : 'Dried Rose Wine', hex: '#9E5362' },
-          { shade: isZh ? '霧霾灰藍' : 'Hazy Slate Blue', hex: '#8898A6' },
-          { shade: isZh ? '晨霧灰' : 'Morning Mist', hex: '#EAE6E3' }
-        ]
-      },
-      {
-        name: isZh ? '8. 木質淡酒紅 × 柔杏粉' : '8. Woody Bordeaux × Soft Apricot Pink',
-        shades: [
-          { shade: isZh ? '淺波爾多紅' : 'Light Bordeaux', hex: '#873E49' },
-          { shade: isZh ? '柔杏粉' : 'Soft Apricot Pink', hex: '#E8C8BE' },
           { shade: isZh ? '香檳淡金' : 'Champagne Gold', hex: '#D6B575' }
         ]
       }
