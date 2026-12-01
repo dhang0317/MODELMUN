@@ -460,6 +460,21 @@
     document.getElementById('btn-unmod-start').addEventListener('click', startUnmodTimer);
     document.getElementById('btn-unmod-pause').addEventListener('click', pauseUnmodTimer);
     document.getElementById('btn-unmod-reset').addEventListener('click', resetUnmodTimer);
+    const btnUnmodSetTimeCtrl = document.getElementById('btn-unmod-set-time-ctrl');
+    if (btnUnmodSetTimeCtrl) {
+      btnUnmodSetTimeCtrl.addEventListener('click', () => {
+        const t = I18N[state.language] || I18N.en;
+        customPrompt(t.unmod, t.enterUnmodTimePrompt, Math.round((state.unmodTotalSecs || state.unmodSecsRemaining) / 60), (val) => {
+          if (val) {
+            const total = (parseInt(val) || 15) * 60;
+            state.unmodTotalSecs = total;
+            state.unmodSecsRemaining = total;
+            saveToLocalStorage();
+            renderAll();
+          }
+        });
+      });
+    }
     const btnUnmodSetup = document.getElementById('btn-unmod-setup');
     if (btnUnmodSetup) {
       btnUnmodSetup.addEventListener('click', () => {

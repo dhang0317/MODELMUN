@@ -4045,7 +4045,8 @@ body:not(.light-mode) {
     html:not(#_):not(#__) body :is(
       #btn-gsl-set-time-ctrl,
       #btn-mod-set-time-ctrl,
-      #btn-procon-set-time-ctrl
+      #btn-procon-set-time-ctrl,
+      #btn-unmod-set-time-ctrl
     ) {
       min-width: calc(6.5rem * var(--content-scale)) !important;
       font-size: calc(1rem * var(--content-scale)) !important;
