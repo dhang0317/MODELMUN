@@ -380,6 +380,12 @@
       document.getElementById('input-time-minutes').value = m;
       document.getElementById('input-time-seconds').value = s;
     });
+    const btnGslSetTimeCtrl = document.getElementById('btn-gsl-set-time-ctrl');
+    if (btnGslSetTimeCtrl) {
+      btnGslSetTimeCtrl.addEventListener('click', () => {
+        document.getElementById('btn-gsl-set-time').click();
+      });
+    }
     document.getElementById('btn-save-speaking-time').addEventListener('click', () => {
       const m = parseInt(document.getElementById('input-time-minutes').value) || 0;
       const s = parseInt(document.getElementById('input-time-seconds').value) || 0;
@@ -396,6 +402,21 @@
     document.getElementById('btn-mod-pause').addEventListener('click', pauseModTimer);
     document.getElementById('btn-mod-reset').addEventListener('click', resetModTimer);
     document.getElementById('btn-mod-next').addEventListener('click', nextModSpeaker);
+    const btnModSetTimeCtrl = document.getElementById('btn-mod-set-time-ctrl');
+    if (btnModSetTimeCtrl) {
+      btnModSetTimeCtrl.addEventListener('click', () => {
+        const t = I18N[state.language] || I18N.en;
+        customPrompt(t.mod || '主持磋商', state.language === 'zh' ? '請輸入個別代表發言時間（秒）：' : 'Enter individual speaking time (seconds):', String(state.modSpeakerSecs || 60), (val) => {
+          if (val) {
+            const secs = parseInt(val, 10) || 60;
+            state.modSpeakerSecs = secs;
+            state.modSpeakerSecsRemaining = secs;
+            saveToLocalStorage(true, true);
+            renderAll();
+          }
+        });
+      });
+    }
 
     document.getElementById('btn-mod-add-speaker').addEventListener('click', () => {
       openAddSpeakerModal((c) => {
@@ -549,7 +570,12 @@
       });
     }
 
-    // Helper for direct typing on any timer display
+    const btnProconSetTimeCtrl = document.getElementById('btn-procon-set-time-ctrl');
+    if (btnProconSetTimeCtrl && btnProconSetTime) {
+      btnProconSetTimeCtrl.addEventListener('click', () => {
+        btnProconSetTime.click();
+      });
+    }
     function setupDirectTimerInput(inputId, getSecs, onApply) {
       const input = document.getElementById(inputId);
       if (!input) return;

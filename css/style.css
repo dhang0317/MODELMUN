@@ -4041,7 +4041,22 @@ body:not(.light-mode) {
       cursor: not-allowed !important;
     }
 
-    /* Unify rollcall bulk action button sizes (全設為未點名 / 全設為出席 / 全設為缺席) */
+    /* Unify timer control button sizes (重置 / 開始 / 暫停 / 下一位 / 設定時間) */
+    html:not(#_):not(#__) body :is(
+      #btn-gsl-set-time-ctrl,
+      #btn-mod-set-time-ctrl,
+      #btn-procon-set-time-ctrl
+    ) {
+      min-width: calc(6.5rem * var(--content-scale)) !important;
+      font-size: calc(1rem * var(--content-scale)) !important;
+      line-height: 1.5 !important;
+      padding: calc(0.75rem * var(--content-scale)) calc(1.5rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+    }
     html:not(#_):not(#__) body :is(
       #btn-set-all-uncalled,
       #btn-set-all-present,
