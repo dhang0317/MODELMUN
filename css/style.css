@@ -4109,4 +4109,18 @@ body:not(.light-mode) {
       display: inline-flex !important;
     }
 
+    /* Apply Iansui font to timer digits with tabular-nums to prevent jitter */
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #gsl-timer-display,
+      #mod-speaker-timer-display,
+      #unmod-timer-display,
+      #procon-timer-display,
+      #single-timer-display,
+      #recess-timer-display,
+      .timer-direct-input
+    ) {
+      font-family: 'Iansui', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+
 
