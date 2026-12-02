@@ -4123,4 +4123,16 @@ body:not(.light-mode) {
       font-variant-numeric: tabular-nums !important;
     }
 
+    /* Ensure both cards in Setup view have identical height on tablet/desktop */
+    @media (min-width: 768px) {
+      #panel-setup-template > .grid {
+        align-items: stretch !important;
+        grid-auto-rows: minmax(0, 1fr) !important;
+      }
+      #panel-setup-template > .grid > div {
+        height: 100% !important;
+        min-height: 0 !important;
+      }
+    }
+
 
