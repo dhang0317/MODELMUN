@@ -4138,4 +4138,37 @@ body:not(.light-mode) {
       }
     }
 
+    /* Unify motion action button sizes (否決 / 前往投票 / 通過) */
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-hero-motion-fail,
+      #btn-hero-motion-vote,
+      #btn-hero-motion-second
+    ) {
+      min-width: calc(6.5rem * var(--content-scale)) !important;
+      height: calc(2.5rem * var(--content-scale)) !important;
+      font-size: calc(0.875rem * var(--content-scale)) !important;
+      line-height: 1 !important;
+      padding: 0 calc(1rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-hero-motion-fail,
+      #btn-hero-motion-vote,
+      #btn-hero-motion-second
+    ) span {
+      font-size: calc(0.875rem * var(--content-scale)) !important;
+      line-height: 1 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-hero-motion-fail,
+      #btn-hero-motion-vote,
+      #btn-hero-motion-second
+    ):not(.hidden) {
+      display: inline-flex !important;
+    }
+
 
