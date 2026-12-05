@@ -107,7 +107,6 @@
         saveToLocalStorage(true);
         renderAll();
       }
-      showToast(state.language === 'zh' ? `歡迎回來，${state.currentUser.name}！` : `Welcome back, ${state.currentUser.name}!`, 'success');
     }
 
     function handleGoogleCredential(response) {
