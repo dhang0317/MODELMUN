@@ -4228,4 +4228,47 @@ body:not(.light-mode) {
       border-bottom: 1px solid #5D4037 !important;
     }
 
+    /* Combine #view-gsl subtab bar and speaking panel into one unified card */
+    html:not(#_):not(#__):not(#___):not(#____) body:not(.light-mode) #view-gsl > div.max-w-6xl {
+      background-color: #F7F4EE !important;
+      border-radius: 1rem !important;
+      border: 1px solid #E7E0D8 !important;
+      gap: 0 !important;
+      overflow: hidden !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body.light-mode #view-gsl > div.max-w-6xl {
+      background-color: #3E2723 !important;
+      border-radius: 1rem !important;
+      border: 1px solid #5D4037 !important;
+      gap: 0 !important;
+      overflow: hidden !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body #view-gsl > div.max-w-6xl > div:first-child {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      margin-bottom: 0 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body:not(.light-mode) #view-gsl > div.max-w-6xl > div:first-child {
+      border-bottom: 1px solid #E7E0D8 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body.light-mode #view-gsl > div.max-w-6xl > div:first-child {
+      border-bottom: 1px solid #5D4037 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body #view-gsl :is(
+      #panel-speaking-intro > div,
+      #panel-speaking-gsl > div > div,
+      #panel-speaking-mod > div > div,
+      #panel-speaking-procon > div > div,
+      #panel-speaking-procon > div > div > div
+    ) {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
 
