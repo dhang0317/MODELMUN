@@ -4142,7 +4142,10 @@ body:not(.light-mode) {
     html:not(#_):not(#__):not(#___):not(#____) body :is(
       #btn-hero-motion-fail,
       #btn-hero-motion-vote,
-      #btn-hero-motion-second
+      #btn-hero-motion-second,
+      #list-motions .btn-vote-motion-fail,
+      #list-motions .btn-vote-motion-vote,
+      #list-motions .btn-vote-motion-pass
     ) {
       min-width: calc(6.5rem * var(--content-scale)) !important;
       height: calc(2.5rem * var(--content-scale)) !important;
@@ -4158,7 +4161,10 @@ body:not(.light-mode) {
     html:not(#_):not(#__):not(#___):not(#____) body :is(
       #btn-hero-motion-fail,
       #btn-hero-motion-vote,
-      #btn-hero-motion-second
+      #btn-hero-motion-second,
+      #list-motions .btn-vote-motion-fail,
+      #list-motions .btn-vote-motion-vote,
+      #list-motions .btn-vote-motion-pass
     ) span {
       font-size: calc(0.875rem * var(--content-scale)) !important;
       line-height: 1 !important;
@@ -4166,7 +4172,10 @@ body:not(.light-mode) {
     html:not(#_):not(#__):not(#___):not(#____) body :is(
       #btn-hero-motion-fail,
       #btn-hero-motion-vote,
-      #btn-hero-motion-second
+      #btn-hero-motion-second,
+      #list-motions .btn-vote-motion-fail,
+      #list-motions .btn-vote-motion-vote,
+      #list-motions .btn-vote-motion-pass
     ):not(.hidden) {
       display: inline-flex !important;
     }

@@ -131,7 +131,6 @@
         const rowTopic = getMotionDisplayTopic(m);
         row.innerHTML = `
           <div class="flex items-center space-x-3 min-w-0 flex-1">
-            <span class="flex-shrink-0 w-6 h-6 rounded-full border border-subtle bg-surface-tertiary flex items-center justify-center text-[10px] font-mono text-content-secondary font-medium">#${i + 1}</span>
             <img src="${flagUrl}" class="w-6 h-4 object-cover rounded shadow-sm flex-shrink-0 border border-subtle" onerror="this.src='https://flagcdn.com/w80/un.png'">
             <div class="min-w-0">
               <div class="flex items-center space-x-2 flex-wrap">
