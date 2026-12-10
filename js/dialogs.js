@@ -1,3 +1,15 @@
+  // --- HTML ESCAPE HELPER ---
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+  window.escapeHtml = escapeHtml;
+
   // --- CUSTOM UI MODAL HELPER (NO BROWSER ALERT / PROMPT) ---
   function showModal({ title, message, showInput = false, inputDefault = '', inputPlaceholder = '', confirmText = null, cancelText = null, onConfirm = null }) {
     const backdrop = document.createElement('div');
@@ -6,28 +18,42 @@
     const box = document.createElement('div');
     box.className = 'custom-dialog-box bg-[#3E2723] text-[#F7F4EE] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 transform transition-all scale-100 border border-[#5D4037]';
 
-    const lang = state.language;
-    const okBtnText = confirmText || I18N[lang].confirm;
-    const noBtnText = cancelText || I18N[lang].cancel;
+    const t = I18N[state.language] || I18N.en;
+    const okBtnText = confirmText || t.confirm;
+    const noBtnText = cancelText || t.cancel;
 
     box.innerHTML = `
       <div class="flex items-center justify-between border-b border-[#5D4037] pb-3">
-        <h3 class="font-bold text-lg text-[#F7F4EE]">${title || ''}</h3>
+        <h3 class="modal-title font-bold text-lg text-[#F7F4EE]"></h3>
         <button type="button" class="modal-close-icon p-1.5 text-[#D7CCC8] hover:text-white transition cursor-pointer">✕</button>
       </div>
-      ${message ? `<div class="text-sm text-[#EFEBE9] leading-relaxed font-medium whitespace-pre-line">${message}</div>` : ''}
-      ${showInput ? `<input type="text" class="modal-input w-full px-3 py-2 bg-[#2D1B18] border border-[#6D4C41] text-[#F7F4EE] placeholder-[#A1887F] rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[#F7F4EE] font-medium" value="${inputDefault}" placeholder="${inputPlaceholder}">` : ''}
+      ${message ? `<div class="modal-message text-sm text-[#EFEBE9] leading-relaxed font-medium whitespace-pre-line"></div>` : ''}
+      ${showInput ? `<input type="text" class="modal-input w-full px-3 py-2 bg-[#2D1B18] border border-[#6D4C41] text-[#F7F4EE] placeholder-[#A1887F] rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-[#F7F4EE] font-medium">` : ''}
       <div class="flex items-center justify-end space-x-2 pt-2">
-        ${cancelText !== false ? `<button type="button" class="modal-btn-cancel min-w-[6rem] inline-flex items-center justify-center px-4 py-2 border border-[#6D4C41] bg-[#4E342E] hover:bg-[#5D4037] text-[#F7F4EE] rounded-xl text-xs font-semibold cursor-pointer">${noBtnText}</button>` : ''}
-        <button type="button" class="modal-btn-confirm min-w-[6rem] inline-flex items-center justify-center px-4 py-2 bg-[#F7F4EE] hover:bg-white text-[#3E2723] rounded-xl text-xs font-bold shadow border border-[#F7F4EE] cursor-pointer">${okBtnText}</button>
+        ${cancelText !== false ? `<button type="button" class="modal-btn-cancel min-w-[6rem] inline-flex items-center justify-center px-4 py-2 border border-[#6D4C41] bg-[#4E342E] hover:bg-[#5D4037] text-[#F7F4EE] rounded-xl text-xs font-semibold cursor-pointer"></button>` : ''}
+        <button type="button" class="modal-btn-confirm min-w-[6rem] inline-flex items-center justify-center px-4 py-2 bg-[#F7F4EE] hover:bg-white text-[#3E2723] rounded-xl text-xs font-bold shadow border border-[#F7F4EE] cursor-pointer"></button>
       </div>
     `;
+
+    const titleEl = box.querySelector('.modal-title');
+    if (titleEl) titleEl.textContent = title || '';
+    const msgEl = box.querySelector('.modal-message');
+    if (msgEl) msgEl.textContent = message || '';
+    const cancelEl = box.querySelector('.modal-btn-cancel');
+    if (cancelEl) cancelEl.textContent = noBtnText || '';
+    const confirmEl = box.querySelector('.modal-btn-confirm');
+    if (confirmEl) confirmEl.textContent = okBtnText || '';
+
+    const inputField = box.querySelector('.modal-input');
+    if (inputField) {
+      inputField.value = inputDefault ?? '';
+      inputField.placeholder = inputPlaceholder || '';
+    }
 
     backdrop.appendChild(box);
     document.body.appendChild(backdrop);
     if (window.lucide) window.lucide.createIcons();
 
-    const inputField = box.querySelector('.modal-input');
     if (inputField) {
       setTimeout(() => {
         inputField.focus();
@@ -79,10 +105,9 @@
     }`;
     
     const icon = type === 'success' ? 'check-circle' : (type === 'error' ? 'alert-circle' : 'info');
-    toast.innerHTML = `
-      <i data-lucide="${icon}" class="w-3.5 h-3.5 flex-shrink-0"></i>
-      <span class="truncate">${message}</span>
-    `;
+    toast.innerHTML = `<i data-lucide="${icon}" class="w-3.5 h-3.5 flex-shrink-0"></i><span class="toast-msg truncate"></span>`;
+    const msgSpan = toast.querySelector('.toast-msg');
+    if (msgSpan) msgSpan.textContent = message || '';
 
     container.appendChild(toast);
     if (window.lucide) window.lucide.createIcons();

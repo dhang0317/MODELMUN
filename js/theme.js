@@ -325,9 +325,9 @@
     if (snapDark) {
       snapDark.addEventListener('click', () => {
         if (slider) {
-          slider.value = -50;
-          currentSliderVal = -50;
-          if (sliderValDisplay) sliderValDisplay.innerText = '-50%';
+          slider.value = -80;
+          currentSliderVal = -80;
+          if (sliderValDisplay) sliderValDisplay.innerText = '-80%';
           updateActiveColor(true);
         }
       });
@@ -336,9 +336,9 @@
     if (snapLight) {
       snapLight.addEventListener('click', () => {
         if (slider) {
-          slider.value = 50;
-          currentSliderVal = 50;
-          if (sliderValDisplay) sliderValDisplay.innerText = '+50%';
+          slider.value = 80;
+          currentSliderVal = 80;
+          if (sliderValDisplay) sliderValDisplay.innerText = '+80%';
           updateActiveColor(true);
         }
       });

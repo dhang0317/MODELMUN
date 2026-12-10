@@ -1,5 +1,8 @@
+  let lastAutoConcludedRes = null;
+
   // Check if roll call voting for a motion has finished, determine pass/fail, and auto-navigate
   function clearAllSessionVotes() {
+    lastAutoConcludedRes = null;
     if (Array.isArray(state.sessionVotes)) {
       state.sessionVotes.forEach(s => {
         s.favor = 0;
@@ -18,6 +21,18 @@
   }
   window.clearAllSessionVotes = clearAllSessionVotes;
 
+  function findMotionIndex(motion) {
+    if (!motion || !Array.isArray(state.motions)) return -1;
+    if (motion.id != null) {
+      const byId = state.motions.findIndex(m => m.id === motion.id);
+      if (byId !== -1) return byId;
+    }
+    if (typeof motion.originalIndex === 'number' && motion.originalIndex >= 0 && motion.originalIndex < state.motions.length) {
+      return motion.originalIndex;
+    }
+    return -1;
+  }
+
   function checkMotionVotingAutoFinish(eligibleVoters, favorCount, againstCount, remainingToVote, requiredMajority) {
     if (state.activeVoteTarget !== 'motion' || state.currentTab !== 'vote') return;
     const curMot = state.votingMotion || (state.motions && state.motions[0]);
@@ -32,12 +47,12 @@
     if (state.voteThreshold === 'twothirds') {
       isPassed = (favorCount > 0 && favorCount >= requiredMajority);
     } else {
-      isPassed = (favorCount > againstCount);
+      isPassed = (favorCount >= requiredMajority && favorCount > againstCount);
     }
 
     const motName = formatMotionType(curMot.type);
     const motProposer = curMot.proposer || '';
-    const originalIdx = (typeof curMot.originalIndex === 'number') ? curMot.originalIndex : 0;
+    const targetIdx = findMotionIndex(curMot);
 
     // Prevent re-triggering during transition
     state.activeVoteTarget = 'resolution';
@@ -51,7 +66,7 @@
         showToast(passMsg, 'success', 3500);
       }
       setTimeout(() => {
-        executeMotion(curMot, originalIdx);
+        executeMotion(curMot, targetIdx);
       }, 500);
     } else {
       if (typeof showToast === 'function') {
@@ -72,10 +87,13 @@
             s.status = '';
           });
         }
-        if (typeof removeMotion === 'function') {
-          removeMotion(originalIdx);
-        } else if (typeof originalIdx === 'number' && originalIdx >= 0 && state.motions) {
-          state.motions.splice(originalIdx, 1);
+        const liveIdx = findMotionIndex(curMot);
+        if (liveIdx >= 0) {
+          if (typeof removeMotion === 'function') {
+            removeMotion(liveIdx);
+          } else if (state.motions) {
+            state.motions.splice(liveIdx, 1);
+          }
         }
         switchTab('motions');
       }, 700);
@@ -83,7 +101,6 @@
   }
 
   // Check if roll call voting for a substantive draft resolution has finished, determine pass/fail, and auto-conclude
-  let lastAutoConcludedRes = null;
   function checkResolutionVotingAutoFinish(eligibleVoters, favorCount, againstCount, requiredMajority) {
     if (state.activeVoteTarget === 'motion' || state.currentTab !== 'vote') return;
     const resTitle = (state.voteResolutionTitle || state.resolutionTitle) || 'Draft Resolution 1.1';
@@ -101,7 +118,7 @@
     } else if (state.voteThreshold === 'twothirds') {
       isPassed = (favorCount > 0 && favorCount >= requiredMajority);
     } else {
-      isPassed = (favorCount > againstCount);
+      isPassed = (favorCount >= requiredMajority && favorCount > againstCount);
     }
 
     state.resolutionPassed = isPassed;
@@ -714,7 +731,7 @@
         } else if (state.voteThreshold === 'consensus') {
           verdictElem.textContent = (againstCount === 0 && favorCount > 0) ? (t.passed || 'PASSED').toUpperCase() : (t.failed || 'FAILED').toUpperCase();
         } else {
-          verdictElem.textContent = (favorCount > againstCount) ? (t.passed || 'PASSED').toUpperCase() : (t.failed || 'FAILED').toUpperCase();
+          verdictElem.textContent = (favorCount >= requiredMajority && favorCount > againstCount) ? (t.passed || 'PASSED').toUpperCase() : (t.failed || 'FAILED').toUpperCase();
         }
       } else if (state.voteThreshold === 'consensus') {
         if (againstCount > 0) {
@@ -745,15 +762,15 @@
       } else {
         // Simple majority
         if (remainingToVote > 0) {
-          if (favorCount > againstCount + remainingToVote) {
+          if (favorCount >= requiredMajority && favorCount > againstCount + remainingToVote) {
             verdictElem.textContent = (t.passed || 'PASSED').toUpperCase();
-          } else if (favorCount + remainingToVote <= againstCount) {
+          } else if (favorCount + remainingToVote < requiredMajority || favorCount + remainingToVote <= againstCount) {
             verdictElem.textContent = (t.failed || 'FAILED').toUpperCase();
           } else {
             verdictElem.textContent = (t.inProgress || 'VOTING IN PROGRESS').toUpperCase();
           }
         } else {
-          if (favorCount > againstCount) {
+          if (favorCount >= requiredMajority && favorCount > againstCount) {
             verdictElem.textContent = (t.passed || 'PASSED').toUpperCase();
           } else {
             verdictElem.textContent = (t.failed || 'FAILED').toUpperCase();
@@ -1553,19 +1570,16 @@
     } else if (state.voteThreshold === 'consensus') {
       return againstCount === 0 && favorCount > 0;
     }
-    return favorCount > againstCount;
+    return favorCount >= requiredMajority && favorCount > againstCount;
   }
 
   function getCurrentVoteCounts() {
     if (state.votingSubtab === 'session' && Array.isArray(state.sessionVotes) && state.sessionVotes.length > 0) {
-      const activeSess = state.sessionVotes.find(s => s.id === state.activeSessionId) || state.sessionVotes[0];
-      if (activeSess) {
-        return {
-          favor: activeSess.favor || 0,
-          against: activeSess.against || 0,
-          abstain: activeSess.abstain || 0
-        };
-      }
+      return {
+        favor: state.sessionVotes.reduce((sum, s) => sum + (s.favor || 0), 0),
+        against: state.sessionVotes.reduce((sum, s) => sum + (s.against || 0), 0),
+        abstain: state.sessionVotes.reduce((sum, s) => sum + (s.abstain || 0), 0)
+      };
     }
     return {
       favor: state.selectedCountries.filter(c => c.vote === 'favor').length,
@@ -1620,7 +1634,7 @@
     if (isMotion) {
       const curMot = state.votingMotion || (state.motions && state.motions[0]);
       if (curMot) {
-        const targetIdx = (typeof curMot.originalIndex === 'number') ? curMot.originalIndex : 0;
+        const targetIdx = findMotionIndex(curMot);
         const mTitle = curMot.topic ? `${formatMotionType(curMot.type)}：${curMot.topic}` : formatMotionType(curMot.type);
         clearAllSessionVotes();
         saveToLocalStorage(true, true);
@@ -1634,10 +1648,12 @@
           state.votingMotion = null;
           state.activeVoteTarget = 'resolution';
           state.voteTopic = '';
-          if (typeof removeMotion === 'function') {
-            removeMotion(targetIdx);
-          } else if (Array.isArray(state.motions)) {
-            state.motions.splice(targetIdx, 1);
+          if (targetIdx >= 0) {
+            if (typeof removeMotion === 'function') {
+              removeMotion(targetIdx);
+            } else if (Array.isArray(state.motions)) {
+              state.motions.splice(targetIdx, 1);
+            }
           }
           saveToLocalStorage(true, true);
           renderAll();

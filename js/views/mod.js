@@ -48,19 +48,22 @@
           <div class="flex items-center space-x-3 min-w-0">
             <span class="text-sm font-mono font-bold text-slate-400 w-5 shrink-0">${idx + 1}.</span>
             <img src="${getFlagUrl(c)}" class="w-8 h-5.5 object-cover rounded shadow-sm shrink-0">
-            <span class="text-sm sm:text-base font-bold text-slate-800 truncate">${getCountryDisplayName(c)}</span>
+            <span class="text-sm sm:text-base font-bold text-slate-800 truncate">${escapeHtml(getCountryDisplayName(c))}</span>
           </div>
           <button class="btn-del-mod-queue p-1.5 text-slate-400 hover:text-rose-600 shrink-0 ml-2"><i data-lucide="x" class="w-4 h-4"></i></button>
         `;
         item.addEventListener('click', () => {
+          pauseModTimer();
+          state.modQueue.splice(idx, 1);
           state.currentModSpeaker = c;
           state.modSpeakerSecsRemaining = state.modSpeakerSecs;
-          state.modQueue.splice(idx, 1);
+          saveToLocalStorage(true);
           renderAll();
         });
         item.querySelector('.btn-del-mod-queue').addEventListener('click', (e) => {
           e.stopPropagation();
           state.modQueue.splice(idx, 1);
+          saveToLocalStorage(true);
           renderAll();
         });
         queueList.appendChild(item);
@@ -88,7 +91,9 @@
       if (state.modTotalSecsRemaining > 0) {
         state.modTotalSecsRemaining--;
       } else {
+        playAlertChime();
         pauseModTimer();
+        return;
       }
       if (state.modSpeakerSecsRemaining > 0) {
         state.modSpeakerSecsRemaining--;
@@ -96,6 +101,7 @@
       } else {
         playAlertChime();
         pauseModTimer();
+        return;
       }
       saveToLocalStorage(true, true);
       renderModView();

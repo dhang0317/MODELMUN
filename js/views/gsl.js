@@ -74,7 +74,10 @@
       }
     }
 
-    if (!state.currentGslSpeaker) {
+    if (stats.presentCount === 0 && state.selectedCountries.length > 0) {
+      emptyDiv.classList.remove('hidden');
+      activeDiv.classList.add('hidden');
+    } else if (!state.currentGslSpeaker) {
       emptyDiv.classList.add('hidden');
       activeDiv.classList.remove('hidden');
       document.getElementById('gsl-current-flag').classList.add('hidden');
@@ -114,7 +117,7 @@
           <div class="flex items-center space-x-3 cursor-pointer select-queue-item min-w-0">
             <span class="text-sm font-mono font-bold text-slate-400 w-5 shrink-0">${idx + 1}.</span>
             <img src="${getFlagUrl(c)}" class="w-8 h-5.5 object-cover rounded shadow-sm shrink-0">
-            <span class="text-sm sm:text-base font-bold text-slate-800 truncate">${getCountryDisplayName(c)}</span>
+            <span class="text-sm sm:text-base font-bold text-slate-800 truncate">${escapeHtml(getCountryDisplayName(c))}</span>
           </div>
           <div class="flex items-center space-x-2 shrink-0 ml-2">
             <button class="btn-top-queue p-1.5 text-xs text-slate-400 hover:text-primary rounded-xl transition" title="Move to Next">
@@ -127,8 +130,8 @@
         `;
 
         item.querySelector('.select-queue-item').addEventListener('click', () => {
-          setGslSpeaker(c);
           state.gslQueue.splice(idx, 1);
+          setGslSpeaker(c);
           renderAll();
         });
 
@@ -136,12 +139,14 @@
           if (idx > 0) {
             const temp = state.gslQueue.splice(idx, 1)[0];
             state.gslQueue.unshift(temp);
+            saveToLocalStorage(true);
             renderAll();
           }
         });
 
         item.querySelector('.btn-del-queue').addEventListener('click', () => {
           state.gslQueue.splice(idx, 1);
+          saveToLocalStorage(true);
           renderAll();
         });
 
@@ -297,17 +302,18 @@
           <div class="flex items-center space-x-2 cursor-pointer select-pro-item min-w-0">
             <span class="text-xs font-mono font-bold text-slate-400 w-4 shrink-0">${idx + 1}.</span>
             <img src="${getFlagUrl(c)}" class="w-6 h-4 object-cover rounded shadow-sm shrink-0">
-            <span class="text-xs font-bold text-slate-800 truncate">${getCountryDisplayName(c)}</span>
+            <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(getCountryDisplayName(c))}</span>
           </div>
           <button class="btn-del-pro p-1 text-xs text-slate-400 hover:text-rose-500 rounded-xl transition" title="Delete">✕</button>
         `;
         item.querySelector('.select-pro-item').addEventListener('click', () => {
-          setProConSpeaker(c, 'pro');
           state.proQueue.splice(idx, 1);
+          setProConSpeaker(c, 'pro');
           renderAll();
         });
         item.querySelector('.btn-del-pro').addEventListener('click', () => {
           state.proQueue.splice(idx, 1);
+          saveToLocalStorage(true);
           renderAll();
         });
         proList.appendChild(item);
@@ -327,17 +333,18 @@
           <div class="flex items-center space-x-2 cursor-pointer select-con-item min-w-0">
             <span class="text-xs font-mono font-bold text-slate-400 w-4 shrink-0">${idx + 1}.</span>
             <img src="${getFlagUrl(c)}" class="w-6 h-4 object-cover rounded shadow-sm shrink-0">
-            <span class="text-xs font-bold text-slate-800 truncate">${getCountryDisplayName(c)}</span>
+            <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(getCountryDisplayName(c))}</span>
           </div>
           <button class="btn-del-con p-1 text-xs text-slate-400 hover:text-rose-500 rounded-xl transition" title="Delete">✕</button>
         `;
         item.querySelector('.select-con-item').addEventListener('click', () => {
-          setProConSpeaker(c, 'con');
           state.conQueue.splice(idx, 1);
+          setProConSpeaker(c, 'con');
           renderAll();
         });
         item.querySelector('.btn-del-con').addEventListener('click', () => {
           state.conQueue.splice(idx, 1);
+          saveToLocalStorage(true);
           renderAll();
         });
         conList.appendChild(item);

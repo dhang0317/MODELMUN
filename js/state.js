@@ -273,7 +273,7 @@
       speakingSubtab: state.speakingSubtab || 'gsl',
       proConTopic: state.proConTopic || '',
       proConSpeakerSecs: state.proConSpeakerSecs || 60,
-      proConSecsRemaining: state.proConSecsRemaining || 60,
+      proConSecsRemaining: typeof state.proConSecsRemaining === 'number' ? state.proConSecsRemaining : 60,
       proConRunning: state.proConRunning,
       currentProConSide: state.currentProConSide || 'pro',
       currentProConSpeaker: state.currentProConSpeaker,
@@ -288,6 +288,9 @@
       voteMode: state.voteMode,
       voteStage: state.voteStage,
       voteThreshold: state.voteThreshold,
+      voteType: state.voteType,
+      activeVoteTarget: state.activeVoteTarget,
+      votingMotion: state.votingMotion,
       voteResolutionTitle: state.voteResolutionTitle,
       voteTopic: state.voteTopic || '',
       showResults: state.showResults,
@@ -362,19 +365,22 @@
     };
 
     try {
-      if (window.firebaseDb) {
+      if (window.firebaseDb && window.firebaseAuth && window.firebaseAuth.currentUser) {
         // Strip out any undefined values for Firestore
         const cleanData = JSON.parse(JSON.stringify(payloadToSave));
-        await window.firebaseDb.collection('users').doc(userId).set(cleanData, { merge: true });
+        await window.firebaseDb.collection('users').doc(window.firebaseAuth.currentUser.uid).set(cleanData, { merge: true });
         if (statusEl) statusEl.textContent = state.language === 'zh' ? '雲端已同步最新進度' : 'Cloud synced';
         if (notify) showToast(state.language === 'zh' ? '會議資訊與進度已儲存至 Firebase 雲端！' : 'Conference progress saved to Firebase Cloud!', 'success');
         return;
       }
 
-      // Fallback to /api/sync if firebaseDb is not present
+      // Fallback to /api/sync if Firebase auth is not active
+      const headers = { 'Content-Type': 'application/json' };
+      const bearerToken = state.currentUser && (state.currentUser.accessToken || state.currentUser.credential);
+      if (bearerToken) headers['Authorization'] = `Bearer ${bearerToken}`;
       const res = await fetch('/api/sync', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({ userId, payload: payloadToSave })
       });
       const data = await res.json();
@@ -396,6 +402,7 @@
     state.agenda = state.language === 'zh' ? '對國際和平與安全之威脅' : (state.language === 'fr' ? 'Menaces contre la paix et la sécurité internationales' : 'Threats to international peace and security');
     state.currentTab = 'setup';
     state.setupSegment = 'template';
+    state.rollcallLocked = false;
     state.selectedCountries = [];
     
     state.gslDefaultTime = 60;
@@ -438,6 +445,18 @@
     state.amendmentTimerInterval = null;
     state.amendmentRunning = false;
 
+    state.speakingSubtab = 'gsl';
+    state.proConTopic = '';
+    state.proConSpeakerSecs = 60;
+    state.proConSecsRemaining = 60;
+    if (state.proConTimerInterval) clearInterval(state.proConTimerInterval);
+    state.proConTimerInterval = null;
+    state.proConRunning = false;
+    state.currentProConSide = 'pro';
+    state.currentProConSpeaker = null;
+    state.proQueue = [];
+    state.conQueue = [];
+
     state.recessSecsRemaining = 900;
     if (state.recessTimerInterval) clearInterval(state.recessTimerInterval);
     state.recessTimerInterval = null;
@@ -452,20 +471,27 @@
     state.voteResolutionTitle = 'Draft Resolution 1.1';
     state.voteTopic = '';
     state.voteThreshold = 'simple';
+    state.voteType = 'substantive';
+    state.activeVoteTarget = 'resolution';
+    state.votingMotion = null;
+    state.votingSubtab = 'resolution';
+    state.sessionCount = 1;
+    state.activeSessionId = 1;
+    state.sessionVotes = {};
     state.showResults = true;
     state.rightsSpeeches = [];
     state.activityLog = [];
+
+    // 重置全域設定物件為預設值（先重置再套用 preset，避免殘留舊設定）
+    if (typeof defaultSettings !== 'undefined') {
+      state.settings = JSON.parse(JSON.stringify(defaultSettings));
+    }
 
     // 預設自動載入安理會 15 國代表
     if (typeof applyPreset === 'function') {
       applyPreset('unsc');
     } else {
       state.selectedCountries = [];
-    }
-
-    // 重置全域設定物件為預設值
-    if (typeof defaultSettings !== 'undefined') {
-      state.settings = JSON.parse(JSON.stringify(defaultSettings));
     }
   }
 
@@ -525,9 +551,9 @@
     if (!userId) return false;
 
     try {
-      if (window.firebaseDb) {
+      if (window.firebaseDb && window.firebaseAuth && window.firebaseAuth.currentUser) {
         let docData = null;
-        const docSnap = await window.firebaseDb.collection('users').doc(userId).get();
+        const docSnap = await window.firebaseDb.collection('users').doc(window.firebaseAuth.currentUser.uid).get();
         if (docSnap.exists) docData = docSnap.data();
 
         if (docData && typeof docData === 'object' && Object.keys(docData).length > 0) {
@@ -544,8 +570,11 @@
         return false;
       }
 
-      // Fallback to /api/sync if firebaseDb is not present
-      const res = await fetch(`/api/sync?userId=${encodeURIComponent(userId)}`);
+      // Fallback to /api/sync if Firebase auth is not active
+      const headers = {};
+      const bearerToken = state.currentUser && (state.currentUser.accessToken || state.currentUser.credential);
+      if (bearerToken) headers['Authorization'] = `Bearer ${bearerToken}`;
+      const res = await fetch(`/api/sync?userId=${encodeURIComponent(userId)}`, { headers });
       if (res.ok) {
         const data = await res.json();
         if (data && typeof data === 'object' && Object.keys(data).length > 0) {
@@ -601,7 +630,7 @@
     }
     if (typeof parsed.gslDefaultTime !== 'undefined') state.gslDefaultTime = parsed.gslDefaultTime;
     if (typeof parsed.gslRemainingTime !== 'undefined') state.gslRemainingTime = parsed.gslRemainingTime;
-    if (typeof parsed.gslRunning !== 'undefined') state.gslRunning = parsed.gslRunning;
+    state.gslRunning = false;
     if (Array.isArray(parsed.gslQueue)) state.gslQueue = parsed.gslQueue;
     if (typeof parsed.currentGslSpeaker !== 'undefined') state.currentGslSpeaker = parsed.currentGslSpeaker;
 
@@ -610,35 +639,35 @@
     if (typeof parsed.modTotalSecsRemaining !== 'undefined') state.modTotalSecsRemaining = parsed.modTotalSecsRemaining;
     if (typeof parsed.modSpeakerSecs !== 'undefined') state.modSpeakerSecs = parsed.modSpeakerSecs;
     if (typeof parsed.modSpeakerSecsRemaining !== 'undefined') state.modSpeakerSecsRemaining = parsed.modSpeakerSecsRemaining;
-    if (typeof parsed.modRunning !== 'undefined') state.modRunning = parsed.modRunning;
+    state.modRunning = false;
     if (Array.isArray(parsed.modQueue)) state.modQueue = parsed.modQueue;
     if (typeof parsed.currentModSpeaker !== 'undefined') state.currentModSpeaker = parsed.currentModSpeaker;
 
     if (typeof parsed.unmodTotalSecs !== 'undefined') state.unmodTotalSecs = parsed.unmodTotalSecs;
     if (typeof parsed.unmodSecsRemaining !== 'undefined') state.unmodSecsRemaining = parsed.unmodSecsRemaining;
-    if (typeof parsed.unmodRunning !== 'undefined') state.unmodRunning = parsed.unmodRunning;
+    state.unmodRunning = false;
 
     if (typeof parsed.singleSpeaker !== 'undefined') state.singleSpeaker = parsed.singleSpeaker;
     if (typeof parsed.singleDefaultTime !== 'undefined') state.singleDefaultTime = parsed.singleDefaultTime;
     if (typeof parsed.singleTimeRemaining !== 'undefined') state.singleTimeRemaining = parsed.singleTimeRemaining;
-    if (typeof parsed.singleRunning !== 'undefined') state.singleRunning = parsed.singleRunning;
+    state.singleRunning = false;
     if (typeof parsed.amendmentSpeaker !== 'undefined') state.amendmentSpeaker = parsed.amendmentSpeaker;
     if (typeof parsed.amendmentTopic !== 'undefined') state.amendmentTopic = parsed.amendmentTopic;
     if (typeof parsed.amendmentDefaultTime !== 'undefined') state.amendmentDefaultTime = parsed.amendmentDefaultTime;
     if (typeof parsed.amendmentTimeRemaining !== 'undefined') state.amendmentTimeRemaining = parsed.amendmentTimeRemaining;
-    if (typeof parsed.amendmentRunning !== 'undefined') state.amendmentRunning = parsed.amendmentRunning;
+    state.amendmentRunning = false;
     if (parsed.speakingSubtab) state.speakingSubtab = parsed.speakingSubtab;
     if (typeof parsed.proConTopic !== 'undefined') state.proConTopic = parsed.proConTopic;
     if (typeof parsed.proConSpeakerSecs !== 'undefined') state.proConSpeakerSecs = parsed.proConSpeakerSecs;
     if (typeof parsed.proConSecsRemaining !== 'undefined') state.proConSecsRemaining = parsed.proConSecsRemaining;
-    if (typeof parsed.proConRunning !== 'undefined') state.proConRunning = parsed.proConRunning;
+    state.proConRunning = false;
     if (parsed.currentProConSide) state.currentProConSide = parsed.currentProConSide;
     if (typeof parsed.currentProConSpeaker !== 'undefined') state.currentProConSpeaker = parsed.currentProConSpeaker;
     if (Array.isArray(parsed.proQueue)) state.proQueue = parsed.proQueue;
     if (Array.isArray(parsed.conQueue)) state.conQueue = parsed.conQueue;
 
     if (typeof parsed.recessSecsRemaining !== 'undefined') state.recessSecsRemaining = parsed.recessSecsRemaining;
-    if (typeof parsed.recessRunning !== 'undefined') state.recessRunning = parsed.recessRunning;
+    state.recessRunning = false;
     if (typeof parsed.recessTitle !== 'undefined') state.recessTitle = parsed.recessTitle;
     if (typeof parsed.recessMode !== 'undefined') state.recessMode = parsed.recessMode;
 

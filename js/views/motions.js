@@ -136,9 +136,9 @@
               <div class="flex items-center space-x-2 flex-wrap">
                 <span class="text-xs font-medium text-content-primary">${formatMotionType(m.type)}</span>
                 <span class="text-content-muted text-xs">•</span>
-                <span class="text-xs font-medium text-content-secondary truncate">${m.proposer}</span>
+                <span class="text-xs font-medium text-content-secondary truncate">${escapeHtml(m.proposer)}</span>
               </div>
-              ${rowTopic ? `<div class="text-sm font-medium text-content-primary truncate mt-0.5">${rowTopic}</div>` : ''}
+              ${rowTopic ? `<div class="text-sm font-medium text-content-primary truncate mt-0.5">${escapeHtml(rowTopic)}</div>` : ''}
               <div class="text-[11px] text-content-muted mt-0.5 flex items-center space-x-1">
                 <span>${motionTimeLabel}</span>
               </div>
@@ -308,6 +308,8 @@
   }
 
   function executeMotion(motion, index) {
+    if (!ensureRollCallDone()) return;
+
     // 只要結算動議投票，優先清空所有會期票數與點名選票
     state.selectedCountries.forEach(c => {
       c.vote = 'none';
@@ -330,11 +332,15 @@
     if (typeof updateScoreboardAndVerdict === 'function') updateScoreboardAndVerdict();
     saveToLocalStorage(true, true);
 
-    if (!ensureRollCallDone()) return;
-
-    // Remove the motion from floor first
-    if (typeof index === 'number' && index >= 0) {
-      state.motions.splice(index, 1);
+    // Remove the motion from floor first (prefer matching by id to avoid stale index)
+    let removeIdx = (motion && motion.id != null)
+      ? state.motions.findIndex(m => m.id === motion.id)
+      : -1;
+    if (removeIdx === -1 && typeof index === 'number' && index >= 0 && index < state.motions.length) {
+      removeIdx = index;
+    }
+    if (removeIdx >= 0) {
+      state.motions.splice(removeIdx, 1);
       saveToLocalStorage();
     }
     const proposerCountry = motion.proposer
@@ -359,7 +365,7 @@
       state.gslDefaultTime = secs;
       state.gslRemainingTime = secs;
       if (proposerCountry) {
-        state.gslQueue = (state.gslQueue || []).filter(c => c !== proposerCountry && c.code !== proposerCountry.code);
+        state.gslQueue = (state.gslQueue || []).filter(c => c !== proposerCountry && c.id !== proposerCountry.id);
         state.currentGslSpeaker = proposerCountry;
       }
       state.speakingSubtab = 'gsl';
@@ -471,7 +477,7 @@
     if (!modal) return;
     const t = I18N[state.language] || I18N.en;
 
-    state.recessSecsRemaining = 0;
+    state.recessSecsRemaining = (parseInt(totalMins, 10) || 0) * 60;
     state.recessRunning = false;
     state.recessModalOpen = true;
     state.recessTitle = title || '';
@@ -479,8 +485,9 @@
     clearInterval(state.recessTimerInterval);
 
     const titleEl = document.getElementById('recess-title');
-    if (titleEl) titleEl.textContent = '耶耶耶 ✌️我們好棒😃';
+    if (titleEl) titleEl.textContent = title || t.recessDefaultTitle || 'Recess';
 
+    updateRecessDisplay();
     modal.classList.remove('hidden');
     if (window.lucide) window.lucide.createIcons();
   }

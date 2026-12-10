@@ -8,7 +8,7 @@
       <div class="flex items-center justify-between border-b border-slate-700 pb-3">
         <h3 class="font-bold text-lg text-slate-100 flex items-center space-x-2">
           <i data-lucide="globe" class="w-5 h-5 text-blue-500"></i>
-          <span>${I18N[state.language].language}</span>
+          <span>${(I18N[state.language] || I18N.en).language}</span>
         </h3>
         <button class="modal-close-icon p-1 text-slate-400 hover:text-slate-200"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -118,7 +118,7 @@
         item.innerHTML = `
           <div class="flex items-center space-x-3 min-w-0">
             <img src="${getFlagUrl(c)}" class="w-8 h-5.5 object-cover rounded shadow-sm border border-white/20 shrink-0">
-            <span class="text-sm font-bold text-[#F7F4EE] truncate">${getCountryDisplayName(c)}</span>
+            <span class="text-sm font-bold text-[#F7F4EE] truncate">${escapeHtml(getCountryDisplayName(c))}</span>
             ${inQueueCount > 0 ? `<span class="px-2 py-0.5 text-xs font-bold rounded-full bg-[#F7F4EE]/20 text-[#F7F4EE] shrink-0">#${inQueueCount}</span>` : ''}
           </div>
           <div class="flex items-center space-x-2 shrink-0 ml-2">
@@ -567,16 +567,28 @@
     const btnExport = document.getElementById('cfg-btn-export-file');
     if (btnExport) {
       btnExport.onclick = () => {
-        const dExport = document.getElementById('drawer-btn-export');
-        if (dExport) dExport.click();
+        if (typeof getFullStatePayload !== 'function') return;
+        const json = JSON.stringify(getFullStatePayload(), null, 2);
+        const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mun_conference_${Date.now()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(state.language === 'zh' ? '會議檔案已匯出！' : 'Conference file exported!', 'success');
       };
     }
 
     const btnImport = document.getElementById('cfg-btn-import-file');
     if (btnImport) {
       btnImport.onclick = () => {
-        const dImport = document.getElementById('drawer-btn-import');
-        if (dImport) dImport.click();
+        const triggerUpload = document.getElementById('btn-trigger-upload');
+        if (triggerUpload) {
+          triggerUpload.click();
+        }
       };
     }
 

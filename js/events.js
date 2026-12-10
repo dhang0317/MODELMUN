@@ -145,7 +145,37 @@
     const btnTriggerUpload = document.getElementById('btn-trigger-upload');
     if (btnTriggerUpload) {
       btnTriggerUpload.addEventListener('click', () => {
-        document.getElementById('input-import-file').click();
+        let fileInput = document.getElementById('input-import-file');
+        if (!fileInput) {
+          fileInput = document.createElement('input');
+          fileInput.type = 'file';
+          fileInput.id = 'input-import-file';
+          fileInput.accept = '.json,application/json';
+          fileInput.className = 'hidden';
+          fileInput.addEventListener('change', (ev) => {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              try {
+                const parsed = JSON.parse(e.target.result);
+                if (typeof loadStateFromData === 'function') {
+                  loadStateFromData(parsed);
+                  if (typeof updateAvailableCountriesPool === 'function') updateAvailableCountriesPool();
+                  if (typeof saveToLocalStorage === 'function') saveToLocalStorage(true);
+                  if (typeof renderAll === 'function') renderAll();
+                  showToast(state.language === 'zh' ? '會議設定已匯入！' : 'Conference data imported!', 'success');
+                }
+              } catch (err) {
+                showToast(state.language === 'zh' ? '匯入失敗：JSON 格式錯誤' : 'Import failed: invalid JSON', 'error');
+              }
+              fileInput.value = '';
+            };
+            reader.readAsText(file);
+          });
+          document.body.appendChild(fileInput);
+        }
+        fileInput.click();
       });
     }
 
@@ -983,7 +1013,7 @@
         const name = getCountryDisplayName(c);
         if (input) input.value = name;
         if (label) {
-          label.innerHTML = `<img src="${getFlagUrl(c)}" class="w-5 h-3.5 object-cover rounded shadow-sm border border-slate-200 inline-block mr-2 shrink-0"><span>${name}</span>`;
+          label.innerHTML = `<img src="${getFlagUrl(c)}" class="w-5 h-3.5 object-cover rounded shadow-sm border border-slate-200 inline-block mr-2 shrink-0"><span>${escapeHtml(name)}</span>`;
         }
       };
       if (state.selectedCountries.length > 0) {
@@ -1003,7 +1033,7 @@
           const name = getCountryDisplayName(c);
           if (input) input.value = name;
           if (label) {
-            label.innerHTML = `<img src="${getFlagUrl(c)}" class="w-5 h-3.5 object-cover rounded shadow-sm border border-slate-200 inline-block mr-2 shrink-0"><span>${name}</span>`;
+            label.innerHTML = `<img src="${getFlagUrl(c)}" class="w-5 h-3.5 object-cover rounded shadow-sm border border-slate-200 inline-block mr-2 shrink-0"><span>${escapeHtml(name)}</span>`;
           }
         }, false, 'motion');
       });
@@ -1539,6 +1569,9 @@
         state.activeVoterIndex = idx + 1;
         saveToLocalStorage(true, true);
         renderResolutionVoteGrid();
+        if (state.activeVoterIndex >= pool.length && typeof window.adoptCurrentVote === 'function') {
+          window.adoptCurrentVote();
+        }
         return;
       }
 
@@ -1691,7 +1724,7 @@
     // Modal Close Buttons (General & Settings)
     document.querySelectorAll('.btn-close-modal').forEach(btn => {
       btn.addEventListener('click', () => {
-        const targetModal = btn.closest('#modal-add-speaker, #modal-define-time, #modal-mod-config, #modal-add-motion');
+        const targetModal = btn.closest('#modal-add-speaker, #modal-define-time, #modal-mod-config, #modal-add-motion, #modal-configure-voting');
         if (targetModal) {
           targetModal.classList.add('hidden');
           targetModal.style.display = 'none';
@@ -1709,40 +1742,6 @@
           modal.classList.add('hidden');
           modal.style.display = 'none';
         }
-      });
-    }
-
-    const settingsDoneBtn = document.getElementById('btn-save-settings-done');
-    if (settingsDoneBtn) {
-      settingsDoneBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const sModal = document.getElementById('modal-unified-settings');
-        if (sModal) {
-          sModal.classList.add('hidden');
-          sModal.style.display = 'none';
-        }
-        if (typeof saveToLocalStorage === 'function') {
-          saveToLocalStorage(true);
-        }
-        if (typeof renderAll === 'function') renderAll();
-      });
-    }
-
-    const settingsCloseBtn = document.getElementById('btn-close-settings-modal');
-    if (settingsCloseBtn) {
-      settingsCloseBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const sModal = document.getElementById('modal-unified-settings');
-        if (sModal) {
-          sModal.classList.add('hidden');
-          sModal.style.display = 'none';
-        }
-        if (typeof saveToLocalStorage === 'function') {
-          saveToLocalStorage(true);
-        }
-        if (typeof renderAll === 'function') renderAll();
       });
     }
 

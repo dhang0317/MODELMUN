@@ -73,9 +73,14 @@
             email: fbUser.email || '',
             picture: fbUser.photoURL || 'https://lh3.googleusercontent.com/a/default-user',
             sub: fbUser.uid,
-            uid: fbUser.uid
+            uid: fbUser.uid,
+            authProvider: 'firebase'
           };
           await onUserAuthenticated(user);
+        } else if (state.currentUser && state.currentUser.authProvider === 'firebase') {
+          state.currentUser = null;
+          localStorage.removeItem('MUN_USER_PROFILE');
+          updateAuthUI();
         }
       });
     }
@@ -152,22 +157,7 @@
       syncNowBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (state.currentUser) {
-          const payload = {
-            committeeName: state.committeeName,
-            agenda: state.agenda,
-            selectedCountries: state.selectedCountries,
-            gslDefaultTime: state.gslDefaultTime,
-            modTopic: state.modTopic,
-            modTotalMins: state.modTotalMins,
-            modSpeakerSecs: state.modSpeakerSecs,
-            unmodSecsRemaining: state.unmodSecsRemaining,
-            motions: state.motions,
-            voteThreshold: state.voteThreshold,
-            voteResolutionTitle: state.voteResolutionTitle,
-            voteTopic: state.voteTopic || '',
-            language: state.language
-          };
-          saveToCloudKV(payload, true);
+          saveToCloudKV(getFullStatePayload(), true);
         } else {
           saveToLocalStorage(true);
           showToast(state.language === 'zh' ? '進度已儲存至本機，登入後可雲端同步' : 'Progress saved locally. Sign in for cloud sync.', 'info');

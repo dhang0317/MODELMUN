@@ -111,12 +111,14 @@
     function exportLog() {
       const rows = (state.activityLog || []).map(en => `${fmtTime(en.ts)}\t${en.text}`).join('\n');
       const blob = new Blob(['\ufeff' + rows], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = `activity_log_${Date.now()}.txt`;
       document.body.appendChild(a);
       a.click();
       a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function openActivityLogModal() {
