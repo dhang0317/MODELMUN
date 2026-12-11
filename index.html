@@ -320,7 +320,7 @@
         <div id="panel-speaking-gsl" class="flex-1 flex flex-col min-h-0">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch flex-1 min-h-0">
             <!-- Left: Current Speaker & Big Timer (7 cols on lg) -->
-            <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center relative overflow-hidden flex flex-col justify-between space-y-6 min-h-[350px] lg:min-h-0">
+            <div class="speaking-timer-card lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center relative overflow-hidden flex flex-col justify-between min-h-[350px] lg:min-h-0">
               <div>
                 <div class="hidden items-center justify-end border-b pb-3 mb-6">
                   <button id="btn-gsl-set-time" class="text-xs text-primary hover:underline font-semibold flex items-center space-x-1.5">
@@ -329,48 +329,48 @@
                 </div>
 
                 <!-- Country Banner (Selected Speaker or Empty State) -->
-                <div id="gsl-current-empty" class="hidden py-6 text-slate-400">
-                  <p class="text-base font-bold text-slate-600 dark:text-slate-300" data-i18n="noSpeakerFloor">No speaker on the floor</p>
-                </div>
+                <div class="speaking-speaker-banner">
+                  <div id="gsl-current-empty" class="hidden text-slate-400">
+                    <p class="text-base font-bold text-slate-600 dark:text-slate-300" data-i18n="noSpeakerFloor">No speaker on the floor</p>
+                  </div>
 
-                <div id="gsl-current-active" class="py-4">
-                  <div class="flex items-center justify-center space-x-5">
-                    <img id="gsl-current-flag" src="https://flagcdn.com/w80/un.png" alt="flag" class="w-20 h-14 sm:w-24 sm:h-16 object-cover rounded-xl shadow-md border border-slate-700/40">
-                    <div class="text-left">
-                      <h2 id="gsl-current-name" class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-800 leading-tight mt-1">None selected</h2>
-                      <span id="gsl-current-status" class="hidden text-xs sm:text-sm bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-medium mt-1">Delegate</span>
+                  <div id="gsl-current-active" class="w-full">
+                    <div class="flex items-center justify-center space-x-5">
+                      <img id="gsl-current-flag" src="https://flagcdn.com/w80/un.png" alt="flag" class="w-20 h-14 sm:w-24 sm:h-16 object-cover rounded-xl shadow-md border border-slate-700/40 shrink-0">
+                      <div class="text-left min-w-0">
+                        <h2 id="gsl-current-name" class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-800 leading-tight truncate">None selected</h2>
+                        <span id="gsl-current-status" class="hidden text-xs sm:text-sm bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-medium mt-1">Delegate</span>
+                      </div>
                     </div>
                   </div>
                 </div>
 
                 <!-- Main Big Timer Display (Always visible) -->
-                <div class="py-2">
+                <div class="speaking-timer-block">
                   <div class="relative inline-flex items-center justify-center group cursor-pointer" title="點擊直接打字修改時間">
-                    <div id="gsl-timer-display" class="text-7xl sm:text-8xl font-black text-primary tracking-tight transition group-hover:opacity-75">01:30</div>
-                    <input id="gsl-timer-input" type="text" maxlength="5" class="timer-direct-input absolute inset-0 opacity-0 cursor-pointer text-center font-black text-7xl sm:text-8xl bg-transparent border-0 outline-none text-transparent caret-white selection:bg-primary/40 focus:opacity-100 focus:text-primary focus:bg-zinc-900/90 rounded-2xl transition z-10" value="01:30" placeholder="01:30">
+                    <div id="gsl-timer-display" class="speaking-timer-digits text-7xl sm:text-8xl font-black text-primary tracking-tight transition group-hover:opacity-75">01:30</div>
+                    <input id="gsl-timer-input" type="text" maxlength="5" class="timer-direct-input speaking-timer-digits absolute inset-0 opacity-0 cursor-pointer text-center font-black text-7xl sm:text-8xl bg-transparent border-0 outline-none text-transparent caret-white selection:bg-primary/40 focus:opacity-100 focus:text-primary focus:bg-zinc-900/90 rounded-2xl transition z-10" value="01:30" placeholder="01:30">
                   </div>
                   <div id="gsl-progress-bar-bg" class="w-full bg-slate-100 h-2.5 rounded-full mt-4 overflow-hidden">
                     <div id="gsl-progress-bar" class="bg-secondary h-full transition-all duration-300 w-full"></div>
                   </div>
                 </div>
 
-                <!-- Timer Controls (順序：重置、開始、下一位) -->
-                <div class="flex items-center justify-center space-x-3 pt-4 max-w-lg mx-auto w-full">
-                  <div class="flex items-center space-x-3">
-                    <button id="btn-gsl-reset" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition flex items-center space-x-1.5 cursor-pointer" data-i18n="reset" title="重置">
-                      <span data-i18n="reset">重置</span>
-                    </button>
-                    <button id="btn-gsl-start" class="px-6 py-3 bg-primary hover:bg-primary-dark text-white font-bold rounded-xl shadow transition flex items-center space-x-2 cursor-pointer">
-                      <span data-i18n="start">開始</span>
-                    </button>
-                    <button id="btn-gsl-pause" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition flex items-center space-x-2 hidden cursor-pointer">
-                      <span data-i18n="pause">暫停</span>
-                    </button>
-                    <button id="btn-gsl-next" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition flex items-center space-x-2 cursor-pointer">
-                      <span data-i18n="nextSpeaker">下一位</span>
-                    </button>
-                    <button id="btn-gsl-set-time-ctrl" type="button" class="px-4 py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer" data-i18n="setDuration">設定時間</button>
-                  </div>
+                <!-- Timer Controls (順序：重置、開始、下一位、設定時間) -->
+                <div class="speaking-controls-row">
+                  <button id="btn-gsl-reset" class="speaking-ctrl-btn px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition cursor-pointer" data-i18n="reset" title="重置">
+                    <span data-i18n="reset">重置</span>
+                  </button>
+                  <button id="btn-gsl-start" class="speaking-ctrl-btn px-6 bg-primary hover:bg-primary-dark text-white font-bold rounded-xl shadow transition cursor-pointer">
+                    <span data-i18n="start">開始</span>
+                  </button>
+                  <button id="btn-gsl-pause" class="speaking-ctrl-btn px-6 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition hidden cursor-pointer">
+                    <span data-i18n="pause">暫停</span>
+                  </button>
+                  <button id="btn-gsl-next" class="speaking-ctrl-btn px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition cursor-pointer">
+                    <span data-i18n="nextSpeaker">下一位</span>
+                  </button>
+                  <button id="btn-gsl-set-time-ctrl" type="button" class="speaking-ctrl-btn px-4 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer" data-i18n="setDuration">設定時間</button>
                 </div>
               </div>
 
@@ -414,21 +414,21 @@
         <div id="panel-speaking-mod" class="hidden flex-1 flex flex-col min-h-0">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch flex-1 min-h-0">
             <!-- Individual Speaker Timer (7 cols on lg) -->
-            <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center space-y-6 flex flex-col justify-between min-h-[350px] lg:min-h-0">
+            <div class="speaking-timer-card lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center flex flex-col justify-between min-h-[350px] lg:min-h-0">
               <div>
                 <div id="mod-speaker-display">
-                  <div class="py-4">
+                  <div class="speaking-speaker-banner">
                     <div class="flex items-center justify-center space-x-5">
-                      <img id="mod-current-flag" src="https://flagcdn.com/w80/un.png" class="w-20 h-14 sm:w-24 sm:h-16 object-cover rounded-xl shadow-md border border-slate-700/40">
-                      <div class="text-left">
-                        <h3 id="mod-current-country-name" class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-800 leading-tight mt-1">None selected</h3>
+                      <img id="mod-current-flag" src="https://flagcdn.com/w80/un.png" class="w-20 h-14 sm:w-24 sm:h-16 object-cover rounded-xl shadow-md border border-slate-700/40 shrink-0">
+                      <div class="text-left min-w-0">
+                        <h3 id="mod-current-country-name" class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-800 leading-tight truncate">None selected</h3>
                       </div>
                     </div>
                   </div>
-                  <div class="py-2">
+                  <div class="speaking-timer-block">
                     <div class="relative inline-flex items-center justify-center group cursor-pointer" title="點擊直接打字修改時間">
-                      <div id="mod-speaker-timer-display" class="text-7xl sm:text-8xl font-black text-primary tracking-tight transition group-hover:opacity-75">01:00</div>
-                      <input id="mod-speaker-timer-input" type="text" maxlength="5" class="timer-direct-input absolute inset-0 opacity-0 cursor-pointer text-center font-black text-7xl sm:text-8xl bg-transparent border-0 outline-none text-transparent caret-white selection:bg-primary/40 focus:opacity-100 focus:text-primary focus:bg-zinc-900/90 rounded-2xl transition z-10" value="01:00" placeholder="01:00">
+                      <div id="mod-speaker-timer-display" class="speaking-timer-digits text-7xl sm:text-8xl font-black text-primary tracking-tight transition group-hover:opacity-75">01:00</div>
+                      <input id="mod-speaker-timer-input" type="text" maxlength="5" class="timer-direct-input speaking-timer-digits absolute inset-0 opacity-0 cursor-pointer text-center font-black text-7xl sm:text-8xl bg-transparent border-0 outline-none text-transparent caret-white selection:bg-primary/40 focus:opacity-100 focus:text-primary focus:bg-zinc-900/90 rounded-2xl transition z-10" value="01:00" placeholder="01:00">
                     </div>
                     <div class="w-full bg-slate-100 h-2.5 rounded-full mt-4 overflow-hidden">
                       <div id="mod-speaker-progress" class="bg-secondary h-full transition-all duration-300 w-full"></div>
@@ -436,21 +436,21 @@
                   </div>
                 </div>
 
-                <!-- Controls (順序：重置、開始、下一位) -->
-                <div class="flex items-center justify-center space-x-3 pt-4 max-w-lg mx-auto w-full">
-                  <button id="btn-mod-reset" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition cursor-pointer" title="重置">
+                <!-- Controls (順序：重置、開始、下一位、設定時間) -->
+                <div class="speaking-controls-row">
+                  <button id="btn-mod-reset" class="speaking-ctrl-btn px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition cursor-pointer" title="重置">
                     <span data-i18n="reset">重置</span>
                   </button>
-                  <button id="btn-mod-start" class="px-6 py-3 bg-primary hover:bg-primary-dark text-white font-bold rounded-xl shadow transition flex items-center space-x-2 cursor-pointer">
+                  <button id="btn-mod-start" class="speaking-ctrl-btn px-6 bg-primary hover:bg-primary-dark text-white font-bold rounded-xl shadow transition cursor-pointer">
                     <span data-i18n="start">開始</span>
                   </button>
-                  <button id="btn-mod-pause" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition flex items-center space-x-2 hidden cursor-pointer">
+                  <button id="btn-mod-pause" class="speaking-ctrl-btn px-6 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition hidden cursor-pointer">
                     <span data-i18n="pause">暫停</span>
                   </button>
-                  <button id="btn-mod-next" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition flex items-center space-x-2 cursor-pointer">
+                  <button id="btn-mod-next" class="speaking-ctrl-btn px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition cursor-pointer">
                     <span data-i18n="nextSpeaker">下一位</span>
                   </button>
-                  <button id="btn-mod-set-time-ctrl" type="button" class="px-4 py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer" data-i18n="setDuration">設定時間</button>
+                  <button id="btn-mod-set-time-ctrl" type="button" class="speaking-ctrl-btn px-4 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer" data-i18n="setDuration">設定時間</button>
                 </div>
               </div>
 
@@ -492,48 +492,64 @@
           </div>
         </div>
 
-        <!-- 2.3 SUBTAB PANEL: INTRO (介紹決議草案及修正案 / Single Speaker) -->
+        <!-- 2.3 SUBTAB PANEL: INTRO / AMENDMENT (介紹決議草案及修正案 / Single Speaker - 統一雙欄骨架) -->
         <div id="panel-speaking-intro" class="hidden flex-1 flex flex-col min-h-0">
-          <div class="w-full flex-1 min-h-0 bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200 text-center space-y-4 flex flex-col justify-between">
-            <div class="flex items-center justify-between pb-1">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch flex-1 min-h-0">
+            <!-- Left: Single Speaker Timer (7 cols on lg, exact same geometry as GSL/MOD/PROCON) -->
+            <div class="speaking-timer-card lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center flex flex-col justify-between min-h-[350px] lg:min-h-0">
               <div>
-                <h2 id="single-motion-title" class="text-lg sm:text-xl font-black text-slate-800" data-i18n="draftIntro">介紹決議案草案及修正案</h2>
+                <div class="speaking-speaker-banner">
+                  <div class="flex items-center justify-center space-x-5">
+                    <img id="single-flag" src="https://flagcdn.com/w80/un.png" class="w-20 h-14 sm:w-24 sm:h-16 object-cover rounded-xl shadow-md border border-slate-700/40 shrink-0">
+                    <div class="text-left min-w-0">
+                      <h3 id="single-country-name" class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-800 leading-tight truncate">選擇代表</h3>
+                      <p id="single-purpose" class="text-xs sm:text-sm text-slate-400 mt-0.5 font-medium truncate">起草國發言 / 決議案宣讀</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="speaking-timer-block">
+                  <div class="relative inline-flex items-center justify-center group cursor-pointer" title="點擊直接打字修改時間">
+                    <div id="single-timer-display" class="speaking-timer-digits text-7xl sm:text-8xl font-black text-primary tracking-tight transition group-hover:opacity-75">03:00</div>
+                    <input id="single-timer-input" type="text" maxlength="5" class="timer-direct-input speaking-timer-digits absolute inset-0 opacity-0 cursor-pointer text-center font-black text-7xl sm:text-8xl bg-transparent border-0 outline-none text-transparent caret-white selection:bg-primary/40 focus:opacity-100 focus:text-primary focus:bg-zinc-900/90 rounded-2xl transition z-10" value="03:00" placeholder="03:00">
+                  </div>
+                  <div class="w-full bg-slate-100 h-2.5 rounded-full mt-4 overflow-hidden">
+                    <div id="single-progress-bar" class="bg-secondary h-full transition-all duration-300 w-full"></div>
+                  </div>
+                </div>
+
+                <!-- Controls (順序：重置、開始、設定時間、進入正反方辯論) -->
+                <div class="speaking-controls-row">
+                  <button id="btn-single-reset" class="speaking-ctrl-btn px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition cursor-pointer" title="重置">
+                    <span data-i18n="reset">重置</span>
+                  </button>
+                  <button id="btn-single-start" class="speaking-ctrl-btn px-6 bg-primary hover:bg-primary-dark text-white font-bold rounded-xl shadow transition cursor-pointer">
+                    <span data-i18n="start">開始</span>
+                  </button>
+                  <button id="btn-single-pause" class="speaking-ctrl-btn px-6 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition hidden cursor-pointer">
+                    <span data-i18n="pause">暫停</span>
+                  </button>
+                  <button id="btn-single-set-time" class="speaking-ctrl-btn px-4 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer" data-i18n="setDuration">設定時間</button>
+                  <button id="btn-intro-to-procon" type="button" class="speaking-ctrl-btn px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition cursor-pointer">
+                    <span data-i18n="introToProCon">進入正反方辯論 →</span>
+                  </button>
+                </div>
               </div>
-              <button id="btn-single-select-country" class="px-3.5 py-1.5 border border-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-50 flex items-center space-x-1">
-                <span data-i18n="selectSpeaker">選擇發言代表</span>
-              </button>
             </div>
 
-            <div class="flex items-center justify-center space-x-4 py-1">
-              <img id="single-flag" src="https://flagcdn.com/w80/un.png" class="w-16 h-11 sm:w-20 sm:h-14 object-cover rounded-xl shadow-md border border-slate-700/40">
-              <div class="text-left">
-                <h3 id="single-country-name" class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-800 leading-tight">選擇代表</h3>
-                <p id="single-purpose" class="text-xs sm:text-sm text-slate-400 mt-0.5 font-medium">起草國發言 / 決議案宣讀</p>
+            <!-- Right: Speaker Selection & Presentation Info (5 cols on lg) -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col h-full">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="min-w-0">
+                  <h2 id="single-motion-title" class="font-bold text-slate-800 text-base truncate" data-i18n="draftIntro">介紹決議案草案及修正案</h2>
+                </div>
+                <button id="btn-single-select-country" class="px-3.5 py-1.5 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark flex items-center space-x-1.5 cursor-pointer shrink-0">
+                  <span data-i18n="selectSpeaker">選擇發言代表</span>
+                </button>
               </div>
-            </div>
-
-            <div class="py-1">
-              <div class="relative inline-flex items-center justify-center group cursor-pointer" title="點擊直接打字修改時間">
-                <div id="single-timer-display" class="text-7xl sm:text-8xl font-black text-primary py-1 transition group-hover:opacity-75">03:00</div>
-                <input id="single-timer-input" type="text" maxlength="5" class="timer-direct-input absolute inset-0 opacity-0 cursor-pointer text-center font-black text-7xl sm:text-8xl bg-transparent border-0 outline-none text-transparent caret-white selection:bg-primary/40 focus:opacity-100 focus:text-primary focus:bg-zinc-900/90 rounded-2xl transition z-10" value="03:00" placeholder="03:00">
+              <div class="flex-1 flex flex-col items-center justify-center text-center text-slate-400 p-4 text-xs">
+                <p data-i18n="sponsorPresentation">起草國發言 / 決議案宣讀</p>
               </div>
-            </div>
-
-            <!-- Controls (順序：重置、開始、設定時間、進入正反方辯論) -->
-            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <button id="btn-single-reset" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl" title="重置">
-                <span data-i18n="reset">重置</span>
-              </button>
-              <button id="btn-single-start" class="px-7 py-2.5 bg-primary hover:bg-primary-dark text-white font-bold rounded-xl shadow transition flex items-center space-x-2">
-                <span data-i18n="start">開始</span>
-              </button>
-              <button id="btn-single-pause" class="px-7 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition flex items-center space-x-2 hidden">
-                <span data-i18n="pause">暫停</span>
-              </button>
-              <button id="btn-single-set-time" class="px-4 py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-600" data-i18n="setDuration">設定時間</button>
-              <button id="btn-intro-to-procon" type="button" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition flex items-center space-x-1.5 cursor-pointer">
-                <span data-i18n="introToProCon">進入正反方辯論 →</span>
-              </button>
             </div>
           </div>
         </div>
@@ -543,7 +559,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch flex-1 min-h-0">
             
             <!-- Left: Current Pro / Con Speaker & Timer (7 cols on lg) -->
-            <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center flex flex-col justify-between space-y-6 min-h-[350px] lg:min-h-0">
+            <div class="speaking-timer-card lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center flex flex-col justify-between min-h-[350px] lg:min-h-0">
               <div>
                 <!-- Side Switcher (Pro vs Con) - Hidden for automatic alternating order -->
                 <div class="hidden items-center justify-between border-b pb-4 mb-4">
@@ -561,41 +577,41 @@
                 </div>
 
                 <!-- Speaker Banner -->
-                <div class="py-4">
+                <div class="speaking-speaker-banner">
                   <div class="flex items-center justify-center space-x-5">
-                    <img id="procon-current-flag" src="https://flagcdn.com/w80/un.png" alt="flag" class="w-20 h-14 sm:w-24 sm:h-16 object-cover rounded-xl shadow-md border border-slate-700/40">
-                    <div class="text-left">
-                      <h2 id="procon-current-name" class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-800 leading-tight mt-1">None selected</h2>
+                    <img id="procon-current-flag" src="https://flagcdn.com/w80/un.png" alt="flag" class="w-20 h-14 sm:w-24 sm:h-16 object-cover rounded-xl shadow-md border border-slate-700/40 shrink-0">
+                    <div class="text-left min-w-0">
+                      <h2 id="procon-current-name" class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-800 leading-tight truncate">None selected</h2>
                     </div>
                   </div>
                 </div>
 
                 <!-- Timer Display -->
-                <div class="py-2">
+                <div class="speaking-timer-block">
                   <div class="relative inline-flex items-center justify-center group cursor-pointer" title="點擊直接打字修改時間">
-                    <div id="procon-timer-display" class="text-7xl sm:text-8xl font-black text-primary tracking-tight transition group-hover:opacity-75">01:00</div>
-                    <input id="procon-timer-input" type="text" maxlength="5" class="timer-direct-input absolute inset-0 opacity-0 cursor-pointer text-center font-black text-7xl sm:text-8xl bg-transparent border-0 outline-none text-transparent caret-white selection:bg-primary/40 focus:opacity-100 focus:text-primary focus:bg-zinc-900/90 rounded-2xl transition z-10" value="01:00" placeholder="01:00">
+                    <div id="procon-timer-display" class="speaking-timer-digits text-7xl sm:text-8xl font-black text-primary tracking-tight transition group-hover:opacity-75">01:00</div>
+                    <input id="procon-timer-input" type="text" maxlength="5" class="timer-direct-input speaking-timer-digits absolute inset-0 opacity-0 cursor-pointer text-center font-black text-7xl sm:text-8xl bg-transparent border-0 outline-none text-transparent caret-white selection:bg-primary/40 focus:opacity-100 focus:text-primary focus:bg-zinc-900/90 rounded-2xl transition z-10" value="01:00" placeholder="01:00">
                   </div>
                   <div class="w-full bg-slate-100 h-2.5 rounded-full mt-4 overflow-hidden">
                     <div id="procon-speaker-progress" class="bg-secondary h-full transition-all duration-300 w-full"></div>
                   </div>
                 </div>
 
-                <!-- Timer Controls (順序：重置、開始、下一位) -->
-                <div class="flex items-center justify-center space-x-3 pt-4 max-w-lg mx-auto w-full">
-                  <button id="btn-procon-reset" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition cursor-pointer" title="重置">
+                <!-- Timer Controls (順序：重置、開始、下一位、設定時間) -->
+                <div class="speaking-controls-row">
+                  <button id="btn-procon-reset" class="speaking-ctrl-btn px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition cursor-pointer" title="重置">
                     <span data-i18n="reset">重置</span>
                   </button>
-                  <button id="btn-procon-start" class="px-6 py-3 bg-primary hover:bg-primary-dark text-white font-bold rounded-xl shadow transition flex items-center space-x-2 cursor-pointer">
+                  <button id="btn-procon-start" class="speaking-ctrl-btn px-6 bg-primary hover:bg-primary-dark text-white font-bold rounded-xl shadow transition cursor-pointer">
                     <span data-i18n="start">開始</span>
                   </button>
-                  <button id="btn-procon-pause" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition flex items-center space-x-2 hidden cursor-pointer">
+                  <button id="btn-procon-pause" class="speaking-ctrl-btn px-6 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition hidden cursor-pointer">
                     <span data-i18n="pause">暫停</span>
                   </button>
-                  <button id="btn-procon-next" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition flex items-center space-x-2 cursor-pointer">
+                  <button id="btn-procon-next" class="speaking-ctrl-btn px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition cursor-pointer">
                     <span data-i18n="nextSpeaker">下一位</span>
                   </button>
-                  <button id="btn-procon-set-time-ctrl" type="button" class="px-4 py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer" data-i18n="setDuration">設定時間</button>
+                  <button id="btn-procon-set-time-ctrl" type="button" class="speaking-ctrl-btn px-4 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-semibold text-slate-600 cursor-pointer" data-i18n="setDuration">設定時間</button>
                 </div>
               </div>
             </div>

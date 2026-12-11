@@ -4258,7 +4258,7 @@ body:not(.light-mode) {
       border-bottom: 1px solid #5D4037 !important;
     }
     html:not(#_):not(#__):not(#___):not(#____) body #view-gsl :is(
-      #panel-speaking-intro > div,
+      #panel-speaking-intro > div > div,
       #panel-speaking-gsl > div > div,
       #panel-speaking-mod > div > div,
       #panel-speaking-procon > div > div,
@@ -4270,5 +4270,117 @@ body:not(.light-mode) {
       border-radius: 0 !important;
       box-shadow: none !important;
     }
+
+    /* =====================================================================
+       LAYOUT SHIFT PREVENTION (Speaking Subtabs, Scrollbar Gutter, Header)
+       ===================================================================== */
+    html,
+    body,
+    .view-panel,
+    .custom-scroll {
+      scrollbar-gutter: stable;
+    }
+
+    /* 4. Stabilize Top Header, Attendance Stats & Main Tabs Bar */
+    #main-header {
+      flex-shrink: 0;
+    }
+    #header-top-bar {
+      min-height: 60px;
+    }
+    #header-attendance-stats {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    #tabs-nav {
+      min-height: 46px;
+      flex-shrink: 0;
+    }
+
+    /* 1 & 2. Unified Speaking Subtab Timer Geometry (Zero X/Y Shift) */
+    #view-gsl .speaking-timer-card {
+      padding: 1.5rem !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      box-sizing: border-box !important;
+    }
+
+    #view-gsl .speaking-speaker-banner {
+      min-height: 112px !important;
+      height: 112px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 0.75rem 0 !important;
+      margin: 0 !important;
+      flex-shrink: 0 !important;
+      overflow: hidden !important;
+    }
+
+    #view-gsl .speaking-timer-block {
+      min-height: 132px !important;
+      height: 132px !important;
+      padding: 0.5rem 0 !important;
+      margin: 0 !important;
+      flex-shrink: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    #gsl-timer-display,
+    #mod-speaker-timer-display,
+    #single-timer-display,
+    #procon-timer-display,
+    #gsl-timer-input,
+    #mod-speaker-timer-input,
+    #single-timer-input,
+    #procon-timer-input {
+      font-size: 4.5rem !important;
+      line-height: 80px !important;
+      height: 80px !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      font-variant-numeric: tabular-nums !important;
+      font-feature-settings: "tnum" 1 !important;
+    }
+
+    .speaking-timer-digits,
+    #unmod-timer-display,
+    #recess-timer-display,
+    .timer-direct-input {
+      font-variant-numeric: tabular-nums !important;
+      font-feature-settings: "tnum" 1 !important;
+    }
+
+    #view-gsl .speaking-controls-row {
+      min-height: 60px !important;
+      height: 60px !important;
+      padding-top: 1rem !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      width: 100% !important;
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.5rem !important;
+      flex-shrink: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    #view-gsl .speaking-ctrl-btn {
+      height: 44px !important;
+      min-height: 44px !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      padding-left: 0.875rem !important;
+      padding-right: 0.875rem !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+
 
 

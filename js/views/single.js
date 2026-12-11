@@ -37,6 +37,13 @@
 
     formatTimerDisplay('single-timer-display', remaining);
 
+    const totalDefault = isAmend ? (state.amendmentDefaultTime || 60) : (state.singleDefaultTime || 60);
+    const singleBar = document.getElementById('single-progress-bar');
+    if (singleBar) {
+      const pct = totalDefault > 0 ? Math.max(0, Math.min(100, (remaining / totalDefault) * 100)) : 0;
+      singleBar.style.width = `${pct}%`;
+    }
+
     const startBtn = document.getElementById('btn-single-start');
     const pauseBtn = document.getElementById('btn-single-pause');
     if (running) {
