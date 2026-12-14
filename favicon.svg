@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#123152"/>
+      <stop offset="100%" stop-color="#0A1D33"/>
+    </linearGradient>
+    <clipPath id="globeClip">
+      <circle cx="50.0" cy="46.5" r="24.5"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="96" height="96" rx="22" fill="url(#bg)"/>
+  <rect x="5" y="5" width="90" height="90" rx="19" fill="none" stroke="#B5C99A" stroke-opacity="0.22" stroke-width="1.5"/>
+  <g stroke="#F8FAFC" fill="none" stroke-linecap="round">
+    <circle cx="50.0" cy="46.5" r="24.5" stroke-width="3.2"/>
+    <g clip-path="url(#globeClip)">
+      <line x1="50.0" y1="22.0" x2="50.0" y2="71.0" stroke-width="2.4"/>
+      <ellipse cx="50.0" cy="46.5" rx="12.74" ry="24.5" stroke-width="2.3"/>
+      <line x1="25.5" y1="46.5" x2="74.5" y2="46.5" stroke-width="2.4"/>
+      <path d="M 25.50 34.74 Q 50.00 39.74 74.50 34.74" stroke-width="2.2"/>
+      <path d="M 25.50 58.26 Q 50.00 53.26 74.50 58.26" stroke-width="2.2"/>
+    </g>
+  </g>
+  <g fill="#B5C99A" stroke="#B5C99A" stroke-linecap="round">
+    <path d="M 50.00,83.50 L 46.29,83.31 L 42.62,82.72 L 39.03,81.76 L 35.56,80.43 L 32.25,78.74 L 29.13,76.72 L 26.25,74.38 L 23.62,71.75 L 21.28,68.87 L 19.26,65.75 L 17.57,62.44 L 16.24,58.97 L 15.28,55.38 L 14.69,51.71 L 14.50,48.00 L 14.69,44.29 L 15.28,40.62 L 16.24,37.03 L 17.57,33.56 L 19.26,30.25 L 21.28,27.13" fill="none" stroke-width="2.6"/>
+    <ellipse cx="32.74" cy="81.76" rx="4.26" ry="1.89" transform="rotate(-192.0 32.74 81.76)" stroke="none"/>
+    <ellipse cx="34.44" cy="77.56" rx="4.26" ry="1.89" transform="rotate(-124.0 34.44 77.56)" stroke="none"/>
+    <ellipse cx="20.47" cy="72.68" rx="5.20" ry="2.30" transform="rotate(-170.0 20.47 72.68)" stroke="none"/>
+    <ellipse cx="24.31" cy="68.70" rx="5.20" ry="2.30" transform="rotate(-102.0 24.31 68.70)" stroke="none"/>
+    <ellipse cx="13.38" cy="59.82" rx="5.20" ry="2.30" transform="rotate(-148.0 13.38 59.82)" stroke="none"/>
+    <ellipse cx="18.43" cy="57.57" rx="5.20" ry="2.30" transform="rotate(-80.0 18.43 57.57)" stroke="none"/>
+    <ellipse cx="11.62" cy="45.24" rx="5.20" ry="2.30" transform="rotate(-126.0 11.62 45.24)" stroke="none"/>
+    <ellipse cx="17.14" cy="45.05" rx="5.20" ry="2.30" transform="rotate(-58.0 17.14 45.05)" stroke="none"/>
+    <ellipse cx="15.45" cy="31.07" rx="5.20" ry="2.30" transform="rotate(-104.0 15.45 31.07)" stroke="none"/>
+    <ellipse cx="20.64" cy="32.95" rx="5.20" ry="2.30" transform="rotate(-36.0 20.64 32.95)" stroke="none"/>
+    <ellipse cx="23.87" cy="23.78" rx="4.26" ry="1.89" transform="rotate(-52.0 23.87 23.78)" stroke="none"/>
+    <path d="M 50.00,83.50 L 53.71,83.31 L 57.38,82.72 L 60.97,81.76 L 64.44,80.43 L 67.75,78.74 L 70.87,76.72 L 73.75,74.38 L 76.38,71.75 L 78.72,68.87 L 80.74,65.75 L 82.43,62.44 L 83.76,58.97 L 84.72,55.38 L 85.31,51.71 L 85.50,48.00 L 85.31,44.29 L 84.72,40.62 L 83.76,37.03 L 82.43,33.56 L 80.74,30.25 L 78.72,27.13" fill="none" stroke-width="2.6"/>
+    <ellipse cx="65.56" cy="77.56" rx="4.26" ry="1.89" transform="rotate(-56.0 65.56 77.56)" stroke="none"/>
+    <ellipse cx="67.26" cy="81.76" rx="4.26" ry="1.89" transform="rotate(12.0 67.26 81.76)" stroke="none"/>
+    <ellipse cx="75.69" cy="68.70" rx="5.20" ry="2.30" transform="rotate(-78.0 75.69 68.70)" stroke="none"/>
+    <ellipse cx="79.53" cy="72.68" rx="5.20" ry="2.30" transform="rotate(-10.0 79.53 72.68)" stroke="none"/>
+    <ellipse cx="81.57" cy="57.57" rx="5.20" ry="2.30" transform="rotate(-100.0 81.57 57.57)" stroke="none"/>
+    <ellipse cx="86.62" cy="59.82" rx="5.20" ry="2.30" transform="rotate(-32.0 86.62 59.82)" stroke="none"/>
+    <ellipse cx="82.86" cy="45.05" rx="5.20" ry="2.30" transform="rotate(-122.0 82.86 45.05)" stroke="none"/>
+    <ellipse cx="88.38" cy="45.24" rx="5.20" ry="2.30" transform="rotate(-54.0 88.38 45.24)" stroke="none"/>
+    <ellipse cx="79.36" cy="32.95" rx="5.20" ry="2.30" transform="rotate(-144.0 79.36 32.95)" stroke="none"/>
+    <ellipse cx="84.55" cy="31.07" rx="5.20" ry="2.30" transform="rotate(-76.0 84.55 31.07)" stroke="none"/>
+    <ellipse cx="76.13" cy="23.78" rx="4.26" ry="1.89" transform="rotate(-128.0 76.13 23.78)" stroke="none"/>
+  </g>
+</svg>
