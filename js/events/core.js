@@ -71,17 +71,21 @@
       });
     });
 
-    const drawer = document.getElementById('main-drawer');
-    const backdrop = document.getElementById('drawer-backdrop');
-    function openDrawer() {
-      drawer.classList.remove('-translate-x-full');
-      backdrop.classList.remove('hidden');
-    }
-    function closeDrawer() {
+    window.openDrawer = function openDrawer() {
+      const drawer = document.getElementById('main-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (drawer) drawer.classList.remove('-translate-x-full');
+      if (backdrop) backdrop.classList.remove('hidden');
+    };
+    window.closeDrawer = function closeDrawer() {
+      const drawer = document.getElementById('main-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
       if (drawer) drawer.classList.add('-translate-x-full');
       if (backdrop) backdrop.classList.add('hidden');
-    }
-    window.closeAppDrawer = closeDrawer;
+    };
+    window.openAppDrawer = window.openDrawer;
+    window.closeAppDrawer = window.closeDrawer;
+    const backdrop = document.getElementById('drawer-backdrop');
     const openDrawerBtn = document.getElementById('btn-open-drawer');
     const closeDrawerBtn = document.getElementById('btn-close-drawer');
     if (openDrawerBtn) openDrawerBtn.addEventListener('click', openDrawer);
