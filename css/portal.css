@@ -1,0 +1,222 @@
+    /* ================= PORTAL / COVER LANDING SCREEN ================= */
+    #modal-portal-landing {
+      background-color: #000000;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #modal-portal-landing.portal-hidden {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    body.light-mode #modal-portal-landing {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+    }
+    body.light-mode #modal-portal-landing .portal-box {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08) !important;
+    }
+    body.light-mode #modal-portal-landing h1,
+    body.light-mode #modal-portal-landing h2 {
+      color: #0f172a !important;
+    }
+    body.light-mode #modal-portal-landing p,
+    body.light-mode #modal-portal-landing .text-zinc-400 {
+      color: #64748b !important;
+    }
+    body.light-mode #modal-portal-landing .text-zinc-600,
+    body.light-mode #modal-portal-landing .text-zinc-500 {
+      color: #94a3b8 !important;
+    }
+    body.light-mode #modal-portal-landing .border-zinc-800 {
+      border-color: #e2e8f0 !important;
+    }
+    body.light-mode #btn-portal-google-login {
+      background-color: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    body.light-mode #btn-portal-google-login:hover {
+      background-color: #f1f5f9 !important;
+    }
+    body.light-mode #btn-portal-guest-continue {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+    }
+    body.light-mode #btn-portal-guest-continue:hover {
+      background-color: #1e293b !important;
+    }
+    body.light-mode #modal-portal-landing .bg-zinc-900\/60 {
+      background-color: #f1f5f9 !important;
+      border-color: #e2e8f0 !important;
+      color: #475569 !important;
+    }
+
+    /* Global Content Scale Slider & Page-wide Scale Styling */
+    #container-global-scale {
+      transition: all 0.2s ease;
+      background-color: transparent;
+      border-color: #27272a;
+    }
+    body:not(.light-mode) #container-global-scale {
+      border: 1px solid #27272a !important;
+      background-color: transparent !important;
+      color: #ffffff !important;
+    }
+    body:not(.light-mode) #container-global-scale #label-global-scale {
+      border-color: #3f3f46 !important;
+      color: #ffffff !important;
+      background-color: #18181b !important;
+    }
+    body.light-mode #container-global-scale {
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    body.light-mode #container-global-scale * {
+      color: #0f172a !important;
+    }
+    body.light-mode #container-global-scale #label-global-scale {
+      border-color: #cbd5e1 !important;
+      background-color: #ffffff !important;
+    }
+    body.light-mode #container-global-scale input[type=range] {
+      background-color: #cbd5e1 !important;
+    }
+
+    input[type=range]#slider-global-scale,
+    input[type=range]#slider-rollcall-size,
+    input[type=range]#slider-voting-size {
+      accent-color: #ffffff;
+    }
+    body.light-mode input[type=range]#slider-global-scale,
+    body.light-mode input[type=range]#slider-rollcall-size,
+    body.light-mode input[type=range]#slider-voting-size {
+      accent-color: #0f172a;
+    }
+
+    /* Global Scale CSS Variable applied to main container */
+    main {
+      --content-scale: 1;
+    }
+
+    /* Scale applied across views: Setup, GSL, Mod, Unmod, Motions, Roll Call, Resolution Vote */
+    /* 1. Roll Call view scaling & animation disable */
+    #grid-rollcall-delegates,
+    #grid-rollcall-delegates *,
+    #grid-rollcall-delegates > div,
+    #grid-rollcall-delegates button {
+      transition: none !important;
+      animation: none !important;
+      transform: none !important;
+    }
+    #grid-rollcall-delegates > div {
+      padding: calc(1.25rem * var(--content-scale)) calc(1.35rem * var(--content-scale)) !important;
+      border-radius: calc(1rem * var(--content-scale)) !important;
+    }
+    #grid-rollcall-delegates .country-name-text {
+      font-size: calc(1.25rem * var(--content-scale)) !important;
+    }
+    #grid-rollcall-delegates .rollcall-power-text {
+      font-size: calc(0.8rem * var(--content-scale)) !important;
+    }
+    #grid-rollcall-delegates .rollcall-flag {
+      width: calc(2.75rem * var(--content-scale)) !important;
+      height: calc(1.85rem * var(--content-scale)) !important;
+      border-radius: calc(0.375rem * var(--content-scale)) !important;
+    }
+    #grid-rollcall-delegates .rollcall-btn-container {
+      width: calc(13rem * var(--content-scale)) !important;
+    }
+    #grid-rollcall-delegates .btn-rollcall-present,
+    #grid-rollcall-delegates .btn-rollcall-absent {
+      padding: calc(0.55rem * var(--content-scale)) calc(0.5rem * var(--content-scale)) !important;
+      font-size: calc(1rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+    }
+    #grid-rollcall-delegates .btn-rollcall-expanded {
+      font-size: calc(1.15rem * var(--content-scale)) !important;
+      padding: calc(0.55rem * var(--content-scale)) calc(0.75rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+    }
+
+    /* 2. Resolution Vote ballots scaling */
+    #grid-substantive-ballots > div {
+      padding: calc(1.1rem * var(--content-scale)) calc(1.25rem * var(--content-scale)) !important;
+      border-radius: calc(1rem * var(--content-scale)) !important;
+    }
+    #grid-substantive-ballots .country-name-text {
+      font-size: calc(1.2rem * var(--content-scale)) !important;
+    }
+    #grid-substantive-ballots img {
+      width: calc(2.75rem * var(--content-scale)) !important;
+      height: calc(1.85rem * var(--content-scale)) !important;
+      border-radius: calc(0.375rem * var(--content-scale)) !important;
+    }
+    #grid-substantive-ballots .btn-vote-choice {
+      padding: calc(0.35rem * var(--content-scale)) calc(0.6rem * var(--content-scale)) !important;
+      font-size: calc(0.85rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+    }
+
+    /* 3. Setup countries lists scaling */
+    #list-available-countries > div,
+    #list-selected-countries > div {
+      padding: calc(0.5rem * var(--content-scale)) calc(0.75rem * var(--content-scale)) !important;
+      font-size: calc(0.875rem * var(--content-scale)) !important;
+    }
+    #list-available-countries img,
+    #list-selected-countries img {
+      width: calc(1.75rem * var(--content-scale)) !important;
+      height: calc(1.2rem * var(--content-scale)) !important;
+    }
+
+    /* 4. GSL & Mod upcoming speaker queue scaling (comfortable height & spacing) */
+    #list-gsl-queue > div,
+    #list-mod-queue > div,
+    #list-motions > div {
+      padding: calc(0.95rem * var(--content-scale)) calc(1rem * var(--content-scale)) !important;
+      font-size: calc(1.05rem * var(--content-scale)) !important;
+      min-height: calc(3.5rem * var(--content-scale)) !important;
+    }
+    #list-gsl-queue img,
+    #list-mod-queue img {
+      width: calc(2.4rem * var(--content-scale)) !important;
+      height: calc(1.6rem * var(--content-scale)) !important;
+    }
+
+    /* 5. Large Timers & Speaker Card Scaling */
+    #gsl-timer-display,
+    #mod-speaker-timer-display,
+    #unmod-timer-display,
+    #procon-timer-display,
+    #single-timer-display,
+    .timer-direct-input {
+      font-size: calc(4.5rem * var(--content-scale)) !important;
+      line-height: 1.1 !important;
+    }
+    #gsl-current-name,
+    #mod-current-country-name,
+    #procon-current-name,
+    #single-country-name {
+      font-size: calc(2.25rem * var(--content-scale)) !important;
+    }
+    #gsl-current-flag,
+    #mod-current-flag,
+    #procon-current-flag,
+    #single-flag {
+      width: calc(5rem * var(--content-scale)) !important;
+      height: calc(3.5rem * var(--content-scale)) !important;
+    }
+    /* Controls buttons in timers */
+    #view-gsl button.px-6,
+    #view-mod button.px-6,
+    #view-unmod button.px-6,
+    #view-singleSpeaker button.px-8 {
+      font-size: calc(1rem * var(--content-scale)) !important;
+      padding: calc(0.75rem * var(--content-scale)) calc(1.5rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+    }
+

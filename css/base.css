@@ -1,0 +1,127 @@
+/* Global Button Rapid-Tap Responsiveness & Disable Page Zoom */
+html,
+body {
+  touch-action: pan-x pan-y;
+}
+
+button,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --theme-selection-bg: #3E2723;
+  --theme-selection-color: #F7F4EE;
+}
+
+/* 全域反白選取文字顏色（不使用瀏覽器預設藍色，使用深巧克力/主題深色） */
+::selection {
+  background-color: var(--theme-selection-bg, #3E2723) !important;
+  color: var(--theme-selection-color, #F7F4EE) !important;
+}
+::-moz-selection {
+  background-color: var(--theme-selection-bg, #3E2723) !important;
+  color: var(--theme-selection-color, #F7F4EE) !important;
+}
+
+/* 待選國家名冊與代表名冊反白後字體顏色為深色 */
+#list-available-countries ::selection,
+#list-selected-countries ::selection,
+#view-setup ::selection {
+  background-color: #B5C99A !important;
+  color: #1F2A14 !important;
+}
+#list-available-countries ::-moz-selection,
+#list-selected-countries ::-moz-selection,
+#view-setup ::-moz-selection {
+  background-color: #B5C99A !important;
+  color: #1F2A14 !important;
+}
+
+@font-face {
+  font-family: 'Iansui';
+  src: url('../Iansui-Regular.ttf') format('truetype'),
+       url('/Iansui-Regular.ttf') format('truetype'),
+       url('Iansui-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+    /* 全域文字一律正常字重（無粗體，但保留 FontAwesome 圖標字重） */
+    *:not(.fa):not(.fas):not(.far):not(.fal):not(.fad):not(.fab):not([class*="fa-"]),
+    *:not(.fa):not(.fas):not(.far):not(.fal):not(.fad):not(.fab):not([class*="fa-"])::before,
+    *:not(.fa):not(.fas):not(.far):not(.fal):not(.fad):not(.fab):not([class*="fa-"])::after {
+      font-weight: 400 !important;
+    }
+    /* 全域隱藏數字輸入框的上下增減箭頭 (Spin Buttons) */
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+      -webkit-appearance: none !important; 
+      margin: 0 !important; 
+    }
+    input[type=number] {
+      -moz-appearance: textfield !important;
+      appearance: textfield !important;
+    }
+
+    body, button, input, select, textarea, span, p, h1, h2, h3, h4, h5, h6, div, a, label {
+      font-family: 'Iansui', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, [role="button"], .tab-btn, nav#tabs-nav, nav#tabs-nav * {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: manipulation;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+    em {
+      font-family: 'Iansui', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+    }
+    /* Ensure FontAwesome icons keep their dedicated icon font & weight with highest specificity */
+    i.fa, i.fas, i.far, i.fal, i.fad, i.fab, i[class*="fa-"],
+    .fa, .fas, .far, .fal, .fad, .fab, [class*="fa-"],
+    [class*="fa-"]::before, .fa-solid::before, .fa-regular::before {
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+      font-style: normal !important;
+      font-variant: normal !important;
+      text-rendering: auto !important;
+      line-height: 1 !important;
+      display: inline-block !important;
+      visibility: visible !important;
+    }
+    .fa-solid, .fas, [class*="fa-solid"] {
+      font-weight: 900 !important;
+    }
+    .fa-regular, .far, [class*="fa-regular"] {
+      font-weight: 400 !important;
+    }
+    .fa-brands, .fab, [class*="fa-brands"] {
+      font-family: "Font Awesome 6 Brands" !important;
+      font-weight: 400 !important;
+    }
+    .font-bold, .font-semibold, .font-black, .font-medium, strong, b {
+      font-weight: 400 !important;
+    }
+    .italic, em {
+      font-style: normal !important;
+    }

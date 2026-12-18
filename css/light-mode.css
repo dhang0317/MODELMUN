@@ -1,0 +1,788 @@
+    /* =====================================================
+       LIGHT MODE — Cream White (#F7F4EE) Canvas & Dark Chocolate (#3E2723) Contrast Blocks
+       ===================================================== */
+    body.light-mode {
+      background-color: #F7F4EE !important;
+      color: #3E2723 !important;
+    }
+
+    /* Light Mode Header: Cream White (#F7F4EE) with Dark Chocolate (#3E2723) text */
+    body.light-mode #main-header {
+      background-color: #F7F4EE !important;
+      border-color: #D7CCC8 !important;
+    }
+    body.light-mode #main-header,
+    body.light-mode #main-header * {
+      color: #3E2723 !important;
+    }
+    body.light-mode #main-header input {
+      background-color: transparent !important;
+      border-color: transparent !important;
+      color: #3E2723 !important;
+    }
+    body.light-mode #main-header input:hover {
+      border-color: #8D6E63 !important;
+    }
+    body.light-mode #main-header input:focus {
+      border-color: #3E2723 !important;
+      color: #3E2723 !important;
+    }
+    body.light-mode #header-attendance-stats {
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    body.light-mode #header-attendance-stats * {
+      color: #3E2723 !important;
+    }
+    body.light-mode .header-stat-divider {
+      background-color: rgba(62, 39, 35, 0.2) !important;
+    }
+    body.light-mode #btn-toggle-theme,
+    body.light-mode #btn-google-login {
+      border: 1px solid #D7CCC8 !important;
+      background-color: #EFEBE9 !important;
+      color: #3E2723 !important;
+    }
+    body.light-mode #btn-open-settings {
+      border: none !important;
+      background-color: transparent !important;
+      background: transparent !important;
+      color: #3E2723 !important;
+      box-shadow: none !important;
+    }
+    body.light-mode #btn-toggle-theme:hover,
+    body.light-mode #btn-google-login:hover {
+      background-color: #D7CCC8 !important;
+      border-color: #8D6E63 !important;
+      color: #3E2723 !important;
+    }
+    body.light-mode #btn-open-settings:hover {
+      background-color: rgba(62, 39, 35, 0.08) !important;
+      background: rgba(62, 39, 35, 0.08) !important;
+      border: none !important;
+      color: #3E2723 !important;
+    }
+    body.light-mode #btn-open-settings * {
+      color: #3E2723 !important;
+    }
+    body.light-mode #user-dropdown-popover {
+      background-color: #3E2723 !important;
+      border-color: #5D4037 !important;
+    }
+    body.light-mode #user-dropdown-popover * {
+      color: #F7F4EE !important;
+    }
+
+    /* Light Mode Tabs Bar */
+    body.light-mode nav#tabs-nav {
+      background-color: #F7F4EE !important;
+      border-color: #D7CCC8 !important;
+    }
+    body.light-mode .tab-btn {
+      background-color: transparent !important;
+      color: #8D6E63 !important;
+      border-color: transparent !important;
+    }
+    body.light-mode .tab-btn span {
+      color: #8D6E63 !important;
+    }
+    body.light-mode .tab-btn:hover {
+      background-color: transparent !important;
+      background: transparent !important;
+    }
+    body.light-mode .tab-btn:hover span {
+      color: #3E2723 !important;
+    }
+    body.light-mode .tab-active {
+      background-color: transparent !important;
+      border-bottom: 3px solid #3E2723 !important;
+    }
+    body.light-mode .tab-active span {
+      color: #3E2723 !important;
+      font-weight: bold !important;
+    }
+
+    /* Light Mode Main & Panels: Canvas = Cream White (#F7F4EE), Cards/Blocks = Dark Chocolate (#3E2723) */
+    body.light-mode main {
+      background-color: #F7F4EE !important;
+    }
+    body.light-mode .view-panel {
+      background-color: #F7F4EE !important;
+    }
+    body.light-mode main .bg-white,
+    body.light-mode main [class*="bg-white"],
+    body.light-mode main .bg-slate-50,
+    body.light-mode main [class*="bg-slate-50"],
+    body.light-mode main .bg-slate-100,
+    body.light-mode main [class*="bg-slate-100"],
+    body.light-mode main [class*="bg-black"],
+    body.light-mode main [class*="bg-zinc-950"],
+    body.light-mode main [class*="bg-zinc-900"],
+    body.light-mode main [class*="bg-zinc-800"],
+    body.light-mode #card-voting-details,
+    body.light-mode #panel-active-voter-card,
+    body.light-mode .session-voting-card,
+    body.light-mode #list-voting-sessions > div {
+      background-color: #3E2723 !important;
+      color: #F7F4EE !important;
+      border-color: #5D4037 !important;
+    }
+    body.light-mode main .bg-white *,
+    body.light-mode main [class*="bg-white"] *,
+    body.light-mode main .bg-slate-50 *,
+    body.light-mode main [class*="bg-slate-50"] *,
+    body.light-mode main .bg-slate-100 *,
+    body.light-mode main [class*="bg-slate-100"] *,
+    body.light-mode main [class*="bg-black"] *,
+    body.light-mode main [class*="bg-zinc-950"] *,
+    body.light-mode main [class*="bg-zinc-900"] *,
+    body.light-mode main [class*="bg-zinc-800"] *,
+    body.light-mode #card-voting-details *,
+    body.light-mode #panel-active-voter-card *,
+    body.light-mode .session-voting-card *,
+    body.light-mode #list-voting-sessions *,
+    body.light-mode #list-motions > div,
+    body.light-mode #list-motions > div * {
+      color: #F7F4EE !important;
+    }
+
+    /* Light Mode Text in Main View Panels */
+    body.light-mode main p,
+    body.light-mode main h1,
+    body.light-mode main h2,
+    body.light-mode main h3,
+    body.light-mode main h4,
+    body.light-mode main h5,
+    body.light-mode main h6,
+    body.light-mode main label,
+    body.light-mode main td,
+    body.light-mode main th,
+    body.light-mode main li {
+      color: inherit;
+    }
+
+    /* Direct text classes inside main views */
+    body.light-mode main .text-slate-800,
+    body.light-mode main .text-slate-700,
+    body.light-mode main .text-slate-900,
+    body.light-mode main .text-slate-100,
+    body.light-mode main .text-slate-200,
+    body.light-mode main .text-zinc-100,
+    body.light-mode main .text-zinc-200,
+    body.light-mode main .text-white:not(button):not(button *):not(.btn-vote-choice *):not(.attendance-present *):not(.attendance-absent *):not(.attendance-pv *):not(.attendance-uncalled *) {
+      color: #F7F4EE !important;
+    }
+    body.light-mode main .text-slate-500,
+    body.light-mode main .text-slate-600 {
+      color: #D7CCC8 !important;
+    }
+    body.light-mode main .text-slate-400,
+    body.light-mode main .text-zinc-400 {
+      color: #BCAAA4 !important;
+    }
+
+    /* Light Mode Borders */
+    body.light-mode main [class*="border-slate"],
+    body.light-mode main [class*="border-zinc"],
+    body.light-mode main [class*="border-white"] {
+      border-color: #5D4037 !important;
+    }
+    body.light-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+    body.light-mode .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+    body.light-mode .divide-slate-700 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #5D4037 !important;
+    }
+
+    /* Legacy light mode general button rules replaced by UNIFIED SOFT-FILLED BORDERLESS BUTTON SYSTEM at bottom */
+
+    /* Light Mode Icon/Borderless Buttons */
+    body.light-mode .btn-close-modal,
+    body.light-mode .modal-close-icon,
+    body.light-mode #btn-close-drawer,
+    body.light-mode .btn-remove-country,
+    body.light-mode .btn-del-mod-queue,
+    body.light-mode .btn-del-queue,
+    body.light-mode .btn-add-country-item,
+    body.light-mode .btn-extend-unmod,
+    body.light-mode #btn-open-drawer,
+    body.light-mode #btn-logo-home,
+    body.light-mode button:has(i[data-lucide="plus"]),
+    body.light-mode button:has(i[data-lucide="x"]),
+    body.light-mode button:has(svg.lucide-plus),
+    body.light-mode button:has(svg.lucide-x) {
+      border: none !important;
+      background: transparent !important;
+      color: #D7CCC8 !important;
+    }
+    body.light-mode .btn-add-country-item,
+    body.light-mode button:has(i[data-lucide="plus"]) {
+      color: #93c5fd !important;
+    }
+    body.light-mode .btn-remove-country,
+    body.light-mode .btn-del-mod-queue,
+    body.light-mode .btn-del-queue,
+    body.light-mode button:has(i[data-lucide="x"]) {
+      color: #fca5a5 !important;
+    }
+
+    /* Light Mode Input Elements (outside header) */
+    body.light-mode input:not(#main-header input),
+    body.light-mode select,
+    body.light-mode textarea {
+      background-color: #2D1B18 !important;
+      color: #F7F4EE !important;
+      border: 1px solid #5D4037 !important;
+    }
+    body.light-mode input:not(#main-header input)::placeholder,
+    body.light-mode textarea::placeholder {
+      color: #8D6E63 !important;
+    }
+    body.light-mode input:not(#main-header input):focus,
+    body.light-mode select:focus,
+    body.light-mode textarea:focus {
+      border-color: #F7F4EE !important;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(247, 244, 238, 0.25) !important;
+    }
+
+    /* Light Mode Setup Preset Buttons */
+    body.light-mode .preset-btn,
+    body.light-mode .preset-select {
+      background-color: #4E342E !important;
+      border: 1px solid #5D4037 !important;
+      color: #F7F4EE !important;
+    }
+    body.light-mode .preset-btn:hover,
+    body.light-mode .preset-select:hover {
+      background-color: #5D4037 !important;
+      border-color: #F7F4EE !important;
+      color: #F7F4EE !important;
+    }
+
+    /* Light Mode Timers & Displays */
+    body.light-mode #gsl-timer-display,
+    body.light-mode #mod-speaker-timer-display,
+    body.light-mode #single-timer-display,
+    body.light-mode #unmod-timer-display,
+    body.light-mode #procon-timer-display,
+    body.light-mode #recess-timer-display {
+      color: #F7F4EE !important;
+    }
+    body.light-mode #unmod-total-timer-text,
+    body.light-mode #mod-total-timer-text,
+    body.light-mode #badge-queue-count {
+      color: #D7CCC8 !important;
+    }
+    body.light-mode #btn-unmod-start,
+    body.light-mode #btn-unmod-pause {
+      background-color: #2E7D32 !important;
+      color: #FFFFFF !important;
+      border: 1px solid #2E7D32 !important;
+    }
+    body.light-mode #btn-unmod-reset {
+      background-color: transparent !important;
+      color: #F7F4EE !important;
+      border: 1px solid #6D4C41 !important;
+    }
+    body.light-mode #gsl-progress-bar,
+    body.light-mode #mod-speaker-progress,
+    body.light-mode #mod-total-progress,
+    body.light-mode #unmod-total-progress {
+      background-color: #F7F4EE !important;
+    }
+    body.light-mode .w-full.bg-slate-100,
+    body.light-mode #gsl-progress-bar-bg {
+      background-color: #5D4037 !important;
+    }
+
+    /* Roll Call Attendance Badges in Light Mode */
+    /* Light Mode Session Voting Badges & Labels */
+    body.light-mode .session-voting-card label,
+    body.light-mode .session-voting-card span,
+    body.light-mode .session-voting-card .text-xs,
+    body.light-mode .session-voting-card .text-sm {
+      color: #F7F4EE !important;
+    }
+    body.light-mode .session-voting-card input {
+      background-color: #2D1B18 !important;
+      color: #F7F4EE !important;
+      border: 1px solid #5D4037 !important;
+    }
+    body.light-mode .attendance-present,
+    body.light-mode .attendance-present * {
+      background-color: rgba(181, 201, 154, 0.25) !important;
+      color: #314022 !important;
+      border: 1px solid #B5C99A !important;
+    }
+    body.light-mode .attendance-present.active-expanded {
+      background-color: rgba(181, 201, 154, 0.45) !important;
+      border: 2px solid #8EAA6E !important;
+      transform: scale(1.05);
+    }
+    body.light-mode .attendance-absent,
+    body.light-mode .attendance-absent * {
+      background-color: rgba(145, 61, 72, 0.2) !important;
+      color: #5A232B !important;
+      border: 1px solid #913D48 !important;
+    }
+    body.light-mode .attendance-absent.active-expanded {
+      background-color: rgba(145, 61, 72, 0.35) !important;
+      border: 2px solid #913D48 !important;
+      transform: scale(1.05);
+    }
+    body.light-mode .attendance-pv,
+    body.light-mode .attendance-pv * {
+      background-color: rgba(245, 158, 11, 0.25) !important;
+      color: #ffffff !important;
+      border: 1px solid #f59e0b !important;
+    }
+    body.light-mode .attendance-pv.active-expanded {
+      background-color: rgba(245, 158, 11, 0.4) !important;
+      border: 2px solid #d97706 !important;
+      transform: scale(1.05);
+    }
+    body.light-mode .attendance-uncalled,
+    body.light-mode .attendance-uncalled * {
+      background-color: rgba(100, 116, 139, 0.25) !important;
+      color: #D7CCC8 !important;
+      border: 1px solid #5D4037 !important;
+    }
+    body.light-mode .btn-rollcall-present,
+    body.light-mode .btn-rollcall-absent {
+      border: 1px solid #5D4037 !important;
+      color: #D7CCC8 !important;
+      background: #4E342E !important;
+    }
+    body.light-mode .btn-rollcall-present:hover {
+      border-color: #B5C99A !important;
+      color: #314022 !important;
+      background-color: rgba(181, 201, 154, 0.35) !important;
+    }
+    body.light-mode .btn-rollcall-absent:hover {
+      border-color: #913D48 !important;
+      color: #ffffff !important;
+      background-color: rgba(145, 61, 72, 0.35) !important;
+    }
+    body.light-mode .btn-toggle-attendance {
+      color: #F7F4EE !important;
+    }
+
+    /* Voting Choice Badges in Light Mode */
+    body.light-mode .btn-vote-choice {
+      border: 1px solid #5D4037 !important;
+      color: #F7F4EE !important;
+    }
+    body.light-mode .btn-vote-choice.vote-favor,
+    body.light-mode .btn-vote-choice.vote-favor * {
+      background-color: rgba(181, 201, 154, 0.3) !important;
+      color: #314022 !important;
+      border: 1.5px solid #8EAA6E !important;
+    }
+    body.light-mode .btn-vote-choice.vote-against,
+    body.light-mode .btn-vote-choice.vote-against * {
+      background-color: rgba(145, 61, 72, 0.25) !important;
+      color: #ffffff !important;
+      border: 1.5px solid #913D48 !important;
+    }
+    body.light-mode .btn-vote-choice.vote-abstain,
+    body.light-mode .btn-vote-choice.vote-abstain * {
+      background-color: rgba(214, 181, 117, 0.25) !important;
+      color: #ffffff !important;
+      border: 1.5px solid #D6B575 !important;
+    }
+    body.light-mode .btn-vote-choice.vote-pass,
+    body.light-mode .btn-vote-choice.vote-pass * {
+      background-color: rgba(148, 163, 184, 0.25) !important;
+      color: #ffffff !important;
+      border: 1.5px solid #94a3b8 !important;
+    }
+
+    /* Scoreboard Cards in Light Mode */
+    body.light-mode .bg-emerald-50 {
+      background-color: #4E342E !important;
+      border: 1px solid #B5C99A !important;
+    }
+    body.light-mode .bg-emerald-50 * {
+      color: #B5C99A !important;
+    }
+    body.light-mode .bg-rose-50 {
+      background-color: #4E342E !important;
+      border: 1px solid #913D48 !important;
+    }
+    body.light-mode .bg-rose-50 * {
+      color: #D47481 !important;
+    }
+    body.light-mode .bg-amber-50 {
+      background-color: #4E342E !important;
+      border: 1px solid #f59e0b !important;
+    }
+    body.light-mode .bg-amber-50 * {
+      color: #fbbf24 !important;
+    }
+    body.light-mode #voting-scoreboard .bg-slate-100 {
+      background-color: #4E342E !important;
+      border: 1px solid #5D4037 !important;
+    }
+    body.light-mode #voting-scoreboard .bg-slate-100 * {
+      color: #F7F4EE !important;
+    }
+
+    /* Hero Motion Card in Light Mode - Dark Chocolate Card with Cream White text */
+    body.light-mode #hero-motion-card {
+      background-color: #3E2723 !important;
+      border: 1.5px solid #5D4037 !important;
+    }
+    body.light-mode #hero-motion-card,
+    body.light-mode #hero-motion-card p,
+    body.light-mode #hero-motion-card span,
+    body.light-mode #hero-motion-card h3,
+    body.light-mode #hero-motion-card div {
+      color: #F7F4EE !important;
+    }
+    body.light-mode #btn-hero-motion-pass {
+      background-color: #16a34a !important;
+      color: #ffffff !important;
+      border: 1px solid #16a34a !important;
+    }
+    body.light-mode #btn-hero-motion-pass * {
+      color: #ffffff !important;
+    }
+    body.light-mode #btn-hero-motion-fail {
+      background-color: #3E2723 !important;
+      color: #F7F4EE !important;
+      border: 1px solid #f87171 !important;
+    }
+    body.light-mode #btn-hero-motion-fail * {
+      color: #F7F4EE !important;
+    }
+
+    /* Motions List Cards in Light Mode */
+    body.light-mode #view-motions .bg-black {
+      background-color: #3E2723 !important;
+      border: 1px solid #5D4037 !important;
+    }
+    body.light-mode #view-motions .bg-black * {
+      color: #F7F4EE !important;
+    }
+    body.light-mode #list-motions > div {
+      background-color: #3E2723 !important;
+      border: 1px solid #5D4037 !important;
+    }
+    body.light-mode #list-motions > div * {
+      color: #F7F4EE !important;
+    }
+    body.light-mode .btn-vote-motion-pass {
+      color: #ffffff !important;
+      border: 1px solid #16a34a !important;
+      background-color: rgba(16, 185, 129, 0.25) !important;
+    }
+    body.light-mode .btn-vote-motion-pass:hover {
+      background-color: rgba(16, 185, 129, 0.4) !important;
+      color: #ffffff !important;
+    }
+    body.light-mode .btn-vote-motion-fail {
+      color: #ffffff !important;
+      border: 1px solid #f87171 !important;
+      background-color: rgba(239, 68, 68, 0.25) !important;
+    }
+    body.light-mode .btn-vote-motion-fail:hover {
+      background-color: rgba(239, 68, 68, 0.4) !important;
+      color: #ffffff !important;
+    }
+
+    /* Drawer Sidebar in Light Mode */
+    body.light-mode #main-drawer {
+      background-color: #F7F4EE !important;
+      border-right: 1px solid #D7CCC8 !important;
+    }
+    body.light-mode #main-drawer,
+    body.light-mode #main-drawer *,
+    body.light-mode #main-drawer button,
+    body.light-mode #main-drawer button * {
+      color: #3E2723 !important;
+    }
+    body.light-mode #main-drawer button {
+      border-color: #D7CCC8 !important;
+      background-color: transparent !important;
+    }
+    body.light-mode #main-drawer button:hover {
+      background-color: rgba(62, 39, 35, 0.08) !important;
+    }
+    body.light-mode #main-drawer hr {
+      border-color: #D7CCC8 !important;
+    }
+
+    /* Modals in Light Mode — Dark Background with White Text (深色底白字) */
+    body.light-mode .custom-dialog-box,
+    body.light-mode .custom-popup-card,
+    body.light-mode #modal-add-speaker > div,
+    body.light-mode #modal-define-time > div,
+    body.light-mode #modal-mod-config > div,
+    body.light-mode #modal-add-motion > div,
+    body.light-mode #modal-configure-voting > div,
+    body.light-mode #modal-unified-settings > div {
+      background-color: #3E2723 !important;
+      border: 1px solid #5D4037 !important;
+      color: #F7F4EE !important;
+      box-shadow: 0 25px 50px -12px rgba(62, 39, 35, 0.4) !important;
+    }
+    body.light-mode .custom-dialog-box *,
+    body.light-mode .custom-popup-card *,
+    body.light-mode #modal-add-speaker > div *,
+    body.light-mode #modal-define-time > div *,
+    body.light-mode #modal-mod-config > div *,
+    body.light-mode #modal-add-motion > div *,
+    body.light-mode #modal-configure-voting > div *,
+    body.light-mode #modal-unified-settings > div * {
+      color: #F7F4EE !important;
+    }
+    body.light-mode #modal-unified-settings .bg-zinc-900,
+    body.light-mode #modal-unified-settings .bg-zinc-900\/90,
+    body.light-mode #modal-unified-settings .bg-zinc-900\/60 {
+      background-color: #3E2723 !important;
+    }
+    body.light-mode #modal-unified-settings .bg-zinc-950,
+    body.light-mode #modal-unified-settings .bg-zinc-950\/50,
+    body.light-mode #modal-unified-settings .bg-zinc-950\/60 {
+      background-color: #2D1B18 !important;
+    }
+    body.light-mode #modal-unified-settings .border-zinc-800,
+    body.light-mode #modal-unified-settings .border-zinc-700 {
+      border-color: #5D4037 !important;
+    }
+    body.light-mode #modal-unified-settings input:not([type="range"]),
+    body.light-mode #modal-unified-settings select {
+      background-color: #2D1B18 !important;
+      border: 1px solid #6D4C41 !important;
+      color: #F7F4EE !important;
+    }
+    body.light-mode #modal-unified-settings .text-zinc-400,
+    body.light-mode #modal-unified-settings .text-zinc-500 {
+      color: #D7CCC8 !important;
+    }
+    body.light-mode #modal-add-speaker > div input,
+    body.light-mode #modal-define-time > div input,
+    body.light-mode #modal-mod-config > div input,
+    body.light-mode #modal-add-motion > div input,
+    body.light-mode #modal-add-motion > div select,
+    body.light-mode #modal-configure-voting > div input:not([type="radio"]),
+    body.light-mode #modal-configure-voting > div select {
+      background-color: #2D1B18 !important;
+      border: 1px solid #6D4C41 !important;
+      color: #F7F4EE !important;
+    }
+
+    body.light-mode #motion-field-amendment-select button,
+    body.light-mode #motion-field-amendment-select div.flex-1 {
+      background-color: #2D1B18 !important;
+      border: 1px solid #6D4C41 !important;
+      color: #F7F4EE !important;
+    }
+    body.light-mode #motion-field-amendment-select button:hover {
+      background-color: #4E342E !important;
+      color: #FFFFFF !important;
+    }
+    body.light-mode #modal-add-motion .btn-close-modal,
+    body.light-mode #modal-define-time .btn-close-modal,
+    body.light-mode #modal-mod-config .btn-close-modal,
+    body.light-mode #modal-add-speaker .btn-close-modal,
+    body.light-mode #modal-configure-voting .flex.justify-end .btn-close-modal {
+      background-color: #4E342E !important;
+      border: 1px solid #6D4C41 !important;
+      color: #F7F4EE !important;
+    }
+    body.light-mode #modal-add-motion .btn-close-modal:hover,
+    body.light-mode #modal-define-time .btn-close-modal:hover,
+    body.light-mode #modal-mod-config .btn-close-modal:hover,
+    body.light-mode #modal-add-speaker .btn-close-modal:hover,
+    body.light-mode #modal-configure-voting .flex.justify-end .btn-close-modal:hover {
+      background-color: #5D4037 !important;
+      color: #FFFFFF !important;
+    }
+    body.light-mode #btn-submit-motion,
+    body.light-mode #btn-done-add-speaker,
+    body.light-mode #btn-save-speaking-time,
+    body.light-mode #btn-save-mod-config,
+    body.light-mode #btn-save-vote-config,
+    body.light-mode #btn-save-settings-done,
+    body.light-mode #cfg-btn-auth-action,
+    body.light-mode .custom-dialog-box .modal-btn-confirm {
+      background-color: #F7F4EE !important;
+      border: 1px solid #F7F4EE !important;
+      color: #3E2723 !important;
+    }
+    body.light-mode #btn-submit-motion *,
+    body.light-mode #btn-done-add-speaker *,
+    body.light-mode #btn-save-speaking-time *,
+    body.light-mode #btn-save-mod-config *,
+    body.light-mode #btn-save-vote-config *,
+    body.light-mode #btn-save-settings-done *,
+    body.light-mode #cfg-btn-auth-action *,
+    body.light-mode .custom-dialog-box .modal-btn-confirm * {
+      color: #3E2723 !important;
+    }
+    body.light-mode #btn-submit-motion:hover,
+    body.light-mode #btn-done-add-speaker:hover,
+    body.light-mode #btn-save-speaking-time:hover,
+    body.light-mode #btn-save-mod-config:hover,
+    body.light-mode #btn-save-vote-config:hover,
+    body.light-mode #btn-save-settings-done:hover,
+    body.light-mode #cfg-btn-auth-action:hover,
+    body.light-mode .custom-dialog-box .modal-btn-confirm:hover {
+      background-color: #FFFFFF !important;
+      color: #3E2723 !important;
+    }
+
+    /* Unmoderated Caucus & Recess screens in Light Mode */
+    body.light-mode:not(.has-custom-accent) #view-unmod {
+      background-color: #F7F4EE !important;
+    }
+    body.light-mode #view-unmod .bg-white,
+    body.light-mode #view-unmod [class*="bg-white"] {
+      background-color: #3E2723 !important;
+      border-color: #5D4037 !important;
+    }
+    body.light-mode #view-unmod .bg-white *,
+    body.light-mode #view-unmod [class*="bg-white"] * {
+      color: #F7F4EE !important;
+    }
+    body.light-mode #view-unmod #unmod-timer-display {
+      color: #F7F4EE !important;
+    }
+    body.light-mode #view-unmod #unmod-total-progress {
+      background-color: #F7F4EE !important;
+    }
+    body.light-mode #view-unmod .w-full.bg-slate-100 {
+      background-color: #5D4037 !important;
+    }
+    body.light-mode #view-unmod #btn-unmod-start,
+    body.light-mode #view-unmod #btn-unmod-pause {
+      background-color: #2E7D32 !important;
+      color: #FFFFFF !important;
+      border: 1px solid #2E7D32 !important;
+    }
+    body.light-mode #view-unmod #btn-unmod-reset {
+      background-color: transparent !important;
+      color: #F7F4EE !important;
+      border: 1px solid #6D4C41 !important;
+    }
+    body.light-mode #modal-recess {
+      background-color: rgba(247, 244, 238, 0.98) !important;
+    }
+    body.light-mode #modal-recess > div {
+      background-color: #3E2723 !important;
+      border: 1px solid #5D4037 !important;
+      color: #F7F4EE !important;
+      box-shadow: 0 20px 25px -5px rgba(62, 39, 35, 0.3) !important;
+    }
+    body.light-mode #modal-recess > div * {
+      color: #F7F4EE !important;
+    }
+    body.light-mode #modal-recess #recess-title {
+      color: #F7F4EE !important;
+    }
+    body.light-mode #modal-recess #recess-timer-container {
+      background-color: #2D1B18 !important;
+      border: 1px solid #5D4037 !important;
+    }
+    body.light-mode #modal-recess #recess-timer-display {
+      color: #F7F4EE !important;
+    }
+    body.light-mode #modal-recess #btn-recess-toggle-timer {
+      background-color: #F7F4EE !important;
+      color: #3E2723 !important;
+      border: 1px solid #F7F4EE !important;
+    }
+    body.light-mode #modal-recess #btn-recess-toggle-timer * {
+      color: #3E2723 !important;
+    }
+    body.light-mode #modal-recess #btn-recess-reconvene {
+      background-color: transparent !important;
+      color: #F7F4EE !important;
+      border: 1px solid #6D4C41 !important;
+    }
+    body.light-mode #modal-recess #btn-recess-reconvene * {
+      color: #F7F4EE !important;
+    }
+
+    /* Scrollbars & Hover Row Highlights in Light Mode */
+    body.light-mode .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1 !important;
+    }
+    body.light-mode .hover\:bg-slate-50:hover,
+    body.light-mode .hover\:bg-slate-100:hover {
+      background-color: #f1f5f9 !important;
+    }
+
+    /* Custom Theme Accent System (自選顏色：底色與上排變色，卡片框與內部底色保持原樣，當文字檢測到下方顏色與其太過相近應該要換顏色 -> 使用動態 --theme-text) */
+    html body.has-custom-accent,
+    html body.has-custom-accent.light-mode,
+    html body.has-custom-accent:not(.light-mode) {
+      background-color: var(--theme-accent) !important;
+      background: var(--theme-accent) !important;
+    }
+    html body.has-custom-accent #main-header,
+    html body.has-custom-accent.light-mode #main-header,
+    html body.has-custom-accent:not(.light-mode) #main-header {
+      background-color: var(--theme-accent) !important;
+      background: var(--theme-accent) !important;
+      border-color: rgba(0, 0, 0, 0.12) !important;
+    }
+    html body.has-custom-accent #main-header,
+    html body.has-custom-accent #main-header *,
+    html body.has-custom-accent.light-mode #main-header,
+    html body.has-custom-accent.light-mode #main-header *,
+    html body.has-custom-accent:not(.light-mode) #main-header,
+    html body.has-custom-accent:not(.light-mode) #main-header * {
+      color: var(--theme-text, #ffffff) !important;
+    }
+    html body.has-custom-accent #main-header input,
+    html body.has-custom-accent.light-mode #main-header input,
+    html body.has-custom-accent:not(.light-mode) #main-header input {
+      color: var(--theme-text, #ffffff) !important;
+    }
+    html body.has-custom-accent nav#tabs-nav,
+    html body.has-custom-accent.light-mode nav#tabs-nav,
+    html body.has-custom-accent:not(.light-mode) nav#tabs-nav {
+      background-color: var(--theme-accent) !important;
+      background: var(--theme-accent) !important;
+      border-color: rgba(0, 0, 0, 0.15) !important;
+    }
+    html body.has-custom-accent .tab-btn span {
+      color: var(--theme-text, #ffffff) !important;
+      opacity: 0.75;
+    }
+    html body.has-custom-accent .tab-btn:hover span {
+      opacity: 1;
+    }
+    html body.has-custom-accent .tab-active,
+    html body.has-custom-accent .tab-active span,
+    html body.has-custom-accent.light-mode .tab-active,
+    html body.has-custom-accent.light-mode .tab-active span,
+    html body.has-custom-accent:not(.light-mode) .tab-active,
+    html body.has-custom-accent:not(.light-mode) .tab-active span {
+      border-bottom-color: var(--theme-text, #ffffff) !important;
+      color: var(--theme-text, #ffffff) !important;
+      opacity: 1 !important;
+      font-weight: bold !important;
+    }
+    html body.has-custom-accent main,
+    html body.has-custom-accent .view-panel,
+    html body.has-custom-accent #view-unmod,
+    html body.has-custom-accent.light-mode main,
+    html body.has-custom-accent.light-mode .view-panel,
+    html body.has-custom-accent.light-mode #view-unmod,
+    html body.has-custom-accent:not(.light-mode) main,
+    html body.has-custom-accent:not(.light-mode) .view-panel,
+    html body.has-custom-accent:not(.light-mode) #view-unmod {
+      background-color: var(--theme-accent) !important;
+      background: var(--theme-accent) !important;
+    }
+    html body.has-custom-accent #gsl-progress-bar,
+    html body.has-custom-accent #mod-speaker-progress,
+    html body.has-custom-accent #mod-total-progress,
+    html body.has-custom-accent #unmod-total-progress {
+      background-color: var(--theme-text, #000000) !important;
+    }
+

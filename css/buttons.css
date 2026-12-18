@@ -1,0 +1,918 @@
+    /* =====================================================
+       UNIVERSAL TACTILE & RHYTHMIC BUTTON ANIMATION (律動彈簧回饋)
+       讓每個按鈕按下去都有真實的物理彈簧下壓與微彈果凍感 (Bouncy Spring)
+       ===================================================== */
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.34, 1.8, 0.64, 1),
+                  background-color 0.15s ease,
+                  border-color 0.15s ease,
+                  box-shadow 0.2s cubic-bezier(0.34, 1.5, 0.64, 1),
+                  filter 0.15s ease,
+                  opacity 0.15s ease !important;
+      will-change: transform, box-shadow;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Subtle hover buoyancy (輕微浮起律動感) */
+    @media (hover: hover) and (pointer: fine) {
+      button:not(:disabled):not(.tab-btn):not(#main-header button):hover {
+        transform: translateY(-1.5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+      }
+      body:not(.light-mode) button:not(:disabled):not(.tab-btn):not(#main-header button):hover {
+        box-shadow: 0 4px 14px rgba(255, 255, 255, 0.08) !important;
+      }
+    }
+
+    /* Physical deep bounce on press (:active or JS .btn-pressed-flash) */
+    button:not(:disabled):not(.tab-btn):active,
+    button:not(:disabled):not(.tab-btn).btn-pressed-flash {
+      transform: scale(0.91) translateY(1.5px) !important;
+      transition-duration: 0.07s !important; /* 按下瞬間極速下沈，鬆開時彈跳釋放 */
+    }
+
+    /* Keyframe spring pop effect when button triggers */
+    @keyframes btn-spring-pulse {
+      0% {
+        transform: scale(0.91) translateY(1px);
+      }
+      50% {
+        transform: scale(1.04) translateY(-1px);
+      }
+      75% {
+        transform: scale(0.98);
+      }
+      100% {
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .btn-spring-release {
+      animation: btn-spring-pulse 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+    }
+
+    /* Main navigation tab buttons press feedback */
+    nav#tabs-nav .tab-btn:active,
+    nav#tabs-nav .tab-btn.btn-pressed-flash {
+      transform: scale(0.93) translateY(1px) !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      transition-duration: 0.07s !important;
+    }
+    body.light-mode nav#tabs-nav .tab-btn:active,
+    body.light-mode nav#tabs-nav .tab-btn.btn-pressed-flash {
+      background: transparent !important;
+      background-color: transparent !important;
+    }
+
+    /* Clean borderless, shadowless press feedback across all buttons */
+    body button:not(:disabled):not(.tab-btn):not(.cfg-nav-btn):not(.speaking-subtab-btn):not(#btn-voting-subtab-rollcall):not(#btn-voting-subtab-session):active,
+    body button:not(:disabled):not(.tab-btn):not(.cfg-nav-btn):not(.speaking-subtab-btn):not(#btn-voting-subtab-rollcall):not(#btn-voting-subtab-session).btn-pressed-flash {
+      border: none !important;
+      box-shadow: none !important;
+      filter: brightness(0.9) !important;
+    }
+
+    /* Disable gray hover/active highlight on list rows & remove nested card boxes */
+    #list-available-countries > div,
+    #list-selected-countries > div {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #E7E0D8 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    #list-available-countries > div:last-child,
+    #list-selected-countries > div:last-child {
+      border-bottom: none !important;
+    }
+    #list-available-countries > div:hover,
+    #list-available-countries > div:active,
+    #list-selected-countries > div:hover,
+    #list-selected-countries > div:active,
+    #list-gsl-queue > div:hover,
+    #list-gsl-queue > div:active,
+    #list-mod-queue > div:hover,
+    #list-mod-queue > div:active,
+    #list-pro-queue > div:hover,
+    #list-pro-queue > div:active,
+    #list-con-queue > div:hover,
+    #list-con-queue > div:active {
+      background-color: transparent !important;
+      background: transparent !important;
+    }
+
+    /* Unified Typography Scale across all pages */
+    nav#tabs-nav .tab-btn,
+    nav#tabs-nav .tab-btn span,
+    main button,
+    main button span,
+    main input:not(.timer-direct-input),
+    main select,
+    #list-available-countries > div,
+    #list-available-countries > div span,
+    #list-selected-countries > div,
+    #list-selected-countries > div span,
+    #grid-rollcall-delegates .country-name-text,
+    #grid-substantive-ballots .country-name-text,
+    #list-gsl-queue > div,
+    #list-gsl-queue > div span,
+    #list-mod-queue > div,
+    #list-mod-queue > div span,
+    #list-pro-queue > div,
+    #list-pro-queue > div span,
+    #list-con-queue > div,
+    #list-con-queue > div span,
+    #list-motions > div,
+    #list-motions > div span,
+    #panel-session-votes-container,
+    #panel-session-votes-container span {
+      font-size: calc(0.9375rem * var(--content-scale)) !important;
+      line-height: 1.4 !important;
+    }
+
+    main .text-\[10px\],
+    main .text-\[11px\],
+    main .text-xs,
+    main .text-sm,
+    main p,
+    main label,
+    #grid-rollcall-delegates .rollcall-power-text,
+    #hero-motion-details,
+    #motion-vote-type-subtitle,
+    #motion-vote-type-subtitle span {
+      font-size: calc(0.875rem * var(--content-scale)) !important;
+      line-height: 1.4 !important;
+    }
+
+    main h2:not(#gsl-current-name):not(#mod-current-country-name):not(#procon-current-name):not(#single-country-name),
+    main h3,
+    #hero-motion-topic,
+    #motion-vote-details-text,
+    #vote-resolution-title-input {
+      font-size: calc(1.125rem * var(--content-scale)) !important;
+      line-height: 1.35 !important;
+    }
+
+    #gsl-current-name,
+    #mod-current-country-name,
+    #procon-current-name,
+    #single-country-name,
+    #active-voter-name,
+    #vote-count-favor,
+    #vote-count-against,
+    #vote-count-abstain {
+      font-size: calc(2rem * var(--content-scale)) !important;
+      line-height: 1.2 !important;
+    }
+
+    #gsl-timer-display,
+    #mod-speaker-timer-display,
+    #unmod-timer-display,
+    #procon-timer-display,
+    #single-timer-display,
+    .timer-direct-input {
+      font-size: calc(4.5rem * var(--content-scale)) !important;
+      line-height: 1.1 !important;
+    }
+
+
+
+
+
+
+    /* Speaking subtabs clean segmented pill UI */
+    body:not(.light-mode) #view-gsl button.speaking-subtab-btn:not(.subtab-active), body.light-mode #view-gsl button.speaking-subtab-btn:not(.subtab-active) {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #view-gsl button.speaking-subtab-btn.subtab-active, body.light-mode #view-gsl button.speaking-subtab-btn.subtab-active {
+      background: #B5C99A !important;
+      background-color: #B5C99A !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #1F2A14 !important;
+    }
+
+    /* Force solid black text on all nav tabs (no gray/opacity) */
+    nav#tabs-nav .tab-btn,
+    nav#tabs-nav .tab-btn span {
+      color: #000000 !important;
+      opacity: 1 !important;
+    }
+
+    /* Prevent sharp-cornered rectangular buttons anywhere in main */
+    main button:not([class*="rounded-"]),
+    #btn-clear-selection {
+      border-radius: 9999px !important;
+      padding: 0.35rem 0.85rem !important;
+    }
+
+    /* Ensure motion proposer picker button text is dark on white background */
+    #btn-pick-motion-proposer,
+    #btn-pick-motion-proposer span {
+      color: #3E2723 !important;
+    }
+
+    /* Apple Liquid Glass / Frosted Glass style for #modal-add-speaker */
+    #modal-add-speaker > div {
+      background: rgba(38, 26, 22, 0.42) !important;
+      backdrop-filter: blur(28px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.32) !important;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+    }
+    #modal-add-speaker #list-selectable-speakers > div {
+      background: #E7E0D8 !important;
+      background-color: #E7E0D8 !important;
+      color: #3E2723 !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    #modal-add-speaker #list-selectable-speakers > div * {
+      color: #3E2723 !important;
+    }
+
+    /* Unify #btn-toggle-theme background with other drawer buttons */
+    #btn-toggle-theme,
+    #drawer-btn-theme {
+      background: transparent !important;
+      background-color: transparent !important;
+    }
+
+    /* Remove grayish tint on inner boxes in light mode */
+    html body.light-mode #view-vote #voting-scoreboard .bg-slate-50,
+    html body.light-mode #view-vote #voting-scoreboard .bg-slate-100,
+    html body.light-mode #voting-scoreboard .bg-slate-50,
+    html body.light-mode #voting-scoreboard .bg-slate-100,
+    html body.light-mode .bg-slate-50,
+    html body.light-mode .bg-slate-100 {
+      background-color: transparent !important;
+      background: transparent !important;
+    }
+
+    /* Uniform width for all navigation tab buttons */
+    nav#tabs-nav .tab-btn {
+      flex: 1 1 0% !important;
+    }
+
+    /* =====================================================
+       UNIFIED SOFT-FILLED BORDERLESS BUTTON SYSTEM (比照投票「結算」按鈕風格 — 全站統一)
+       ===================================================== */
+    /* 0. Site-wide Borderless & Shadowless Guarantee on ALL buttons (except underline nav tabs) */
+    html:not(#_):not(#__):not(#___) body button:where(:not(.tab-btn):not(.cfg-nav-btn)) {
+      border: none !important;
+      border-width: 0 !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    /* 1. Default / Neutral Soft-Filled Action Buttons (Site-wide: main + modals + dialogs + drawer + settings + portal) */
+    html:not(#_):not(#__):not(#___) body button:where(:not(.tab-btn):not(.cfg-nav-btn):not(.speaking-subtab-btn):not(#btn-voting-subtab-rollcall):not(#btn-voting-subtab-session):not(#btn-rollcall-lock):not(#btn-open-settings):not(#btn-open-drawer):not(#btn-logo-home):not(#btn-user-avatar):not(#btn-close-drawer):not(#btn-close-settings-modal):not(#activity-log-close):not(.modal-close-icon):not(.btn-del-queue):not(.btn-del-mod-queue):not(.btn-top-queue):not(.btn-del-pro):not(.btn-del-con):not(#btn-gsl-set-time):not(#btn-procon-set-time):not(#btn-rollcall-warning):not(.btn-theme-swatch):not(.btn-close-modal:has(i, svg))) {
+      background-color: #E7E0D8 !important;
+      background: #E7E0D8 !important;
+      color: #3E2723 !important;
+      border: none !important;
+      border-radius: 0.75rem !important;
+      box-shadow: none !important;
+      transition: filter 0.15s ease, transform 0.15s ease !important;
+    }
+    html:not(#_):not(#__):not(#___) body button:where(:not(.tab-btn):not(.cfg-nav-btn):not(.speaking-subtab-btn):not(#btn-voting-subtab-rollcall):not(#btn-voting-subtab-session):not(#btn-rollcall-lock):not(#btn-open-settings):not(#btn-open-drawer):not(#btn-logo-home):not(#btn-user-avatar):not(#btn-close-drawer):not(#btn-close-settings-modal):not(#activity-log-close):not(.modal-close-icon):not(.btn-del-queue):not(.btn-del-mod-queue):not(.btn-top-queue):not(.btn-del-pro):not(.btn-del-con):not(#btn-gsl-set-time):not(#btn-procon-set-time):not(#btn-rollcall-warning):not(.btn-theme-swatch):not(.btn-close-modal:has(i, svg))) * {
+      color: #3E2723 !important;
+    }
+    html:not(#_):not(#__):not(#___) body.light-mode button:where(:not(.tab-btn):not(.cfg-nav-btn):not(.speaking-subtab-btn):not(#btn-voting-subtab-rollcall):not(#btn-voting-subtab-session):not(#btn-rollcall-lock):not(#btn-open-settings):not(#btn-open-drawer):not(#btn-logo-home):not(#btn-user-avatar):not(#btn-close-drawer):not(#btn-close-settings-modal):not(#activity-log-close):not(.modal-close-icon):not(.btn-del-queue):not(.btn-del-mod-queue):not(.btn-top-queue):not(.btn-del-pro):not(.btn-del-con):not(#btn-gsl-set-time):not(#btn-procon-set-time):not(#btn-rollcall-warning):not(.btn-theme-swatch):not(.btn-close-modal:has(i, svg))) {
+      background-color: #5D4037 !important;
+      background: #5D4037 !important;
+      color: #F7F4EE !important;
+      border: none !important;
+      border-radius: 0.75rem !important;
+      box-shadow: none !important;
+    }
+    html:not(#_):not(#__):not(#___) body.light-mode button:where(:not(.tab-btn):not(.cfg-nav-btn):not(.speaking-subtab-btn):not(#btn-voting-subtab-rollcall):not(#btn-voting-subtab-session):not(#btn-rollcall-lock):not(#btn-open-settings):not(#btn-open-drawer):not(#btn-logo-home):not(#btn-user-avatar):not(#btn-close-drawer):not(#btn-close-settings-modal):not(#activity-log-close):not(.modal-close-icon):not(.btn-del-queue):not(.btn-del-mod-queue):not(.btn-top-queue):not(.btn-del-pro):not(.btn-del-con):not(#btn-gsl-set-time):not(#btn-procon-set-time):not(#btn-rollcall-warning):not(.btn-theme-swatch):not(.btn-close-modal:has(i, svg))) * {
+      color: #F7F4EE !important;
+    }
+
+    /* 2. Positive / Soft Matcha Green Buttons (結算 / 通過 / 出席 / 贊成 / 儲存 / 確認) */
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-adopt-vote,
+      #btn-quick-pass,
+      #btn-motion-vote-execute,
+      #btn-voting-motion-second,
+      #btn-hero-motion-second,
+      #btn-hero-motion-pass,
+      .btn-vote-motion-pass,
+      #btn-set-all-present,
+      #btn-intro-to-procon,
+      #btn-procon-add-pro,
+      #btn-procon-side-pro.bg-emerald-600,
+      #btn-cast-favor,
+      .btn-vote-choice.vote-favor,
+      #btn-trigger-upload,
+      .btn-add-speaker-item,
+      #btn-save-speaking-time,
+      #btn-save-mod-config,
+      #btn-submit-motion,
+      #btn-save-vote-config,
+      #btn-save-settings-done,
+      #btn-done-add-speaker,
+      .modal-btn-confirm,
+      #btn-apply-custom-color,
+      .btn-dec-favor,
+      .btn-inc-favor,
+      .btn-rollcall-present,
+      .btn-rollcall-status-present
+    ) {
+      background-color: #B5C99A !important;
+      background: #B5C99A !important;
+      color: #1F2A14 !important;
+      border: none !important;
+      border-radius: 0.75rem !important;
+      box-shadow: none !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-adopt-vote,
+      #btn-quick-pass,
+      #btn-motion-vote-execute,
+      #btn-voting-motion-second,
+      #btn-hero-motion-second,
+      #btn-hero-motion-pass,
+      .btn-vote-motion-pass,
+      #btn-set-all-present,
+      #btn-intro-to-procon,
+      #btn-procon-add-pro,
+      #btn-procon-side-pro.bg-emerald-600,
+      #btn-cast-favor,
+      .btn-vote-choice.vote-favor,
+      #btn-trigger-upload,
+      .btn-add-speaker-item,
+      #btn-save-speaking-time,
+      #btn-save-mod-config,
+      #btn-submit-motion,
+      #btn-save-vote-config,
+      #btn-save-settings-done,
+      #btn-done-add-speaker,
+      .modal-btn-confirm,
+      #btn-apply-custom-color,
+      .btn-dec-favor,
+      .btn-inc-favor,
+      .btn-rollcall-present,
+      .btn-rollcall-status-present
+    ) * {
+      color: #1F2A14 !important;
+    }
+
+    /* 3. Negative / Soft Rose Buttons (重置票數 / 否決 / 缺席 / 反對 / 清除 / 登出) */
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-reset-votes,
+      #btn-reset-current-session,
+      #btn-reset-all-sessions,
+      #btn-clear-selection,
+      #btn-set-all-absent,
+      #btn-voting-motion-fail,
+      #btn-hero-motion-fail,
+      .btn-vote-motion-fail,
+      #btn-procon-add-con,
+      #btn-procon-side-con.bg-rose-600,
+      #btn-cast-against,
+      .btn-vote-choice.vote-against,
+      #cfg-btn-reset-conference,
+      #btn-google-logout,
+      #activity-log-clear,
+      #btn-reset-theme-color,
+      .btn-dec-against,
+      .btn-inc-against,
+      .btn-rollcall-absent,
+      .btn-rollcall-status-absent
+    ) {
+      background-color: #E59EA6 !important;
+      background: #E59EA6 !important;
+      color: #4A1A20 !important;
+      border: none !important;
+      border-radius: 0.75rem !important;
+      box-shadow: none !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-reset-votes,
+      #btn-reset-current-session,
+      #btn-reset-all-sessions,
+      #btn-clear-selection,
+      #btn-set-all-absent,
+      #btn-voting-motion-fail,
+      #btn-hero-motion-fail,
+      .btn-vote-motion-fail,
+      #btn-procon-add-con,
+      #btn-procon-side-con.bg-rose-600,
+      #btn-cast-against,
+      .btn-vote-choice.vote-against,
+      #cfg-btn-reset-conference,
+      #btn-google-logout,
+      #activity-log-clear,
+      #btn-reset-theme-color,
+      .btn-dec-against,
+      .btn-inc-against,
+      .btn-rollcall-absent,
+      .btn-rollcall-status-absent
+    ) * {
+      color: #4A1A20 !important;
+    }
+
+    /* 4. Warning / Soft Amber Buttons (開始 / 暫停 / 交付表決 / 棄權 / Pass / 出席且投票) */
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-gsl-start,
+      #btn-mod-start,
+      #btn-single-start,
+      #btn-procon-start,
+      #btn-unmod-start,
+      #btn-recess-toggle-timer,
+      #btn-gsl-pause,
+      #btn-mod-pause,
+      #btn-single-pause,
+      #btn-procon-pause,
+      #btn-unmod-pause,
+      #btn-hero-motion-vote,
+      .btn-vote-motion-vote,
+      #btn-cast-abstain,
+      #btn-cast-pass,
+      .btn-vote-choice.vote-abstain,
+      .btn-vote-choice.vote-pass,
+      .btn-dec-abstain,
+      .btn-inc-abstain,
+      .btn-rollcall-status-pv
+    ) {
+      background-color: #EED296 !important;
+      background: #EED296 !important;
+      color: #4A3208 !important;
+      border: none !important;
+      border-radius: 0.75rem !important;
+      box-shadow: none !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-gsl-start,
+      #btn-mod-start,
+      #btn-single-start,
+      #btn-procon-start,
+      #btn-unmod-start,
+      #btn-recess-toggle-timer,
+      #btn-gsl-pause,
+      #btn-mod-pause,
+      #btn-single-pause,
+      #btn-procon-pause,
+      #btn-unmod-pause,
+      #btn-hero-motion-vote,
+      .btn-vote-motion-vote,
+      #btn-cast-abstain,
+      #btn-cast-pass,
+      .btn-vote-choice.vote-abstain,
+      .btn-vote-choice.vote-pass,
+      .btn-dec-abstain,
+      .btn-inc-abstain,
+      .btn-rollcall-status-pv
+    ) * {
+      color: #4A3208 !important;
+    }
+
+    /* 5. Subtle hover & active feedback for all unified soft-filled buttons */
+    html:not(#_):not(#__):not(#___):not(#____) body button:where(:not(.tab-btn):not(.cfg-nav-btn):not(.speaking-subtab-btn):not(#btn-voting-subtab-rollcall):not(#btn-voting-subtab-session):not(#btn-rollcall-lock):not(#btn-open-settings):not(#btn-open-drawer):not(#btn-logo-home):not(#btn-user-avatar):not(#btn-close-drawer):not(#btn-close-settings-modal):not(#activity-log-close):not(.modal-close-icon):not(.btn-del-queue):not(.btn-del-mod-queue):not(.btn-top-queue):not(.btn-del-pro):not(.btn-del-con):not(#btn-gsl-set-time):not(#btn-procon-set-time):not(#btn-rollcall-warning):not(.btn-theme-swatch):not(.btn-close-modal:has(i, svg))):hover {
+      filter: brightness(0.94) !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body button:where(:not(.tab-btn):not(.cfg-nav-btn):not(.speaking-subtab-btn):not(#btn-voting-subtab-rollcall):not(#btn-voting-subtab-session):not(#btn-rollcall-lock):not(#btn-open-settings):not(#btn-open-drawer):not(#btn-logo-home):not(#btn-user-avatar):not(#btn-close-drawer):not(#btn-close-settings-modal):not(#activity-log-close):not(.modal-close-icon):not(.btn-del-queue):not(.btn-del-mod-queue):not(.btn-top-queue):not(.btn-del-pro):not(.btn-del-con):not(#btn-gsl-set-time):not(#btn-procon-set-time):not(#btn-rollcall-warning):not(.btn-theme-swatch):not(.btn-close-modal:has(i, svg))):active {
+      filter: brightness(0.88) !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Make active speaking subtab follow custom theme accent */
+    html body.has-custom-accent #view-gsl button.speaking-subtab-btn.subtab-active,
+    html body.has-custom-accent #view-gsl button.speaking-subtab-btn.subtab-active:hover {
+      background-color: var(--theme-accent) !important;
+      background: var(--theme-accent) !important;
+      color: var(--theme-text, #1F2A14) !important;
+      font-weight: normal !important;
+    }
+    html body.has-custom-accent #view-gsl button.speaking-subtab-btn.subtab-active * {
+      color: var(--theme-text, #1F2A14) !important;
+      font-weight: normal !important;
+    }
+
+    /* Remove seam (border and shadow) between header/nav and main */
+    html body #main-header,
+    html body nav#tabs-nav {
+      border-bottom: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Give timer direct input comfortable breathing room when focused */
+    .timer-direct-input:focus {
+      inset: -0.25rem -1.25rem !important;
+      padding: 0.25rem 1.25rem !important;
+      width: auto !important;
+    }
+
+    /* Restore visible soft pill background for selected & available delegates count badges */
+    #badge-selected-count,
+    #badge-available-count {
+      background-color: #E7E0D8 !important;
+      background: #E7E0D8 !important;
+      color: #3E2723 !important;
+      border: none !important;
+    }
+
+    /* Soft cream background & dark brown text for motion type select dropdown */
+    #modal-add-motion select,
+    #modal-add-motion select option {
+      color-scheme: light !important;
+      background-color: #E7E0D8 !important;
+      color: #3E2723 !important;
+    }
+
+    /* Flatten #voting-scoreboard stat boxes (no floating card border/shadow/fill) */
+    html:not(#_):not(#__) body #voting-scoreboard .grid > div {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Flatten #grid-rollcall-delegates items with subtle bottom divider (matching Setup lists) */
+    html:not(#_):not(#__) body #grid-rollcall-delegates > div {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #E7E0D8 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    html:not(#_):not(#__) body #grid-rollcall-delegates > div:last-child {
+      border-bottom: none !important;
+    }
+
+    /* Ensure rollcall delegates list scrolls smoothly on iOS Safari */
+    #grid-rollcall-delegates {
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
+    }
+
+    /* Remove all floating shadows site-wide (including pseudo-elements & text-shadow) */
+    html:not(#_):not(#__):not(#___) body *:not(.toast-slide-in),
+    html:not(#_):not(#__):not(#___) body *::before,
+    html:not(#_):not(#__):not(#___) body *::after {
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+
+    /* Hide all decorative icons site-wide (keep essential icon-only controls & country flags) */
+    html:not(#_):not(#__) body :is(svg.lucide, i[data-lucide], i[class*="fa-"]):not(#btn-open-drawer *):not(#btn-close-drawer *):not(#btn-close-settings-modal *):not(#activity-log-close *):not(.btn-close-modal *):not(.modal-close-icon *):not(.btn-del-queue *):not(.btn-del-mod-queue *):not(.btn-top-queue *):not(.btn-del-pro *):not(.btn-del-con *):not(#btn-gsl-set-time *):not(#btn-procon-set-time *) {
+      display: none !important;
+    }
+
+    /* Fix inactive speaking subtab text color based on actual theme classes */
+    html:not(#_):not(#__) body:not(.light-mode) #view-gsl button.speaking-subtab-btn:not(.subtab-active),
+    html:not(#_):not(#__) body:not(.light-mode) #view-gsl button.speaking-subtab-btn:not(.subtab-active) * {
+      color: #3E2723 !important;
+    }
+    html:not(#_):not(#__) body.light-mode #view-gsl button.speaking-subtab-btn:not(.subtab-active),
+    html:not(#_):not(#__) body.light-mode #view-gsl button.speaking-subtab-btn:not(.subtab-active) * {
+      color: #F7F4EE !important;
+    }
+
+    /* Unify + 加入正方 and + 加入反方 button sizes */
+    #btn-procon-add-pro,
+    #btn-procon-add-con {
+      min-width: 6.5rem !important;
+      padding: 0.375rem 0.75rem !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    /* Remove outer background card on all view panels except #view-setup */
+    html:not(#_):not(#__) body .view-panel:not(#view-setup) {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Unify #modal-activity-log colors with current theme */
+    html:not(#_):not(#__) body:not(.light-mode) #modal-activity-log > div {
+      background-color: #F7F4EE !important;
+      background: #F7F4EE !important;
+      color: #3E2723 !important;
+    }
+    html:not(#_):not(#__) body:not(.light-mode) #modal-activity-log > div :is(h1, h2, h3, p, span, div, button#activity-log-close) {
+      color: #3E2723 !important;
+    }
+    html:not(#_):not(#__) body.light-mode #modal-activity-log > div {
+      background-color: #3E2723 !important;
+      background: #3E2723 !important;
+      color: #F7F4EE !important;
+    }
+    html:not(#_):not(#__) body.light-mode #modal-activity-log > div :is(h1, h2, h3, p, span, div, button#activity-log-close) {
+      color: #F7F4EE !important;
+    }
+
+    /* Unify timer control button sizes (重置 / 開始 / 暫停 / 下一位) */
+    html:not(#_):not(#__) body :is(
+      #btn-gsl-reset,
+      #btn-gsl-start,
+      #btn-gsl-pause,
+      #btn-gsl-next,
+      #btn-mod-reset,
+      #btn-mod-start,
+      #btn-mod-pause,
+      #btn-mod-next,
+      #btn-procon-reset,
+      #btn-procon-start,
+      #btn-procon-pause,
+      #btn-procon-next,
+      #btn-single-reset,
+      #btn-single-start,
+      #btn-single-pause,
+      #btn-single-set-time,
+      #btn-intro-to-procon,
+      #btn-unmod-reset,
+      #btn-unmod-start,
+      #btn-unmod-pause
+    ) {
+      min-width: calc(6.5rem * var(--content-scale)) !important;
+      font-size: calc(1rem * var(--content-scale)) !important;
+      line-height: 1.5 !important;
+      padding: calc(0.75rem * var(--content-scale)) calc(1.5rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+    }
+    html:not(#_):not(#__) body :is(
+      #btn-gsl-reset,
+      #btn-gsl-start,
+      #btn-gsl-pause,
+      #btn-gsl-next,
+      #btn-mod-reset,
+      #btn-mod-start,
+      #btn-mod-pause,
+      #btn-mod-next,
+      #btn-procon-reset,
+      #btn-procon-start,
+      #btn-procon-pause,
+      #btn-procon-next,
+      #btn-single-reset,
+      #btn-single-start,
+      #btn-single-pause,
+      #btn-single-set-time,
+      #btn-intro-to-procon,
+      #btn-unmod-reset,
+      #btn-unmod-start,
+      #btn-unmod-pause
+    ):not(.hidden) {
+      display: inline-flex !important;
+    }
+
+    /* Keep rollcall list scrollable when locked; only block button clicks */
+    #grid-rollcall-delegates.rollcall-locked button {
+      pointer-events: none !important;
+      cursor: not-allowed !important;
+    }
+
+    /* Unify timer control button sizes (重置 / 開始 / 暫停 / 下一位 / 設定時間) */
+    html:not(#_):not(#__) body :is(
+      #btn-gsl-set-time-ctrl,
+      #btn-mod-set-time-ctrl,
+      #btn-procon-set-time-ctrl,
+      #btn-unmod-set-time-ctrl
+    ) {
+      min-width: calc(6.5rem * var(--content-scale)) !important;
+      font-size: calc(1rem * var(--content-scale)) !important;
+      line-height: 1.5 !important;
+      padding: calc(0.75rem * var(--content-scale)) calc(1.5rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+    }
+    html:not(#_):not(#__) body :is(
+      #btn-set-all-uncalled,
+      #btn-set-all-present,
+      #btn-set-all-absent
+    ) {
+      min-width: calc(7.5rem * var(--content-scale)) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+    }
+
+    /* Unify voting header action button sizes (否決 / 通過 / 執行動議 / 結算 / 重置票數) */
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-voting-motion-fail,
+      #btn-voting-motion-second,
+      #btn-motion-vote-execute,
+      #btn-adopt-vote,
+      #btn-reset-votes
+    ) {
+      min-width: calc(5.5rem * var(--content-scale)) !important;
+      height: calc(2.25rem * var(--content-scale)) !important;
+      font-size: calc(0.875rem * var(--content-scale)) !important;
+      line-height: 1 !important;
+      padding: 0 calc(0.9rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-voting-motion-fail,
+      #btn-voting-motion-second,
+      #btn-motion-vote-execute,
+      #btn-adopt-vote,
+      #btn-reset-votes
+    ) span {
+      font-size: calc(0.875rem * var(--content-scale)) !important;
+      line-height: 1 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-voting-motion-fail,
+      #btn-voting-motion-second,
+      #btn-motion-vote-execute,
+      #btn-adopt-vote,
+      #btn-reset-votes
+    ):not(.hidden) {
+      display: inline-flex !important;
+    }
+
+    /* Apply Iansui font to timer digits and session vote inputs with tabular-nums */
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #gsl-timer-display,
+      #mod-speaker-timer-display,
+      #unmod-timer-display,
+      #procon-timer-display,
+      #single-timer-display,
+      #recess-timer-display,
+      .timer-direct-input,
+      .input-val-favor,
+      .input-val-against,
+      .input-val-abstain
+    ) {
+      font-family: 'Iansui', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+
+    /* Ensure both cards in Setup view have identical height on tablet/desktop */
+    @media (min-width: 768px) {
+      #panel-setup-template > .grid {
+        align-items: stretch !important;
+        grid-auto-rows: minmax(0, 1fr) !important;
+      }
+      #panel-setup-template > .grid > div {
+        height: 100% !important;
+        min-height: 0 !important;
+      }
+    }
+
+    /* Unify motion action button sizes (否決 / 前往投票 / 通過) */
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-hero-motion-fail,
+      #btn-hero-motion-vote,
+      #btn-hero-motion-second,
+      #list-motions .btn-vote-motion-fail,
+      #list-motions .btn-vote-motion-vote,
+      #list-motions .btn-vote-motion-pass
+    ) {
+      min-width: calc(6.5rem * var(--content-scale)) !important;
+      height: calc(2.5rem * var(--content-scale)) !important;
+      font-size: calc(0.875rem * var(--content-scale)) !important;
+      line-height: 1 !important;
+      padding: 0 calc(1rem * var(--content-scale)) !important;
+      border-radius: calc(0.75rem * var(--content-scale)) !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-hero-motion-fail,
+      #btn-hero-motion-vote,
+      #btn-hero-motion-second,
+      #list-motions .btn-vote-motion-fail,
+      #list-motions .btn-vote-motion-vote,
+      #list-motions .btn-vote-motion-pass
+    ) span {
+      font-size: calc(0.875rem * var(--content-scale)) !important;
+      line-height: 1 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body :is(
+      #btn-hero-motion-fail,
+      #btn-hero-motion-vote,
+      #btn-hero-motion-second,
+      #list-motions .btn-vote-motion-fail,
+      #list-motions .btn-vote-motion-vote,
+      #list-motions .btn-vote-motion-pass
+    ):not(.hidden) {
+      display: inline-flex !important;
+    }
+
+    /* Match nav tab text color to header text color */
+    html:not(#_):not(#__):not(#___):not(#____) body:not(.light-mode) nav#tabs-nav .tab-btn,
+    html:not(#_):not(#__):not(#___):not(#____) body:not(.light-mode) nav#tabs-nav .tab-btn * {
+      color: #F7F4EE !important;
+      opacity: 1 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body.light-mode nav#tabs-nav .tab-btn,
+    html:not(#_):not(#__):not(#___):not(#____) body.light-mode nav#tabs-nav .tab-btn * {
+      color: #3E2723 !important;
+      opacity: 1 !important;
+    }
+
+    /* Combine #view-vote's three stacked cards into one unified card */
+    html:not(#_):not(#__):not(#___):not(#____) body:not(.light-mode) #view-vote > div.max-w-6xl {
+      background-color: #F7F4EE !important;
+      border-radius: 1rem !important;
+      border: 1px solid #E7E0D8 !important;
+      gap: 0 !important;
+      overflow: hidden !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body.light-mode #view-vote > div.max-w-6xl {
+      background-color: #3E2723 !important;
+      border-radius: 1rem !important;
+      border: 1px solid #5D4037 !important;
+      gap: 0 !important;
+      overflow: hidden !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body #view-vote > div.max-w-6xl > :is(
+      div:first-child,
+      #card-voting-details,
+      #panel-active-voter-card,
+      #panel-session-votes-container,
+      #panel-ballots-container,
+      #panel-rights-speeches
+    ) {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body:not(.light-mode) #view-vote > div.max-w-6xl > :is(div:first-child, #card-voting-details) {
+      border-bottom: 1px solid #E7E0D8 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body.light-mode #view-vote > div.max-w-6xl > :is(div:first-child, #card-voting-details) {
+      border-bottom: 1px solid #5D4037 !important;
+    }
+
+    /* Combine #view-gsl subtab bar and speaking panel into one unified card */
+    html:not(#_):not(#__):not(#___):not(#____) body:not(.light-mode) #view-gsl > div.max-w-6xl {
+      background-color: #F7F4EE !important;
+      border-radius: 1rem !important;
+      border: 1px solid #E7E0D8 !important;
+      gap: 0 !important;
+      overflow: hidden !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body.light-mode #view-gsl > div.max-w-6xl {
+      background-color: #3E2723 !important;
+      border-radius: 1rem !important;
+      border: 1px solid #5D4037 !important;
+      gap: 0 !important;
+      overflow: hidden !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body #view-gsl > div.max-w-6xl > div:first-child {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      margin-bottom: 0 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body:not(.light-mode) #view-gsl > div.max-w-6xl > div:first-child {
+      border-bottom: 1px solid #E7E0D8 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body.light-mode #view-gsl > div.max-w-6xl > div:first-child {
+      border-bottom: 1px solid #5D4037 !important;
+    }
+    html:not(#_):not(#__):not(#___):not(#____) body #view-gsl :is(
+      #panel-speaking-intro > div > div,
+      #panel-speaking-gsl > div > div,
+      #panel-speaking-mod > div > div,
+      #panel-speaking-procon > div > div,
+      #panel-speaking-procon > div > div > div
+    ) {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+

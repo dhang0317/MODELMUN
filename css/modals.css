@@ -1,0 +1,934 @@
+    /* =======================================================
+       UNIFIED SETTINGS MODAL & ALL POPUP MODALS — DARK BG WITH WHITE TEXT (深色底白字)
+       ======================================================= */
+    .custom-dialog-box,
+    .custom-popup-card,
+    #modal-unified-settings > div,
+    #modal-add-speaker > div,
+    #modal-define-time > div,
+    #modal-mod-config > div,
+    #modal-add-motion > div,
+    #modal-configure-voting > div,
+    #modal-recess > div,
+    body:not(.light-mode) .custom-dialog-box,
+    body:not(.light-mode) .custom-popup-card,
+    body:not(.light-mode) #modal-unified-settings > div,
+    body:not(.light-mode) #modal-add-speaker > div,
+    body:not(.light-mode) #modal-define-time > div,
+    body:not(.light-mode) #modal-mod-config > div,
+    body:not(.light-mode) #modal-add-motion > div,
+    body:not(.light-mode) #modal-configure-voting > div,
+    body:not(.light-mode) #modal-recess > div {
+      background-color: #3E2723 !important;
+      color: #F7F4EE !important;
+      border: 1px solid #5D4037 !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55) !important;
+    }
+    .custom-dialog-box *,
+    .custom-popup-card *,
+    #modal-unified-settings > div *,
+    #modal-add-speaker > div *,
+    #modal-define-time > div *,
+    #modal-mod-config > div *,
+    #modal-add-motion > div *,
+    #modal-configure-voting > div *,
+    #modal-recess > div *,
+    body:not(.light-mode) .custom-dialog-box *,
+    body:not(.light-mode) .custom-popup-card *,
+    body:not(.light-mode) #modal-unified-settings > div *,
+    body:not(.light-mode) #modal-add-speaker > div *,
+    body:not(.light-mode) #modal-define-time > div *,
+    body:not(.light-mode) #modal-mod-config > div *,
+    body:not(.light-mode) #modal-add-motion > div *,
+    body:not(.light-mode) #modal-configure-voting > div *,
+    body:not(.light-mode) #modal-recess > div * {
+      color: #F7F4EE;
+    }
+    .custom-dialog-box .border-b,
+    .custom-dialog-box .border-slate-700,
+    #modal-add-speaker .border-b,
+    #modal-add-speaker .border-t,
+    #modal-configure-voting .border-b,
+    #modal-configure-voting .border-t,
+    #modal-unified-settings .border-b,
+    #modal-unified-settings .border-t {
+      border-color: #5D4037 !important;
+    }
+    .custom-dialog-box .modal-btn-confirm,
+    body:not(.light-mode) .custom-dialog-box .modal-btn-confirm,
+    body.light-mode .custom-dialog-box .modal-btn-confirm {
+      background-color: #F7F4EE !important;
+      color: #3E2723 !important;
+      border: 1px solid #F7F4EE !important;
+    }
+    .custom-dialog-box .modal-btn-confirm:hover,
+    body:not(.light-mode) .custom-dialog-box .modal-btn-confirm:hover,
+    body.light-mode .custom-dialog-box .modal-btn-confirm:hover {
+      background-color: #FFFFFF !important;
+      color: #3E2723 !important;
+    }
+    .custom-dialog-box .modal-btn-confirm *,
+    body:not(.light-mode) .custom-dialog-box .modal-btn-confirm *,
+    body.light-mode .custom-dialog-box .modal-btn-confirm * {
+      color: #3E2723 !important;
+    }
+    .custom-dialog-box .modal-btn-cancel,
+    body:not(.light-mode) .custom-dialog-box .modal-btn-cancel,
+    body.light-mode .custom-dialog-box .modal-btn-cancel {
+      background-color: #4E342E !important;
+      border: 1px solid #6D4C41 !important;
+      color: #F7F4EE !important;
+    }
+    .custom-dialog-box .modal-btn-cancel:hover,
+    body:not(.light-mode) .custom-dialog-box .modal-btn-cancel:hover,
+    body.light-mode .custom-dialog-box .modal-btn-cancel:hover {
+      background-color: #5D4037 !important;
+      color: #FFFFFF !important;
+    }
+    .custom-dialog-box .text-sm,
+    .custom-dialog-box .text-slate-300,
+    body:not(.light-mode) .custom-dialog-box .text-sm,
+    body:not(.light-mode) .custom-dialog-box .text-slate-300 {
+      color: #EFEBE9 !important;
+    }
+    #modal-unified-settings .bg-zinc-900,
+    #modal-unified-settings .bg-zinc-900\/90,
+    #modal-unified-settings .bg-zinc-900\/60,
+    body:not(.light-mode) #modal-unified-settings .bg-zinc-900,
+    body:not(.light-mode) #modal-unified-settings .bg-zinc-900\/90,
+    body:not(.light-mode) #modal-unified-settings .bg-zinc-900\/60 {
+      background-color: #3E2723 !important;
+    }
+    #modal-unified-settings .bg-zinc-950,
+    #modal-unified-settings .bg-zinc-950\/50,
+    #modal-unified-settings .bg-zinc-950\/60,
+    body:not(.light-mode) #modal-unified-settings .bg-zinc-950,
+    body:not(.light-mode) #modal-unified-settings .bg-zinc-950\/50,
+    body:not(.light-mode) #modal-unified-settings .bg-zinc-950\/60 {
+      background-color: #2D1B18 !important;
+    }
+    #modal-unified-settings .border-zinc-800,
+    #modal-unified-settings .border-zinc-700,
+    #modal-unified-settings .border-zinc-800\/80,
+    body:not(.light-mode) #modal-unified-settings .border-zinc-800,
+    body:not(.light-mode) #modal-unified-settings .border-zinc-700,
+    body:not(.light-mode) #modal-unified-settings .border-zinc-800\/80 {
+      border-color: #5D4037 !important;
+    }
+    /* All Dialogs & Modals Inputs, Selects & Steppers (深色底白字) */
+    .custom-dialog-box input,
+    .custom-dialog-box select,
+    #modal-unified-settings input:not([type="range"]),
+    #modal-unified-settings select,
+    #modal-add-motion input,
+    #modal-add-motion select,
+    #modal-add-speaker input,
+    #modal-add-speaker select,
+    #modal-define-time input,
+    #modal-mod-config input,
+    #modal-mod-config select,
+    #modal-configure-voting input:not([type="radio"]),
+    #modal-configure-voting select,
+    #motion-field-amendment-select div.flex-1,
+    #motion-field-amendment-select button,
+    body:not(.light-mode) .custom-dialog-box input,
+    body:not(.light-mode) .custom-dialog-box select,
+    body:not(.light-mode) #modal-unified-settings input:not([type="range"]),
+    body:not(.light-mode) #modal-unified-settings select,
+    body:not(.light-mode) #modal-add-motion input,
+    body:not(.light-mode) #modal-add-motion select,
+    body:not(.light-mode) #modal-add-speaker input,
+    body:not(.light-mode) #modal-add-speaker select,
+    body:not(.light-mode) #modal-define-time input,
+    body:not(.light-mode) #modal-mod-config input,
+    body:not(.light-mode) #modal-mod-config select,
+    body:not(.light-mode) #modal-configure-voting input:not([type="radio"]),
+    body:not(.light-mode) #modal-configure-voting select,
+    body:not(.light-mode) #motion-field-amendment-select div.flex-1,
+    body:not(.light-mode) #motion-field-amendment-select button {
+      background-color: #2D1B18 !important;
+      background: #2D1B18 !important;
+      border: 1px solid #6D4C41 !important;
+      color: #F7F4EE !important;
+      border-radius: 0.75rem !important;
+    }
+    #modal-add-motion select option,
+    #modal-unified-settings select option,
+    #modal-configure-voting select option,
+    .custom-dialog-box select option {
+      background-color: #2D1B18 !important;
+      color: #F7F4EE !important;
+    }
+    #motion-field-amendment-select button:hover,
+    body:not(.light-mode) #motion-field-amendment-select button:hover {
+      background-color: #4E342E !important;
+      background: #4E342E !important;
+      color: #FFFFFF !important;
+    }
+    .custom-dialog-box input::placeholder,
+    #modal-unified-settings input::placeholder,
+    #modal-add-motion input::placeholder,
+    #modal-add-speaker input::placeholder,
+    #modal-mod-config input::placeholder,
+    body:not(.light-mode) .custom-dialog-box input::placeholder,
+    body:not(.light-mode) #modal-unified-settings input::placeholder,
+    body:not(.light-mode) #modal-add-motion input::placeholder,
+    body:not(.light-mode) #modal-add-speaker input::placeholder,
+    body:not(.light-mode) #modal-mod-config input::placeholder {
+      color: #A1887F !important;
+    }
+    #modal-add-motion label,
+    #modal-add-speaker label,
+    #modal-define-time label,
+    #modal-mod-config label,
+    #modal-configure-voting label,
+    body:not(.light-mode) #modal-add-motion label,
+    body:not(.light-mode) #modal-add-speaker label,
+    body:not(.light-mode) #modal-define-time label,
+    body:not(.light-mode) #modal-mod-config label,
+    body:not(.light-mode) #modal-configure-voting label {
+      color: #D7CCC8 !important;
+    }
+    #modal-configure-voting label.flex,
+    body:not(.light-mode) #modal-configure-voting label.flex,
+    body.light-mode #modal-configure-voting label.flex {
+      background-color: #2D1B18 !important;
+      border: 1px solid #6D4C41 !important;
+      color: #F7F4EE !important;
+    }
+    #modal-configure-voting label.flex:hover,
+    body:not(.light-mode) #modal-configure-voting label.flex:hover,
+    body.light-mode #modal-configure-voting label.flex:hover {
+      background-color: #4E342E !important;
+      border-color: #A1887F !important;
+    }
+    #btn-submit-motion,
+    #btn-done-add-speaker,
+    #btn-save-speaking-time,
+    #btn-save-mod-config,
+    #btn-save-vote-config,
+    body:not(.light-mode) #btn-submit-motion,
+    body:not(.light-mode) #btn-done-add-speaker,
+    body:not(.light-mode) #btn-save-speaking-time,
+    body:not(.light-mode) #btn-save-mod-config,
+    body:not(.light-mode) #btn-save-vote-config {
+      background-color: #F7F4EE !important;
+      color: #3E2723 !important;
+      border: 1px solid #F7F4EE !important;
+    }
+    #btn-submit-motion:hover,
+    #btn-done-add-speaker:hover,
+    #btn-save-speaking-time:hover,
+    #btn-save-mod-config:hover,
+    #btn-save-vote-config:hover,
+    body:not(.light-mode) #btn-submit-motion:hover,
+    body:not(.light-mode) #btn-done-add-speaker:hover,
+    body:not(.light-mode) #btn-save-speaking-time:hover,
+    body:not(.light-mode) #btn-save-mod-config:hover,
+    body:not(.light-mode) #btn-save-vote-config:hover {
+      background-color: #FFFFFF !important;
+      color: #3E2723 !important;
+    }
+    #btn-submit-motion *,
+    #btn-done-add-speaker *,
+    #btn-save-speaking-time *,
+    #btn-save-mod-config *,
+    #btn-save-vote-config *,
+    body:not(.light-mode) #btn-submit-motion *,
+    body:not(.light-mode) #btn-done-add-speaker *,
+    body:not(.light-mode) #btn-save-speaking-time *,
+    body:not(.light-mode) #btn-save-mod-config *,
+    body:not(.light-mode) #btn-save-vote-config * {
+      color: #3E2723 !important;
+    }
+    #modal-add-motion .btn-close-modal,
+    #modal-configure-voting .flex.justify-end .btn-close-modal,
+    #modal-define-time .btn-close-modal,
+    #modal-mod-config .btn-close-modal,
+    #modal-add-speaker .btn-close-modal,
+    body:not(.light-mode) #modal-add-motion .btn-close-modal,
+    body:not(.light-mode) #modal-configure-voting .flex.justify-end .btn-close-modal,
+    body:not(.light-mode) #modal-define-time .btn-close-modal,
+    body:not(.light-mode) #modal-mod-config .btn-close-modal,
+    body:not(.light-mode) #modal-add-speaker .btn-close-modal {
+      background-color: #4E342E !important;
+      border: 1px solid #6D4C41 !important;
+      color: #F7F4EE !important;
+    }
+    #modal-add-motion .btn-close-modal:hover,
+    #modal-configure-voting .flex.justify-end .btn-close-modal:hover,
+    #modal-define-time .btn-close-modal:hover,
+    #modal-mod-config .btn-close-modal:hover,
+    #modal-add-speaker .btn-close-modal:hover,
+    body:not(.light-mode) #modal-add-motion .btn-close-modal:hover,
+    body:not(.light-mode) #modal-configure-voting .flex.justify-end .btn-close-modal:hover,
+    body:not(.light-mode) #modal-define-time .btn-close-modal:hover,
+    body:not(.light-mode) #modal-mod-config .btn-close-modal:hover,
+    body:not(.light-mode) #modal-add-speaker .btn-close-modal:hover {
+      background-color: #5D4037 !important;
+      color: #FFFFFF !important;
+    }
+    #modal-unified-settings .text-zinc-400,
+    #modal-unified-settings .text-zinc-500,
+    #modal-unified-settings .text-zinc-300,
+    body:not(.light-mode) #modal-unified-settings .text-zinc-400,
+    body:not(.light-mode) #modal-unified-settings .text-zinc-500,
+    body:not(.light-mode) #modal-unified-settings .text-zinc-300 {
+      color: #D7CCC8 !important;
+    }
+    #modal-unified-settings .text-white,
+    body:not(.light-mode) #modal-unified-settings .text-white {
+      color: #F7F4EE !important;
+    }
+    .cfg-nav-btn,
+    body:not(.light-mode) .cfg-nav-btn {
+      color: #D7CCC8 !important;
+      border-bottom-color: transparent !important;
+    }
+    .cfg-nav-btn.border-white,
+    .cfg-nav-btn.text-white,
+    body:not(.light-mode) .cfg-nav-btn.border-white,
+    body:not(.light-mode) .cfg-nav-btn.text-white {
+      color: #FFFFFF !important;
+      border-bottom-color: #F7F4EE !important;
+      font-weight: bold !important;
+    }
+    #btn-save-settings-done,
+    body:not(.light-mode) #btn-save-settings-done,
+    body.light-mode #btn-save-settings-done {
+      background-color: #F7F4EE !important;
+      color: #3E2723 !important;
+      border: 1px solid #F7F4EE !important;
+    }
+    #btn-save-settings-done:hover,
+    body:not(.light-mode) #btn-save-settings-done:hover,
+    body.light-mode #btn-save-settings-done:hover {
+      background-color: #FFFFFF !important;
+      color: #3E2723 !important;
+    }
+    #cfg-btn-theme-dark,
+    #cfg-btn-theme-light,
+    #cfg-btn-upload-logo,
+    #cfg-btn-sync-now,
+    #cfg-btn-export-file,
+    #cfg-btn-import-file,
+    #cfg-btn-open-palette,
+    #cfg-btn-activity-log,
+    body:not(.light-mode) #cfg-btn-theme-dark,
+    body:not(.light-mode) #cfg-btn-theme-light,
+    body:not(.light-mode) #cfg-btn-upload-logo,
+    body:not(.light-mode) #cfg-btn-sync-now,
+    body:not(.light-mode) #cfg-btn-export-file,
+    body:not(.light-mode) #cfg-btn-import-file,
+    body:not(.light-mode) #cfg-btn-open-palette,
+    body:not(.light-mode) #cfg-btn-activity-log {
+      background-color: #4E342E !important;
+      border-color: #6D4C41 !important;
+      color: #F7F4EE !important;
+    }
+    #cfg-btn-theme-dark:hover,
+    #cfg-btn-theme-light:hover,
+    #cfg-btn-upload-logo:hover,
+    #cfg-btn-sync-now:hover,
+    #cfg-btn-export-file:hover,
+    #cfg-btn-import-file:hover,
+    #cfg-btn-open-palette:hover,
+    #cfg-btn-activity-log:hover,
+    body:not(.light-mode) #cfg-btn-theme-dark:hover,
+    body:not(.light-mode) #cfg-btn-theme-light:hover,
+    body:not(.light-mode) #cfg-btn-upload-logo:hover,
+    body:not(.light-mode) #cfg-btn-sync-now:hover,
+    body:not(.light-mode) #cfg-btn-export-file:hover,
+    body:not(.light-mode) #cfg-btn-import-file:hover,
+    body:not(.light-mode) #cfg-btn-open-palette:hover,
+    body:not(.light-mode) #cfg-btn-activity-log:hover {
+      background-color: #5D4037 !important;
+      color: #FFFFFF !important;
+    }
+    #cfg-btn-auth-action,
+    body:not(.light-mode) #cfg-btn-auth-action,
+    body.light-mode #cfg-btn-auth-action {
+      background-color: #F7F4EE !important;
+      color: #3E2723 !important;
+      border: 1px solid #F7F4EE !important;
+    }
+    #cfg-btn-auth-action:hover,
+    body:not(.light-mode) #cfg-btn-auth-action:hover,
+    body.light-mode #cfg-btn-auth-action:hover {
+      background-color: #FFFFFF !important;
+      color: #3E2723 !important;
+    }
+
+    /* Next / Adopt / Action Buttons (取消綠色，統一套用淺摩卡立體質感) */
+    body:not(.light-mode) #btn-gsl-next,
+    body:not(.light-mode) #btn-mod-next,
+    body:not(.light-mode) #btn-procon-next,
+    body:not(.light-mode) #btn-intro-to-procon,
+    body:not(.light-mode) #btn-adopt-vote,
+    body:not(.light-mode) #btn-quick-pass,
+    body:not(.light-mode) #btn-motion-vote-execute,
+    body:not(.light-mode) #btn-procon-add-pro {
+      background-color: #EFEBE9 !important;
+      border: 1px solid #D7CCC8 !important;
+      color: #3E2723 !important;
+      box-shadow: none !important;
+    }
+    body:not(.light-mode) #btn-gsl-next *,
+    body:not(.light-mode) #btn-mod-next *,
+    body:not(.light-mode) #btn-procon-next *,
+    body:not(.light-mode) #btn-intro-to-procon *,
+    body:not(.light-mode) #btn-adopt-vote *,
+    body:not(.light-mode) #btn-quick-pass *,
+    body:not(.light-mode) #btn-motion-vote-execute *,
+    body:not(.light-mode) #btn-procon-add-pro * {
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #btn-gsl-next:hover,
+    body:not(.light-mode) #btn-mod-next:hover,
+    body:not(.light-mode) #btn-procon-next:hover,
+    body:not(.light-mode) #btn-intro-to-procon:hover,
+    body:not(.light-mode) #btn-adopt-vote:hover,
+    body:not(.light-mode) #btn-quick-pass:hover,
+    body:not(.light-mode) #btn-motion-vote-execute:hover,
+    body:not(.light-mode) #btn-procon-add-pro:hover {
+      background-color: #D7CCC8 !important;
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #btn-gsl-next:hover *,
+    body:not(.light-mode) #btn-mod-next:hover *,
+    body:not(.light-mode) #btn-procon-next:hover *,
+    body:not(.light-mode) #btn-intro-to-procon:hover *,
+    body:not(.light-mode) #btn-adopt-vote:hover *,
+    body:not(.light-mode) #btn-quick-pass:hover *,
+    body:not(.light-mode) #btn-motion-vote-execute:hover *,
+    body:not(.light-mode) #btn-procon-add-pro:hover * {
+      color: #3E2723 !important;
+    }
+
+    /* Inputs and Selects inside Main */
+    body:not(.light-mode) main input:not(#main-header input),
+    body:not(.light-mode) main select,
+    body:not(.light-mode) main textarea {
+      background-color: #FFFFFF !important;
+      color: #3E2723 !important;
+      border: 1px solid #D7CCC8 !important;
+    }
+    body:not(.light-mode) main input:not(#main-header input)::placeholder,
+    body:not(.light-mode) main select::placeholder,
+    body:not(.light-mode) main textarea::placeholder {
+      color: #8D6E63 !important;
+    }
+    body:not(.light-mode) main input:not(#main-header input):focus,
+    body:not(.light-mode) main select:focus,
+    body:not(.light-mode) main textarea:focus {
+      border-color: #3E2723 !important;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(62, 39, 35, 0.2) !important;
+    }
+
+    /* Roll Call Delegate Cards in Dark Mode: Cream White Card */
+    body:not(.light-mode) #grid-rollcall-delegates > div {
+      background-color: #F7F4EE !important;
+      border: 1px solid #D7CCC8 !important;
+      color: #3E2723 !important;
+      box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.08) !important;
+    }
+    body:not(.light-mode) #grid-rollcall-delegates .country-name-text {
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #grid-rollcall-delegates .rollcall-power-text {
+      color: #8D6E63 !important;
+    }
+    body:not(.light-mode) #btn-set-all-uncalled {
+      background-color: #EFEBE9 !important;
+      border: 1px solid #D7CCC8 !important;
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #btn-set-all-uncalled:hover {
+      background-color: #D7CCC8 !important;
+      color: #3E2723 !important;
+    }
+
+    /* Voting View: Voting Details, Scoreboard, Active Caller & Session Cards */
+    body:not(.light-mode) #card-voting-details {
+      background-color: #F7F4EE !important;
+      border: 1px solid #D7CCC8 !important;
+    }
+    body:not(.light-mode) #voting-scoreboard .bg-slate-50,
+    body:not(.light-mode) #voting-scoreboard .bg-slate-100 {
+      background-color: #EFEBE9 !important;
+      border: 1px solid #D7CCC8 !important;
+    }
+    body:not(.light-mode) #voting-scoreboard .text-slate-500 {
+      color: #6D4C41 !important;
+    }
+    body:not(.light-mode) #vote-count-favor,
+    body:not(.light-mode) #vote-count-against,
+    body:not(.light-mode) #vote-count-abstain,
+    body:not(.light-mode) #vote-count-majority {
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #vote-verdict {
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #panel-active-voter-card {
+      background-color: #F7F4EE !important;
+      border: 1px solid #D7CCC8 !important;
+    }
+    body:not(.light-mode) #active-voter-name {
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #active-voter-status,
+    body:not(.light-mode) #label-active-voter-stage {
+      color: #8D6E63 !important;
+    }
+    body:not(.light-mode) #active-voter-actions button {
+      background-color: #EFEBE9 !important;
+      border: 1px solid #D7CCC8 !important;
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #active-voter-actions button:hover {
+      background-color: #D7CCC8 !important;
+    }
+    body:not(.light-mode) #label-voter-queue-status {
+      background-color: #EFEBE9 !important;
+      color: #3E2723 !important;
+      border: 1px solid #D7CCC8 !important;
+    }
+    body:not(.light-mode) #grid-session-cards > div {
+      background-color: #F7F4EE !important;
+      border: 1px solid #D7CCC8 !important;
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #grid-session-cards .session-name-input {
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #grid-session-cards input[type="number"] {
+      background-color: #FFFFFF !important;
+      border: 1px solid #D7CCC8 !important;
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #main-header button {
+      color: #F7F4EE !important;
+      border-color: #5D4037 !important;
+    }
+    body:not(.light-mode) nav#tabs-nav button {
+      color: #D7CCC8 !important;
+      border-color: transparent !important;
+    }
+    body:not(.light-mode) #main-drawer button {
+      color: #e3e3e3 !important;
+      border-color: #282828 !important;
+    }
+    /* Legacy dark-mode general button hover rule removed; handled by unified borderless button system */
+    body:not(.light-mode) #main-header button:hover {
+      background-color: rgba(247, 244, 238, 0.12) !important;
+      color: #FFFFFF !important;
+    }
+    body:not(.light-mode) nav#tabs-nav button:hover {
+      background-color: transparent !important;
+      background: transparent !important;
+      color: #FFFFFF !important;
+    }
+    body:not(.light-mode) #main-drawer button:hover {
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      color: #ffffff !important;
+    }
+
+    /* Dark Mode Badges & Voting */
+    body:not(.light-mode) .btn-vote-choice.vote-favor,
+    body:not(.light-mode) .btn-vote-favor-active {
+      background-color: rgba(16, 185, 129, 0.25) !important;
+      background: rgba(16, 185, 129, 0.25) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(16, 185, 129, 0.6) !important;
+    }
+    body:not(.light-mode) .btn-vote-choice.vote-favor:hover,
+    body:not(.light-mode) .btn-vote-favor-active:hover {
+      background-color: rgba(16, 185, 129, 0.35) !important;
+      background: rgba(16, 185, 129, 0.35) !important;
+      color: #ffffff !important;
+    }
+    body:not(.light-mode) .btn-vote-choice.vote-against,
+    body:not(.light-mode) .btn-vote-against-active {
+      background-color: rgba(239, 68, 68, 0.25) !important;
+      background: rgba(239, 68, 68, 0.25) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(239, 68, 68, 0.6) !important;
+    }
+    body:not(.light-mode) .btn-vote-choice.vote-against:hover,
+    body:not(.light-mode) .btn-vote-against-active:hover {
+      background-color: rgba(239, 68, 68, 0.35) !important;
+      background: rgba(239, 68, 68, 0.35) !important;
+      color: #ffffff !important;
+    }
+    body:not(.light-mode) .btn-vote-choice.vote-abstain {
+      background-color: rgba(245, 158, 11, 0.25) !important;
+      background: rgba(245, 158, 11, 0.25) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(245, 158, 11, 0.6) !important;
+    }
+    body:not(.light-mode) .btn-vote-choice.vote-pass {
+      background-color: rgba(148, 163, 184, 0.25) !important;
+      background: rgba(148, 163, 184, 0.25) !important;
+      color: #cbd5e1 !important;
+      border: 1px solid rgba(148, 163, 184, 0.6) !important;
+    }
+    body:not(.light-mode) .btn-vote-motion-pass {
+      background-color: transparent !important;
+      color: #ffffff !important;
+      border: 1px solid #ffffff !important;
+    }
+    body:not(.light-mode) .btn-vote-motion-pass:hover {
+      background-color: rgba(255, 255, 255, 0.15) !important;
+      color: #ffffff !important;
+    }
+    body:not(.light-mode) .btn-vote-motion-fail {
+      background-color: transparent !important;
+      color: #ffffff !important;
+      border: 1px solid #71717a !important;
+    }
+    body:not(.light-mode) .btn-vote-motion-fail:hover {
+      background-color: rgba(255, 255, 255, 0.15) !important;
+      border-color: #ffffff !important;
+      color: #ffffff !important;
+    }
+    body:not(.light-mode) .attendance-present {
+      background-color: rgba(181, 201, 154, 0.25) !important;
+      background: rgba(181, 201, 154, 0.25) !important;
+      color: #ffffff !important;
+      border: 1.5px solid rgba(181, 201, 154, 0.8) !important;
+    }
+    body:not(.light-mode) .attendance-present.active-expanded {
+      background-color: rgba(181, 201, 154, 0.4) !important;
+      border: 2px solid #B5C99A !important;
+      color: #ffffff !important;
+      transform: scale(1.05);
+    }
+    body:not(.light-mode) .attendance-absent {
+      background-color: rgba(145, 61, 72, 0.25) !important;
+      background: rgba(145, 61, 72, 0.25) !important;
+      color: #D47481 !important;
+      border: 1.5px solid rgba(145, 61, 72, 0.8) !important;
+    }
+    body:not(.light-mode) .attendance-absent.active-expanded {
+      background-color: rgba(145, 61, 72, 0.4) !important;
+      border: 2px solid #913D48 !important;
+      color: #ffffff !important;
+      transform: scale(1.05);
+    }
+    body:not(.light-mode) .attendance-pv {
+      background-color: rgba(245, 158, 11, 0.25) !important;
+      background: rgba(245, 158, 11, 0.25) !important;
+      color: #fbbf24 !important;
+      border: 1.5px solid rgba(245, 158, 11, 0.8) !important;
+    }
+    body:not(.light-mode) .attendance-pv.active-expanded {
+      background-color: rgba(245, 158, 11, 0.4) !important;
+      border: 2px solid #f59e0b !important;
+      color: #ffffff !important;
+      transform: scale(1.05);
+    }
+    body:not(.light-mode) .attendance-uncalled {
+      background-color: rgba(100, 116, 139, 0.25) !important;
+      background: rgba(100, 116, 139, 0.25) !important;
+      color: #94a3b8 !important;
+      border: 1px solid rgba(100, 116, 139, 0.5) !important;
+    }
+
+
+
+
+
+    /* Ensure text selectable across all views while buttons and controls stay non-selectable */
+    main,
+    .view-panel,
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    span,
+    td,
+    th,
+    li,
+    label,
+    div {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    button,
+    button *,
+    .btn,
+    .tab-btn,
+    nav,
+    #main-header,
+    .badge {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    button i, button span, button svg {
+      color: inherit;
+    }
+    /* Roll Call Delegate Items & Action Buttons in Dark Mode (Cream White Card) */
+    body:not(.light-mode) #grid-rollcall-delegates > div {
+      background-color: #F7F4EE !important;
+      border: 1px solid #D7CCC8 !important;
+      color: #3E2723 !important;
+      box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.08) !important;
+    }
+    body:not(.light-mode) #grid-rollcall-delegates .country-name-text {
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #grid-rollcall-delegates .rollcall-power-text {
+      color: #8D6E63 !important;
+    }
+    body:not(.light-mode) #btn-set-all-uncalled {
+      background-color: #EFEBE9 !important;
+      border: 1px solid #D7CCC8 !important;
+      color: #3E2723 !important;
+    }
+    body:not(.light-mode) #btn-set-all-uncalled:hover {
+      background-color: #D7CCC8 !important;
+      color: #3E2723 !important;
+      border-color: #BCAAA4 !important;
+    }
+    body:not(.light-mode) #btn-set-all-present {
+      background-color: rgba(16, 185, 129, 0.15) !important;
+      border: 1px solid rgba(16, 185, 129, 0.4) !important;
+      color: #34d399 !important;
+    }
+    body:not(.light-mode) #btn-set-all-present:hover {
+      background-color: rgba(16, 185, 129, 0.25) !important;
+      color: #6ee7b7 !important;
+    }
+    body:not(.light-mode) #btn-set-all-absent {
+      background-color: rgba(239, 68, 68, 0.15) !important;
+      border: 1px solid rgba(239, 68, 68, 0.4) !important;
+      color: #f87171 !important;
+    }
+    body:not(.light-mode) #btn-set-all-absent:hover {
+      background-color: rgba(239, 68, 68, 0.25) !important;
+      color: #fca5a5 !important;
+    }
+    /* Disable white glow on rollcall buttons */
+    body:not(.light-mode) .btn-rollcall-present,
+    body:not(.light-mode) .btn-rollcall-absent,
+    body:not(.light-mode) .btn-rollcall-expanded,
+    body:not(.light-mode) #btn-set-all-uncalled,
+    body:not(.light-mode) #btn-set-all-present,
+    body:not(.light-mode) #btn-set-all-absent {
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+    body:not(.light-mode) .btn-rollcall-present:hover,
+    body:not(.light-mode) .btn-rollcall-absent:hover,
+    body:not(.light-mode) .btn-rollcall-expanded:hover {
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+    body:not(.light-mode) .btn-rollcall-present:active,
+    body:not(.light-mode) .btn-rollcall-present.btn-pressed-flash,
+    body:not(.light-mode) .btn-rollcall-absent:active,
+    body:not(.light-mode) .btn-rollcall-absent.btn-pressed-flash,
+    body:not(.light-mode) .btn-rollcall-expanded:active,
+    body:not(.light-mode) .btn-rollcall-expanded.btn-pressed-flash,
+    body:not(.light-mode) #btn-set-all-uncalled:active,
+    body:not(.light-mode) #btn-set-all-uncalled.btn-pressed-flash,
+    body:not(.light-mode) #btn-set-all-present:active,
+    body:not(.light-mode) #btn-set-all-present.btn-pressed-flash,
+    body:not(.light-mode) #btn-set-all-absent:active,
+    body:not(.light-mode) #btn-set-all-absent.btn-pressed-flash {
+      box-shadow: none !important;
+      filter: brightness(1.15) !important;
+    }
+    /* Legacy 5-ID button border rule removed; all buttons are borderless via unified button system */
+    #btn-open-drawer,
+    #btn-open-drawer i,
+    #btn-open-drawer svg,
+    #btn-open-settings,
+    #btn-open-settings i,
+    #btn-open-settings svg {
+      transition: none !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    #btn-gsl-set-time {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    body:not(.light-mode) #btn-gsl-set-time {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    body.light-mode #btn-gsl-set-time {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    .btn-close-modal,
+    .modal-close-icon,
+    #btn-close-drawer,
+    .btn-remove-country,
+    .btn-del-mod-queue,
+    .btn-del-queue,
+    .btn-add-country-item,
+    .btn-extend-unmod,
+    #btn-logo-home,
+    #btn-open-drawer,
+    #btn-gsl-set-time,
+    button:has(i[data-lucide="plus"]),
+    button:has(i[data-lucide="x"]),
+    button:has(i[class*="fa-plus"]),
+    button:has(i[class*="fa-xmark"]),
+    button:has(svg.lucide-plus),
+    button:has(svg.lucide-x) {
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .btn-close-modal:hover,
+    .modal-close-icon:hover,
+    #btn-close-drawer:hover,
+    .btn-remove-country:hover,
+    .btn-del-mod-queue:hover,
+    .btn-del-queue:hover,
+    .btn-add-country-item:hover,
+    .btn-extend-unmod:hover,
+    button:has(i[data-lucide="plus"]):hover,
+    button:has(i[data-lucide="x"]):hover,
+    button:has(i[class*="fa-plus"]):hover,
+    button:has(i[class*="fa-xmark"]):hover,
+    button:has(svg.lucide-plus):hover,
+    button:has(svg.lucide-x):hover {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      opacity: 0.8 !important;
+    }
+    #btn-logo-home {
+      background-color: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    body:not(.light-mode) .preset-btn,
+    body:not(.light-mode) .preset-select {
+      border: 1px solid #2d2d2d !important;
+      color: #e3e3e3 !important;
+      background-color: #1e1e1e !important;
+    }
+    body:not(.light-mode) .preset-btn:hover,
+    body:not(.light-mode) .preset-select:hover {
+      border-color: #555555 !important;
+      background-color: #282828 !important;
+      color: #ffffff !important;
+    }
+    #header-ga-select {
+      background-color: transparent !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+    #header-ga-select option {
+      background-color: #1e1e1e !important;
+      color: #e3e3e3 !important;
+      padding: 6px 12px;
+    }
+    body.light-mode #header-ga-select option {
+      background-color: #F7F4EE !important;
+      color: #3E2723 !important;
+    }
+    /* Dark Mode Form Inputs (except header) */
+    body:not(.light-mode) input:not(#main-header input):not(main input), 
+    body:not(.light-mode) select:not(main select), 
+    body:not(.light-mode) textarea:not(main textarea) {
+      background-color: #161616 !important;
+      color: #e3e3e3 !important;
+      border-color: #2d2d2d !important;
+    }
+    body:not(.light-mode) input:not(#main-header input):not(main input)::placeholder, 
+    body:not(.light-mode) select:not(main select)::placeholder, 
+    body:not(.light-mode) textarea:not(main textarea)::placeholder {
+      color: #757575 !important;
+    }
+    body:not(.light-mode) input:not(#main-header input):not(main input):focus, 
+    body:not(.light-mode) select:not(main select):focus, 
+    body:not(.light-mode) textarea:not(main textarea):focus {
+      color: #ffffff !important;
+      border-color: #ffffff !important;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2) !important;
+    }
+    body:not(.light-mode) .hover\:bg-slate-50:hover, 
+    body:not(.light-mode) .hover\:bg-slate-100:hover {
+      background-color: #EFEBE9 !important;
+    }
+    body:not(.light-mode) .modal-box, 
+    body:not(.light-mode) #modal-add-speaker > div, 
+    body:not(.light-mode) #modal-define-time > div, 
+    body:not(.light-mode) #modal-mod-config > div, 
+    body:not(.light-mode) #modal-add-motion > div,
+    body:not(.light-mode) #modal-configure-voting > div,
+    body:not(.light-mode) #modal-unified-settings > div {
+      background-color: #3E2723 !important;
+      border-color: #5D4037 !important;
+      color: #F7F4EE !important;
+    }
+    body:not(.light-mode) .modal-box *, 
+    body:not(.light-mode) #modal-add-speaker > div *, 
+    body:not(.light-mode) #modal-define-time > div *, 
+    body:not(.light-mode) #modal-mod-config > div *, 
+    body:not(.light-mode) #modal-add-motion > div *,
+    body:not(.light-mode) #modal-configure-voting > div *,
+    body:not(.light-mode) #modal-unified-settings > div * {
+      color: #F7F4EE;
+    }
+    body:not(.light-mode) .modal-box input, 
+    body:not(.light-mode) .modal-box select,
+    body:not(.light-mode) #modal-add-speaker > div input, 
+    body:not(.light-mode) #modal-define-time > div input, 
+    body:not(.light-mode) #modal-mod-config > div input, 
+    body:not(.light-mode) #modal-add-motion > div input,
+    body:not(.light-mode) #modal-add-motion > div select,
+    body:not(.light-mode) #modal-configure-voting > div input:not([type="radio"]),
+    body:not(.light-mode) #modal-configure-voting > div select,
+    body:not(.light-mode) #modal-unified-settings > div input:not([type="range"]),
+    body:not(.light-mode) #modal-unified-settings > div select {
+      background-color: #2D1B18 !important;
+      color: #F7F4EE !important;
+      border: 1px solid #6D4C41 !important;
+    }
+    body:not(.light-mode) .bg-emerald-50, 
+    body:not(.light-mode) .bg-rose-50, 
+    body:not(.light-mode) .bg-amber-50 {
+      background-color: #EFEBE9 !important;
+    }
+    body:not(.light-mode) #main-drawer {
+      background-color: #121212 !important;
+      border-right: 1px solid #282828 !important;
+      color: #e3e3e3 !important;
+    }
+    body:not(.light-mode) #main-drawer * {
+      color: #e3e3e3 !important;
+    }
+    #btn-open-drawer {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      color: #ffffff !important;
+    }
+    body:not(.light-mode) #btn-open-drawer {
+      color: #F7F4EE !important;
+    }
+    #btn-open-drawer svg {
+      display: block !important;
+      stroke: currentColor !important;
+    }
+    #btn-close-drawer svg {
+      display: block !important;
+      stroke: currentColor !important;
+    }
+

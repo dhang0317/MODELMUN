@@ -1,0 +1,308 @@
+    /* =========================================================
+       ROLL CALL BUTTON LAYOUT (Colors handled by unified button system)
+       ========================================================= */
+     body:not(.light-mode) .btn-rollcall-expanded,
+     body.light-mode .btn-rollcall-expanded,
+     .btn-rollcall-expanded {
+       box-shadow: none !important;
+       outline: none !important;
+       cursor: pointer !important;
+       display: inline-flex !important;
+       align-items: center !important;
+       justify-content: center !important;
+       font-weight: 400 !important;
+       transition: all 0.2s ease !important;
+     }
+
+    /* 投票階段按鈕 (1st Round / 2nd Round / Rights Speeches) 在深色與淺色模式下的高對比清晰呈現 */
+    #vote-stage-r1,
+    #vote-stage-r2,
+    #vote-stage-rights {
+      border: 1px solid #3f3f46 !important;
+      font-weight: 400 !important;
+      transition: all 0.2s ease !important;
+    }
+    body:not(.light-mode) #vote-stage-r1.bg-primary,
+    body:not(.light-mode) #vote-stage-r2.bg-primary,
+    body:not(.light-mode) #vote-stage-rights.bg-primary {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+      border-color: #ffffff !important;
+      font-weight: 400 !important;
+    }
+    body:not(.light-mode) #vote-stage-r1.bg-slate-100,
+    body:not(.light-mode) #vote-stage-r2.bg-slate-100,
+    body:not(.light-mode) #vote-stage-rights.bg-slate-100 {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      color: #a1a1aa !important;
+      border-color: #3f3f46 !important;
+      font-weight: 400 !important;
+    }
+    body.light-mode #vote-stage-r1.bg-primary,
+    body.light-mode #vote-stage-r2.bg-primary,
+    body.light-mode #vote-stage-rights.bg-primary {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+      font-weight: 400 !important;
+    }
+    body.light-mode #vote-stage-r1.bg-slate-100,
+    body.light-mode #vote-stage-r2.bg-slate-100,
+    body.light-mode #vote-stage-rights.bg-slate-100 {
+      background-color: #f1f5f9 !important;
+      color: #475569 !important;
+      border-color: #cbd5e1 !important;
+      font-weight: 400 !important;
+    }
+
+    /* Clean & Modern Navigation Tabs (書籤列樣式整理) */
+    nav#tabs-nav {
+      height: 48px !important;
+      min-height: 48px !important;
+      padding: 0 1rem !important;
+      display: flex !important;
+      align-items: stretch !important;
+      gap: 0.5rem !important;
+    }
+    nav#tabs-nav .tab-btn {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      border-bottom: 2px solid transparent !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 1rem !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease !important;
+    }
+    nav#tabs-nav .tab-btn:hover {
+      background: transparent !important;
+      background-color: transparent !important;
+    }
+    nav#tabs-nav .tab-btn.tab-active {
+      border: none !important;
+      border-bottom: 3px solid currentColor !important;
+    }
+    body:not(.light-mode):not(.has-custom-accent) nav#tabs-nav .tab-btn {
+      color: #000000 !important;
+    }
+    body:not(.light-mode):not(.has-custom-accent) nav#tabs-nav .tab-btn:hover {
+      color: #000000 !important;
+    }
+    body:not(.light-mode):not(.has-custom-accent) nav#tabs-nav .tab-btn.tab-active {
+      color: #000000 !important;
+      border-bottom-color: #000000 !important;
+    }
+    body.light-mode:not(.has-custom-accent) nav#tabs-nav .tab-btn {
+      color: #000000 !important;
+    }
+    body.light-mode:not(.has-custom-accent) nav#tabs-nav .tab-btn:hover {
+      color: #000000 !important;
+    }
+    body.light-mode:not(.has-custom-accent) nav#tabs-nav .tab-btn.tab-active {
+      color: #000000 !important;
+      border-bottom-color: #000000 !important;
+    }
+    body.has-custom-accent nav#tabs-nav .tab-btn {
+      color: var(--theme-text, #ffffff) !important;
+      opacity: 0.75 !important;
+    }
+    body.has-custom-accent nav#tabs-nav .tab-btn:hover {
+      opacity: 1 !important;
+    }
+    body.has-custom-accent nav#tabs-nav .tab-btn.tab-active {
+      opacity: 1 !important;
+      border-bottom-color: var(--theme-text, #ffffff) !important;
+    }
+
+    /* =====================================================
+       FULLSCREEN MODE - Push content down & center vertically
+       ===================================================== */
+    :fullscreen .view-panel,
+    :-webkit-full-screen .view-panel,
+    body.is-fullscreen .view-panel {
+      padding-top: clamp(2rem, 5.5vh, 5rem) !important;
+      transition: padding-top 0.3s ease;
+    }
+
+    :fullscreen #main-header,
+    :-webkit-full-screen #main-header,
+    body.is-fullscreen #main-header {
+      padding-top: clamp(0.35rem, 1.2vh, 1.2rem) !important;
+      padding-bottom: clamp(0.35rem, 1.2vh, 1.2rem) !important;
+      transition: padding 0.3s ease;
+    }
+
+    :fullscreen nav#tabs-nav,
+    :-webkit-full-screen nav#tabs-nav,
+    body.is-fullscreen nav#tabs-nav {
+      padding-top: clamp(0.2rem, 0.8vh, 0.8rem) !important;
+      padding-bottom: clamp(0.2rem, 0.8vh, 0.8rem) !important;
+    }
+
+    /* Speaking Subtabs & Pro/Con Cards Dark/Light Mode Fix (統一深色底白字，點擊後淺色底深色字) */
+    body:not(.light-mode) body:not(.light-mode) #view-gsl button.speaking-subtab-btn:not(.subtab-active), body.light-mode #view-gsl button.speaking-subtab-btn:not(.subtab-active),
+    body.light-mode body:not(.light-mode) #view-gsl button.speaking-subtab-btn:not(.subtab-active), body.light-mode #view-gsl button.speaking-subtab-btn:not(.subtab-active) {
+      color: #F7F4EE !important;
+      background-color: #3E2723 !important;
+      background: #3E2723 !important;
+      border: 1px solid #5D4037 !important;
+    }
+    body:not(.light-mode) body:not(.light-mode) #view-gsl button.speaking-subtab-btn:not(.subtab-active), body.light-mode #view-gsl button.speaking-subtab-btn:not(.subtab-active):hover,
+    body.light-mode body:not(.light-mode) #view-gsl button.speaking-subtab-btn:not(.subtab-active), body.light-mode #view-gsl button.speaking-subtab-btn:not(.subtab-active):hover {
+      color: #ffffff !important;
+      background-color: #4E342E !important;
+      background: #4E342E !important;
+      border: 1px solid #6D4C41 !important;
+    }
+    body:not(.light-mode) body:not(.light-mode) #view-gsl button.speaking-subtab-btn.subtab-active, body.light-mode #view-gsl button.speaking-subtab-btn.subtab-active,
+    body:not(.light-mode) body:not(.light-mode) #view-gsl button.speaking-subtab-btn.subtab-active, body.light-mode #view-gsl button.speaking-subtab-btn.subtab-active:hover,
+    body:not(.light-mode) #btn-speaking-subtab-gsl.subtab-active,
+    body:not(.light-mode) #btn-speaking-subtab-mod.subtab-active,
+    body:not(.light-mode) #btn-speaking-subtab-intro.subtab-active,
+    body:not(.light-mode) #btn-speaking-subtab-amendment.subtab-active,
+    body:not(.light-mode) #btn-speaking-subtab-procon.subtab-active,
+    body.light-mode body:not(.light-mode) #view-gsl button.speaking-subtab-btn.subtab-active, body.light-mode #view-gsl button.speaking-subtab-btn.subtab-active,
+    body.light-mode body:not(.light-mode) #view-gsl button.speaking-subtab-btn.subtab-active, body.light-mode #view-gsl button.speaking-subtab-btn.subtab-active:hover,
+    body.light-mode #btn-speaking-subtab-gsl.subtab-active,
+    body.light-mode #btn-speaking-subtab-mod.subtab-active,
+    body.light-mode #btn-speaking-subtab-intro.subtab-active,
+    body:not(.light-mode) #btn-speaking-subtab-amendment.subtab-active,
+    body.light-mode #btn-speaking-subtab-procon.subtab-active {
+      background-color: #F7F4EE !important;
+      background: #F7F4EE !important;
+      color: #3E2723 !important;
+      border: 1px solid #D7CCC8 !important;
+      box-shadow: 0 1px 4px rgba(62, 39, 35, 0.12) !important;
+    }
+    body:not(.light-mode) body:not(.light-mode) #view-gsl button.speaking-subtab-btn.subtab-active, body.light-mode #view-gsl button.speaking-subtab-btn.subtab-active *,
+    body:not(.light-mode) #btn-speaking-subtab-gsl.subtab-active *,
+    body:not(.light-mode) #btn-speaking-subtab-mod.subtab-active *,
+    body:not(.light-mode) #btn-speaking-subtab-intro.subtab-active *,
+    body:not(.light-mode) #btn-speaking-subtab-amendment.subtab-active *,
+    body:not(.light-mode) #btn-speaking-subtab-procon.subtab-active *,
+    body.light-mode body:not(.light-mode) #view-gsl button.speaking-subtab-btn.subtab-active, body.light-mode #view-gsl button.speaking-subtab-btn.subtab-active *,
+    body.light-mode #btn-speaking-subtab-gsl.subtab-active *,
+    body.light-mode #btn-speaking-subtab-mod.subtab-active *,
+    body.light-mode #btn-speaking-subtab-intro.subtab-active *,
+    body:not(.light-mode) #btn-speaking-subtab-amendment.subtab-active *,
+    body.light-mode #btn-speaking-subtab-procon.subtab-active * {
+      color: #3E2723 !important;
+    }
+
+    /* Pro / Con Queue and Side Switcher buttons */
+    body:not(.light-mode) #btn-procon-add-pro {
+      background-color: rgba(16, 185, 129, 0.25) !important;
+      color: #34d399 !important;
+      border: 1px solid rgba(16, 185, 129, 0.6) !important;
+    }
+    body:not(.light-mode) #btn-procon-add-pro:hover {
+      background-color: rgba(16, 185, 129, 0.4) !important;
+      color: #ffffff !important;
+    }
+    body:not(.light-mode) #btn-procon-add-con {
+      background-color: rgba(239, 68, 68, 0.25) !important;
+      color: #f87171 !important;
+      border: 1px solid rgba(239, 68, 68, 0.6) !important;
+    }
+    body:not(.light-mode) #btn-procon-add-con:hover {
+      background-color: rgba(239, 68, 68, 0.4) !important;
+      color: #ffffff !important;
+    }
+
+    body.light-mode #btn-procon-add-pro {
+      background-color: #059669 !important;
+      color: #ffffff !important;
+      border: 1px solid #047857 !important;
+    }
+    body.light-mode #btn-procon-add-con {
+      background-color: #e11d48 !important;
+      color: #ffffff !important;
+      border: 1px solid #be123c !important;
+    }
+
+    /* Voting subtabs active & inactive styles */
+    #voting-subtabs-pill,
+    body:not(.light-mode) #voting-subtabs-pill {
+      background-color: #EFEBE9 !important;
+      border: 1px solid #D7CCC8 !important;
+      border-radius: 0.75rem !important;
+      padding: 0.2rem !important;
+    }
+    body:not(.light-mode) #btn-voting-subtab-rollcall:not(.active),
+    body:not(.light-mode) #btn-voting-subtab-session:not(.active) {
+      color: #6D4C41 !important;
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0.55rem !important;
+      box-shadow: none !important;
+    }
+    body:not(.light-mode) #btn-voting-subtab-rollcall:not(.active) *,
+    body:not(.light-mode) #btn-voting-subtab-session:not(.active) * {
+      color: #6D4C41 !important;
+    }
+    body:not(.light-mode) #btn-voting-subtab-rollcall:not(.active):hover,
+    body:not(.light-mode) #btn-voting-subtab-session:not(.active):hover {
+      color: #3E2723 !important;
+      background-color: rgba(62, 39, 35, 0.06) !important;
+      background: rgba(62, 39, 35, 0.06) !important;
+      border: none !important;
+    }
+    body:not(.light-mode) #btn-voting-subtab-rollcall.active,
+    body:not(.light-mode) #btn-voting-subtab-session.active,
+    body:not(.light-mode) #btn-voting-subtab-rollcall.active:hover,
+    body:not(.light-mode) #btn-voting-subtab-session.active:hover {
+      background-color: #FFFFFF !important;
+      background: #FFFFFF !important;
+      color: #3E2723 !important;
+      font-weight: 700 !important;
+      border: none !important;
+      border-radius: 0.55rem !important;
+      box-shadow: 0 1px 3px rgba(62, 39, 35, 0.14) !important;
+    }
+    body:not(.light-mode) #btn-voting-subtab-rollcall.active *,
+    body:not(.light-mode) #btn-voting-subtab-session.active * {
+      color: #3E2723 !important;
+    }
+
+    body.light-mode #btn-voting-subtab-rollcall:not(.active),
+    body.light-mode #btn-voting-subtab-session:not(.active) {
+      color: #6D4C41 !important;
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0.55rem !important;
+      box-shadow: none !important;
+    }
+    body.light-mode #btn-voting-subtab-rollcall:not(.active) *,
+    body.light-mode #btn-voting-subtab-session:not(.active) * {
+      color: #6D4C41 !important;
+    }
+    body.light-mode #btn-voting-subtab-rollcall:not(.active):hover,
+    body.light-mode #btn-voting-subtab-session:not(.active):hover {
+      color: #3E2723 !important;
+      background-color: rgba(62, 39, 35, 0.06) !important;
+      background: rgba(62, 39, 35, 0.06) !important;
+      border: none !important;
+    }
+    body.light-mode #btn-voting-subtab-rollcall.active,
+    body.light-mode #btn-voting-subtab-session.active,
+    body.light-mode #btn-voting-subtab-rollcall.active:hover,
+    body.light-mode #btn-voting-subtab-session.active:hover {
+      background-color: #FFFFFF !important;
+      background: #FFFFFF !important;
+      color: #3E2723 !important;
+      font-weight: 700 !important;
+      border: none !important;
+      border-radius: 0.55rem !important;
+      box-shadow: 0 1px 3px rgba(62, 39, 35, 0.14) !important;
+    }
+    body.light-mode #btn-voting-subtab-rollcall.active *,
+    body.light-mode #btn-voting-subtab-session.active * {
+      color: #3E2723 !important;
+    }
+
