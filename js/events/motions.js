@@ -154,9 +154,9 @@
           fieldTimeContainer.className = 'grid grid-cols-1 gap-3';
         }
         if (fieldTotalMins) fieldTotalMins.classList.remove('hidden');
-        if (labelTotalMins) labelTotalMins.textContent = state.language === 'zh' ? '休會時間' : 'Suspension Time';
-        if (inputTotalM) inputTotalM.value = 15;
-        if (inputTotalS) inputTotalS.value = 0;
+        if (labelTotalMins) labelTotalMins.textContent = state.language === 'zh' ? '休會時間（選填）' : (state.language === 'fr' ? 'Durée de la suspension (facultatif)' : 'Suspension Time (Optional)');
+        if (inputTotalM) inputTotalM.value = '';
+        if (inputTotalS) inputTotalS.value = '';
         if (fieldSpeakerSecs) fieldSpeakerSecs.classList.add('hidden');
       } else if (type === 'gsl') {
         if (fieldTopic) fieldTopic.classList.add('hidden');
@@ -242,12 +242,18 @@
       } else if (type === 'amendment' || type === 'intro_amendment') {
         topic = `Clause ${motionAmendmentNum}`;
       }
-      const defaultMins = (type === 'adjourn_day' || type === 'adjourn' || type === 'adjourn_session' ? 0 : (type === 'suspend' ? 15 : ((type === 'singlespeaker' || type === 'amendment' || type === 'intro_amendment') ? 1 : 10)));
+      const defaultMins = (type === 'adjourn_day' || type === 'adjourn' || type === 'adjourn_session' || type === 'suspend' ? 0 : ((type === 'singlespeaker' || type === 'amendment' || type === 'intro_amendment') ? 1 : 10));
       const speakerSecs = parseInt(document.getElementById('input-motion-speaker-secs').value) || 60;
       let rawTotal = parseInt(document.getElementById('input-motion-total-mins').value);
       if (isNaN(rawTotal)) rawTotal = defaultMins * 60;
-      // 將秒數換算為儲存的 totalMins（相容計時器計算）
-      const totalMins = (type === 'adjourn_day' || type === 'adjourn' || type === 'adjourn_session' || type === 'close') ? 0 : (type === 'amendment' || type === 'intro_amendment' ? Math.max(1, Math.ceil(speakerSecs / 60)) : (rawTotal >= 60 ? Math.round(rawTotal / 60) : Math.max(1, Math.ceil(rawTotal / 60))));
+      // 將秒數換算為儲存的 totalMins（相容計時器計算）；休會動議可留空（0）
+      const totalMins = (type === 'adjourn_day' || type === 'adjourn' || type === 'adjourn_session' || type === 'close')
+        ? 0
+        : (type === 'suspend' && rawTotal <= 0)
+          ? 0
+          : (type === 'amendment' || type === 'intro_amendment'
+            ? Math.max(1, Math.ceil(speakerSecs / 60))
+            : (rawTotal >= 60 ? Math.round(rawTotal / 60) : Math.max(1, Math.ceil(rawTotal / 60))));
 
       const motion = {
         id: 'M_' + Date.now(),

@@ -241,8 +241,10 @@
     let details = '';
     if (m.type === 'mod') {
       details = `${m.totalMins || 10}m / ${m.speakerSecs || 60}s`;
-    } else if (m.type === 'unmod' || m.type === 'suspend') {
+    } else if (m.type === 'unmod') {
       details = `${m.totalMins || 10}m`;
+    } else if (m.type === 'suspend') {
+      details = m.totalMins > 0 ? `${m.totalMins}m` : '';
     } else if (m.type === 'gsl') {
       details = `${m.speakerSecs || 60}s`;
     }
@@ -414,7 +416,7 @@
       state.speakingSubtab = 'amendment';
       switchTab('gsl');
     } else if (motion.type === 'suspend') {
-      const totalMins = parseInt(motion.totalMins, 10) || 15;
+      const totalMins = parseInt(motion.totalMins, 10) || 0;
       const t = I18N[state.language] || I18N.en;
       openRecessScreen(totalMins, motion.topic || '暫停會議', 'suspend');
       renderAll();
