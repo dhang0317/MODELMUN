@@ -31,7 +31,7 @@
       const totalVotes = (sess.favor || 0) + (sess.against || 0) + (sess.abstain || 0);
 
       const card = document.createElement('div');
-      card.className = `p-5 rounded-2xl border transition-all duration-200 shadow-sm flex flex-col justify-between ${
+      card.className = `flex-1 min-w-[210px] p-3 sm:p-4 rounded-2xl border transition-all duration-200 shadow-sm flex flex-col justify-between ${
         isSelected
           ? 'bg-white border-primary shadow-md ring-2 ring-primary/20'
           : 'bg-white border-slate-200 hover:border-slate-300'
@@ -42,40 +42,40 @@
           <!-- Pure Counters: Agree / Disagree / Abstain -->
           <div class="space-y-2 pt-1">
             <!-- Agree (Favor) -->
-            <div class="p-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 flex items-center justify-between gap-3">
-              <div class="flex items-center space-x-2">
+            <div class="p-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 flex items-center justify-between gap-2">
+              <div class="flex items-center space-x-1.5 shrink-0">
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span class="text-xs font-bold text-emerald-600">${t.yes || '同意'}</span>
+                <span class="text-xs font-bold text-emerald-600 whitespace-nowrap">${t.yes || '同意'}</span>
               </div>
-              <div class="flex items-center space-x-1.5">
+              <div class="flex items-center space-x-1 shrink-0">
                 <button type="button" class="btn-dec-favor w-7 h-7 rounded-lg bg-transparent border border-slate-300 hover:bg-black/5 font-bold text-sm flex items-center justify-center transition cursor-pointer" data-id="${sess.id}">−</button>
-                <input type="number" min="0" class="input-val-favor w-14 h-7 text-center font-bold text-sm bg-white border border-emerald-500/30 rounded-lg text-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-500" value="${sess.favor || 0}" data-id="${sess.id}">
+                <input type="number" min="0" class="input-val-favor w-11 sm:w-12 h-7 text-center font-bold text-sm bg-white border border-emerald-500/30 rounded-lg text-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-500" value="${sess.favor || 0}" data-id="${sess.id}">
                 <button type="button" class="btn-inc-favor w-7 h-7 rounded-lg bg-transparent border border-slate-300 hover:bg-black/5 font-bold text-sm flex items-center justify-center transition cursor-pointer" data-id="${sess.id}">+</button>
               </div>
             </div>
 
             <!-- Disagree (Against) -->
-            <div class="p-2 rounded-xl border border-rose-500/20 bg-rose-500/5 flex items-center justify-between gap-3">
-              <div class="flex items-center space-x-2">
+            <div class="p-2 rounded-xl border border-rose-500/20 bg-rose-500/5 flex items-center justify-between gap-2">
+              <div class="flex items-center space-x-1.5 shrink-0">
                 <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                <span class="text-xs font-bold text-rose-600">${t.no || '不同意'}</span>
+                <span class="text-xs font-bold text-rose-600 whitespace-nowrap">${t.no || '不同意'}</span>
               </div>
-              <div class="flex items-center space-x-1.5">
+              <div class="flex items-center space-x-1 shrink-0">
                 <button type="button" class="btn-dec-against w-7 h-7 rounded-lg bg-transparent border border-slate-300 hover:bg-black/5 font-bold text-sm flex items-center justify-center transition cursor-pointer" data-id="${sess.id}">−</button>
-                <input type="number" min="0" class="input-val-against w-14 h-7 text-center font-bold text-sm bg-white border border-rose-500/30 rounded-lg text-rose-700 focus:outline-none focus:ring-1 focus:ring-rose-500" value="${sess.against || 0}" data-id="${sess.id}">
+                <input type="number" min="0" class="input-val-against w-11 sm:w-12 h-7 text-center font-bold text-sm bg-white border border-rose-500/30 rounded-lg text-rose-700 focus:outline-none focus:ring-1 focus:ring-rose-500" value="${sess.against || 0}" data-id="${sess.id}">
                 <button type="button" class="btn-inc-against w-7 h-7 rounded-lg bg-transparent border border-slate-300 hover:bg-black/5 font-bold text-sm flex items-center justify-center transition cursor-pointer" data-id="${sess.id}">+</button>
               </div>
             </div>
 
             <!-- Abstain -->
-            <div class="p-2 rounded-xl border border-amber-500/20 bg-amber-500/5 flex items-center justify-between gap-3">
-              <div class="flex items-center space-x-2">
+            <div class="p-2 rounded-xl border border-amber-500/20 bg-amber-500/5 flex items-center justify-between gap-2">
+              <div class="flex items-center space-x-1.5 shrink-0">
                 <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                <span class="text-xs font-bold text-amber-600">${t.abs || '棄票'}</span>
+                <span class="text-xs font-bold text-amber-600 whitespace-nowrap">${t.abs || '棄票'}</span>
               </div>
-              <div class="flex items-center space-x-1.5">
+              <div class="flex items-center space-x-1 shrink-0">
                 <button type="button" class="btn-dec-abstain w-7 h-7 rounded-lg bg-transparent border border-slate-300 hover:bg-black/5 font-bold text-sm flex items-center justify-center transition cursor-pointer" data-id="${sess.id}">−</button>
-                <input type="number" min="0" class="input-val-abstain w-14 h-7 text-center font-bold text-sm bg-white border border-amber-500/30 rounded-lg text-amber-700 focus:outline-none focus:ring-1 focus:ring-amber-500" value="${sess.abstain || 0}" data-id="${sess.id}">
+                <input type="number" min="0" class="input-val-abstain w-11 sm:w-12 h-7 text-center font-bold text-sm bg-white border border-amber-500/30 rounded-lg text-amber-700 focus:outline-none focus:ring-1 focus:ring-amber-500" value="${sess.abstain || 0}" data-id="${sess.id}">
                 <button type="button" class="btn-inc-abstain w-7 h-7 rounded-lg bg-transparent border border-slate-300 hover:bg-black/5 font-bold text-sm flex items-center justify-center transition cursor-pointer" data-id="${sess.id}">+</button>
               </div>
             </div>
